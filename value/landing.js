@@ -87,6 +87,7 @@
           '<a href="/about.html">Meet Sarah &amp; Sarah</a>' +
           '<a href="/success-stories.html">Success Stories</a>' +
           '<a href="/seller-portal.html">Seller Login</a>' +
+          '<a href="/privacy">Privacy Policy</a>' +
           '<a href="https://www.facebook.com/s2homepartners" target="_blank" rel="noopener noreferrer">Facebook</a>' +
           '<a href="https://www.instagram.com/sarahfullerjax/" target="_blank" rel="noopener noreferrer">Instagram</a>' +
         '</nav>' +

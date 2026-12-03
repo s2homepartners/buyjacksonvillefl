@@ -80,6 +80,15 @@
 /partners/    /partners.html    301!
 /ponte-vedra-beach     /ponte-vedra-beach.html    301!
 /ponte-vedra-beach/    /ponte-vedra-beach.html    301!
+
+# Privacy policy is published at /privacy for Meta lead forms.
+# The 200 rewrite keeps that URL. Other short paths 301 to their .html file.
+/privacy-policy.html     /privacy         301
+/privacy-policy/         /privacy         301
+/privacy-policy          /privacy         301
+/privacy/                /privacy         301
+/privacy                 /privacy.html    200
+
 /referral     /referral.html    301!
 /referral/    /referral.html    301!
 /resources     /resources.html    301!
