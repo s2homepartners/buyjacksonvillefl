@@ -54,8 +54,9 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# The landing page is indexable. The unlocked list and its PDF are not.
-Disallow: /data/dec-2026-incentive-list.html
+# Thank-you page for the December 2026 incentive ad. Reached from the ad, not search.
+Disallow: /new-construction-incentives
+Disallow: /new-construction-incentives.html
 Disallow: /December-2026-New-Construction-Incentive-List.pdf
 
 Sitemap: https://buyjacksonvillefl.com/sitemap.xml
