@@ -7,3 +7,19 @@
 # on would loop with the redirects in _redirects, so it stays off.
 [build.processing.html]
   pretty_urls = false
+
+# Thank-you page for the December 2026 incentive ad, plus its PDF. Not for search.
+[[headers]]
+  for = "/new-construction-incentives"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/new-construction-incentives.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/December-2026-New-Construction-Incentive-List.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

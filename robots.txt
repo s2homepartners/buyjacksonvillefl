@@ -54,4 +54,9 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Thank-you page for the December 2026 incentive ad. Reached from the ad, not search.
+Disallow: /new-construction-incentives
+Disallow: /new-construction-incentives.html
+Disallow: /December-2026-New-Construction-Incentive-List.pdf
+
 Sitemap: https://buyjacksonvillefl.com/sitemap.xml
