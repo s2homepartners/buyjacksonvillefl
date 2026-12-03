@@ -7,3 +7,14 @@
 # on would loop with the redirects in _redirects, so it stays off.
 [build.processing.html]
   pretty_urls = false
+
+# The incentive list is a soft gate. Keep the full text and PDF out of search results.
+[[headers]]
+  for = "/data/dec-2026-incentive-list.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/December-2026-New-Construction-Incentive-List.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
