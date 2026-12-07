@@ -207,6 +207,7 @@
     var file = p.split('/').pop();
     if (file === 'get-started.html' || file === 'get-started') return true;
     if (file === 'lead-form-component.html' || file === 'lead-form-component') return true;
+    if (file === 'holiday-lights.html' || file === 'holiday-lights') return true;
     if (p === '/value' || p.indexOf('/value/') === 0) return true;
     return false;
   }

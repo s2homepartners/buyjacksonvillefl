@@ -1,0 +1,491 @@
+{
+  "title": "Northeast Florida Holiday Lights Map 2026",
+  "intro": "22 displays · Jacksonville, the Beaches, Orange Park and Clay, Nassau County, St. Augustine",
+  "disclaimer": "Times and dates can change. Check with the organizer before you head out; each stop links to its source. Many home and neighborhood displays are run by families, so park legally, stay off lawns and keep driveways clear.",
+  "brand": "S² Home Partners Real Estate Team, brokered by Momentum Realty. Thinking about buying or selling in Northeast Florida? Call or text 434-713-1221 | 850-328-9800.",
+  "website_label": "buyjacksonvillefl.com",
+  "website_url": "https://www.buyjacksonvillefl.com",
+  "phones": "434-713-1221 | 850-328-9800",
+  "areas": [
+    "Jacksonville",
+    "Beaches",
+    "Orange Park & Clay",
+    "Nassau County",
+    "St. Augustine"
+  ],
+  "display_count": 22,
+  "displays": [
+    {
+      "id": 1,
+      "name": "ZOOLights",
+      "area": "Jacksonville",
+      "address": "370 Zoo Parkway, Jacksonville, FL 32218",
+      "lat": 30.3996,
+      "lng": -81.6426,
+      "dates": "Select nights, Nov 20 to Jan 3 (closed Dec 25)",
+      "hours": "6 to 10 PM",
+      "cost": "Online $30 non-members, $20 members; at the gate $35 and $25; ages 2 and under free",
+      "notes": "Jacksonville Zoo and Gardens. Light tunnels, giant lit animal figures, interactive displays and Santa photos. The Holiday Market is Dec 16 to 20, 6 to 9 PM. Good to know: The Zoo lists only select dates, so pick your night in its ticket calendar.",
+      "source_url": "https://www.jacksonvillezoo.org/zoolights",
+      "sources": [
+        {
+          "label": "Jacksonville Zoo ZOOLights page",
+          "url": "https://www.jacksonvillezoo.org/zoolights"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=370%20Zoo%20Parkway%2C%20Jacksonville%2C%20FL%2032218"
+    },
+    {
+      "id": 2,
+      "name": "Glowing Gardens",
+      "area": "Jacksonville",
+      "address": "1445 Millcoe Rd, Jacksonville, FL 32225",
+      "lat": 30.3459,
+      "lng": -81.5437,
+      "dates": "Select nights, Nov 27 to Jan 3. Open Dec 10 to 13, 17 to 24, 26 to 31 and Jan 1 to 3; closed Dec 14 to 16 and Dec 25",
+      "hours": "5:30 to 9:30 PM, last entry 9 PM",
+      "cost": "Adults $22, kids $15; members $19 and $12; ages 3 and under free; timed tickets",
+      "notes": "Jacksonville Arboretum & Botanical Gardens, a lit walk through the trails. Good to know: The open-night list comes from an organizer-verified listing on Rally Takes the Train (Nov 14). Visit Jacksonville shows a Dec 7 start, so check the Arboretum ticket calendar before you go.",
+      "source_url": "https://www.visitjacksonville.com/events/glowing-gardens/",
+      "sources": [
+        {
+          "label": "Visit Jacksonville listing",
+          "url": "https://www.visitjacksonville.com/events/glowing-gardens/"
+        },
+        {
+          "label": "Rally Takes the Train",
+          "url": "https://www.rallytakesthetrain.com/christmas-events/glowing-gardens-jacksonville-fl"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1445%20Millcoe%20Rd%2C%20Jacksonville%2C%20FL%2032225"
+    },
+    {
+      "id": 3,
+      "name": "JAX Artist Walk on Ice",
+      "area": "Jacksonville",
+      "address": "718 Riverside Ave, Jacksonville, FL 32204",
+      "lat": 30.3141,
+      "lng": -81.6776,
+      "dates": "Daily through Jan 18, 2027",
+      "hours": "Mon to Thu 4 to 9 PM, Fri 4 to 10 PM, Sat 10 AM to 10 PM, Sun 10 AM to 8 PM",
+      "cost": "$18 per person plus taxes and fees online, 75-minute skate with rentals included",
+      "notes": "Outdoor rink by the Riverside Arts Market under the Fuller Warren Bridge, with lights and music. Free parking at the RAM lot, 729 Riverside Ave.",
+      "source_url": "https://www.jaxonice.com/",
+      "sources": [
+        {
+          "label": "JAX Artist Walk on Ice",
+          "url": "https://www.jaxonice.com/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=718%20Riverside%20Ave%2C%20Jacksonville%2C%20FL%2032204"
+    },
+    {
+      "id": 4,
+      "name": "Riverside Avondale Luminaria",
+      "area": "Jacksonville",
+      "address": "829 Riverside Ave, Jacksonville, FL 32204",
+      "lat": 30.3151,
+      "lng": -81.6766,
+      "dates": "One night: Sunday, Dec 20",
+      "hours": "5 to 11 PM",
+      "cost": "Free activities on the Cummer Museum front lawn, 5 to 7 PM",
+      "notes": "The 42nd annual Luminaria lights the sidewalks of historic Riverside and Avondale with candles. The pin is at the Cummer Museum, a good place to start. Good to know: Hours come from event listings, not the organizer page, so confirm with Riverside Avondale Preservation.",
+      "source_url": "https://riversideavondale.org/event/luminaria-2026/",
+      "sources": [
+        {
+          "label": "Riverside Avondale Preservation",
+          "url": "https://riversideavondale.org/event/luminaria-2026/"
+        },
+        {
+          "label": "Cummer Museum",
+          "url": "https://www.cummermuseum.org/event/luminaria-december-20-2026/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=829%20Riverside%20Ave%2C%20Jacksonville%2C%20FL%2032204"
+    },
+    {
+      "id": 5,
+      "name": "Blackhawk Bluff neighborhood",
+      "area": "Jacksonville",
+      "address": "1435 Blackhawk Trail E, Jacksonville, FL 32225",
+      "lat": 30.3498,
+      "lng": -81.4596,
+      "dates": "Nov 27 to Jan 1",
+      "hours": "Sun to Thu 6 to 10 PM, Fri and Sat 6 to 11 PM",
+      "cost": "Free",
+      "notes": "A drive-through subdivision where nearly every home is lit, with star lights hung in the trees. Go slowly and stay out of driveways. Good to know: Hours are from Visit Jacksonville and dates from Jacksonville Beach Moms. Homes are volunteer-run.",
+      "source_url": "https://www.visitjacksonville.com/events/annual/winter-on-the-water/",
+      "sources": [
+        {
+          "label": "Visit Jacksonville",
+          "url": "https://www.visitjacksonville.com/events/annual/winter-on-the-water/"
+        },
+        {
+          "label": "Jacksonville Beach Moms",
+          "url": "https://www.jacksonvillebeachmoms.com/blackhawk-bluff/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1435%20Blackhawk%20Trail%20E%2C%20Jacksonville%2C%20FL%2032225"
+    },
+    {
+      "id": 6,
+      "name": "Arbor Glade neighborhood",
+      "area": "Jacksonville",
+      "address": "Backwind Dr, Jacksonville, FL 32258",
+      "lat": 30.1525,
+      "lng": -81.5834,
+      "dates": "Dec 1 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "Ungated Mandarin neighborhood off Old St. Augustine Road with themed homes, including Star Wars and Christmas Vacation. Good to know: Listing gives the street, not a house number, and no hours. Go after dark. Source is a local blog, so confirm if you can.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/arbor-glade-christmas-lights/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms",
+          "url": "https://www.jacksonvillebeachmoms.com/arbor-glade-christmas-lights/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Backwind%20Dr%2C%20Jacksonville%2C%20FL%2032258"
+    },
+    {
+      "id": 7,
+      "name": "Beauclerc Christmas Lights",
+      "area": "Jacksonville",
+      "address": "3710 Beauclerc Rd, Jacksonville, FL 32257",
+      "lat": 30.2103,
+      "lng": -81.6194,
+      "dates": "Dec 1 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "One home with over a million lights on an acre, walk-through, with inflatables. Featured on The Great Christmas Light Fight (2021 season). Park along the road and watch for traffic. Good to know: Hours not published on the source. Family-run, so confirm with a local listing before a long drive.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/beauclerc-christmas-lights/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms",
+          "url": "https://www.jacksonvillebeachmoms.com/beauclerc-christmas-lights/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3710%20Beauclerc%20Rd%2C%20Jacksonville%2C%20FL%2032257"
+    },
+    {
+      "id": 8,
+      "name": "Smith's Lights on Rue",
+      "area": "Jacksonville",
+      "address": "4930 Rue St, Jacksonville, FL 32258",
+      "lat": 30.1414,
+      "lng": -81.5789,
+      "dates": "Nov 26 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "A private home's walk-through display put on for the community. Good to know: Hours not published. Source is a local blog list.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms list",
+          "url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=4930%20Rue%20St%2C%20Jacksonville%2C%20FL%2032258"
+    },
+    {
+      "id": 9,
+      "name": "Christmas on Crystal Springs",
+      "area": "Jacksonville",
+      "address": "10580 Crystal Springs Rd, Jacksonville, FL 32221",
+      "lat": 30.3018,
+      "lng": -81.837,
+      "dates": "Dec 1 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "Animated light display set to music at a private home. Good to know: Hours not published. Source is a local blog list.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms list",
+          "url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=10580%20Crystal%20Springs%20Rd%2C%20Jacksonville%2C%20FL%2032221"
+    },
+    {
+      "id": 10,
+      "name": "Biegun Family Lights",
+      "area": "Jacksonville",
+      "address": "6905 Simca Dr, Jacksonville, FL 32277",
+      "lat": 30.3642,
+      "lng": -81.5835,
+      "dates": "Dec 1 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "Light show on a loop with more than 6,000 color-changing pixels, arches and inflatables, set to music. Good to know: Hours not published. Source is a local blog list.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms list",
+          "url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6905%20Simca%20Dr%2C%20Jacksonville%2C%20FL%2032277"
+    },
+    {
+      "id": 11,
+      "name": "Rathbone Drive Lights",
+      "area": "Jacksonville",
+      "address": "4826 Rathbone Dr, Jacksonville, FL 32257",
+      "lat": 30.214,
+      "lng": -81.6017,
+      "dates": "Dec 1 to Jan 1",
+      "hours": null,
+      "cost": "Free",
+      "notes": "Lights set to music, a walk-through area, and a mailbox for letters to Santa. Good to know: Hours not published. Source is a local blog list.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms list",
+          "url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=4826%20Rathbone%20Dr%2C%20Jacksonville%2C%20FL%2032257"
+    },
+    {
+      "id": 12,
+      "name": "JAX Christmas Light Spectacular",
+      "area": "Jacksonville",
+      "address": "4204 Garibaldi Ave, Jacksonville, FL 32210",
+      "lat": 30.2482,
+      "lng": -81.6917,
+      "dates": "Nov 27 to Dec 31",
+      "hours": "6 to 10 PM nightly, longer hours the week of Christmas",
+      "cost": "Free to watch; donations support debra of America",
+      "notes": "More than 10,000 lights synchronized to 14 songs. Tune your car radio to 90.3 FM. Good to know: Dates are from the charity's page; one local blog lists Dec 1 to Jan 1.",
+      "source_url": "https://www.debra.org/events/SL-events",
+      "sources": [
+        {
+          "label": "debra of America",
+          "url": "https://www.debra.org/events/SL-events"
+        },
+        {
+          "label": "Jacksonville Mom",
+          "url": "https://jacksonvillemom.com/in-around-jax/cruising-christmas-lights-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=4204%20Garibaldi%20Ave%2C%20Jacksonville%2C%20FL%2032210"
+    },
+    {
+      "id": 13,
+      "name": "Deck the Chairs",
+      "area": "Beaches",
+      "address": "75 1st St N, Jacksonville Beach, FL 32250",
+      "lat": 30.2902,
+      "lng": -81.3895,
+      "dates": "Nov 25 to Jan 1, open daily",
+      "hours": "Lights nightly 5 PM to 1 AM",
+      "cost": "Free",
+      "notes": "Seawalk Pavilion and Latham Plaza: more than 40 decorated lifeguard chairs, student art and performances, and Sunday Christmas markets. Dogs allowed. Good to know: Light hours are from Visit Jacksonville. Visit Jacksonville shows a Dec 7 start, while the organizer says Nov 25.",
+      "source_url": "https://www.deckthechairs.org/jacksonville",
+      "sources": [
+        {
+          "label": "Deck the Chairs",
+          "url": "https://www.deckthechairs.org/jacksonville"
+        },
+        {
+          "label": "Visit Jacksonville",
+          "url": "https://www.visitjacksonville.com/events/deck-the-chairs/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=75%201st%20St%20N%2C%20Jacksonville%20Beach%2C%20FL%2032250"
+    },
+    {
+      "id": 14,
+      "name": "Atlantic Beach cul-de-sac lights",
+      "area": "Beaches",
+      "address": "402 Snapping Turtle Ct E, Atlantic Beach, FL 32233",
+      "lat": 30.3575,
+      "lng": -81.4052,
+      "dates": "Dec 1 to Dec 31",
+      "hours": null,
+      "cost": "Free",
+      "notes": "About 60,000 lights, inflatables and music at the end of the street. Parking is tight, so park on Oceanwalk Drive West and walk down. Good to know: Hours not published. Source is a local blog.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/atlantic-beach-christmas/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms",
+          "url": "https://www.jacksonvillebeachmoms.com/atlantic-beach-christmas/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=402%20Snapping%20Turtle%20Ct%20E%2C%20Atlantic%20Beach%2C%20FL%2032233"
+    },
+    {
+      "id": 15,
+      "name": "Wizlights (Doctor Wizard's musical light show)",
+      "area": "Orange Park & Clay",
+      "address": "1252 Tumbleweed Dr, Orange Park, FL 32065",
+      "lat": 30.1198,
+      "lng": -81.7907,
+      "dates": "Dec 1 to Jan 6",
+      "hours": "Generally 6 to 10 PM",
+      "cost": "Free; supports SAFE Animal Shelter in Middleburg",
+      "notes": "Home display with lasers, projectors and lights synced to music over the car radio. Good to know: Home display listed on light-tour directories and a local blog; the homeowner's own page was not available. Confirm before you go.",
+      "source_url": "https://www.bigredbulb.com/display/doctor-wizard-s-giant-musical-holiday-light-show/",
+      "sources": [
+        {
+          "label": "Big Red Bulb listing",
+          "url": "https://www.bigredbulb.com/display/doctor-wizard-s-giant-musical-holiday-light-show/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1252%20Tumbleweed%20Dr%2C%20Orange%20Park%2C%20FL%2032065"
+    },
+    {
+      "id": 16,
+      "name": "Hometown Holiday lighted trail",
+      "area": "Orange Park & Clay",
+      "address": "1039 Kingsley Ave, Orange Park, FL 32073",
+      "lat": 30.1654,
+      "lng": -81.7156,
+      "dates": "One night: Saturday, Dec 12",
+      "hours": "5 to 9 PM; park lights come on at 5:15 PM",
+      "cost": "Free",
+      "notes": "Clarke House Park: lighted trail, Santa photos, live music and food vendors.",
+      "source_url": "https://exploreclay.com/event/hometown-holiday-2026/",
+      "sources": [
+        {
+          "label": "Explore Clay",
+          "url": "https://exploreclay.com/event/hometown-holiday-2026/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1039%20Kingsley%20Ave%2C%20Orange%20Park%2C%20FL%2032073"
+    },
+    {
+      "id": 17,
+      "name": "Parade of Trees at Spring Park",
+      "area": "Orange Park & Clay",
+      "address": "200 Spring St, Green Cove Springs, FL 32043",
+      "lat": 29.9923,
+      "lng": -81.6806,
+      "dates": "Dec 1 to Dec 31",
+      "hours": "Lit nightly, 6 to 10 PM",
+      "cost": "Free",
+      "notes": "245 Christmas trees decorated by families, groups and businesses.",
+      "source_url": "https://exploreclay.com/event/parade-of-trees-in-spring-park/2026-12-01/",
+      "sources": [
+        {
+          "label": "Explore Clay",
+          "url": "https://exploreclay.com/event/parade-of-trees-in-spring-park/2026-12-01/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=200%20Spring%20St%2C%20Green%20Cove%20Springs%2C%20FL%2032043"
+    },
+    {
+      "id": 18,
+      "name": "Joshua's Christmas Lights",
+      "area": "Orange Park & Clay",
+      "address": "1877 Penzance Pkwy, Middleburg, FL 32068",
+      "lat": 30.1013,
+      "lng": -81.8248,
+      "dates": "Dec 1 to Dec 31",
+      "hours": null,
+      "cost": "Free",
+      "notes": "A neighborhood display of more than 10 homes in memory of a young boy named Joshua. Good to know: Hours not published. Source is a local blog list.",
+      "source_url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/",
+      "sources": [
+        {
+          "label": "Jacksonville Beach Moms list",
+          "url": "https://www.jacksonvillebeachmoms.com/christmas-lights-in-jacksonville/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1877%20Penzance%20Pkwy%2C%20Middleburg%2C%20FL%2032068"
+    },
+    {
+      "id": 19,
+      "name": "Downtown Fernandina Beach holiday lights",
+      "area": "Nassau County",
+      "address": "Centre St, Fernandina Beach, FL 32034",
+      "lat": 30.6711,
+      "lng": -81.4618,
+      "dates": "Nov 2026 to Jan 2027",
+      "hours": null,
+      "cost": "Free",
+      "notes": "Historic downtown strung with thousands of white lights. Dickens on Centre (free) runs Dec 11 to 13: Fri 4 to 9 PM, Sat 10 AM to 9 PM, Sun 10 AM to 3 PM. Downtown parking is very limited, so use the free parking and trolley at Central Park on 11th St. Good to know: The Amelia Island visitor site gives the month range but no nightly hours. Go after dark.",
+      "source_url": "https://www.ameliaisland.com/festivals-events/amelia-island-christmas/",
+      "sources": [
+        {
+          "label": "Amelia Island holidays",
+          "url": "https://www.ameliaisland.com/festivals-events/amelia-island-christmas/"
+        },
+        {
+          "label": "Dickens on Centre",
+          "url": "https://www.ameliaisland.com/dickens-on-centre/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Centre%20St%2C%20Fernandina%20Beach%2C%20FL%2032034"
+    },
+    {
+      "id": 20,
+      "name": "Tree Stroll at Amelia River Waterfront Park",
+      "area": "Nassau County",
+      "address": "123 S Front St, Fernandina Beach, FL 32034",
+      "lat": 30.6687,
+      "lng": -81.4653,
+      "dates": "On display now (reported Dec 7)",
+      "hours": null,
+      "cost": "Public park; no ticket mentioned",
+      "notes": "More than 20 decorated Christmas trees along the new waterfront park. Tidings and Twinkle, a free community celebration with a free trolley from Central Park, is here Thu, Dec 10, 5 to 7:30 PM. Good to know: Local news reports the trees but gives no end date or hours.",
+      "source_url": "https://www.fbnewsleader.com/local/tree-stroll-brings-community-spirit-waterfront-park",
+      "sources": [
+        {
+          "label": "Fernandina Beach News-Leader",
+          "url": "https://www.fbnewsleader.com/local/tree-stroll-brings-community-spirit-waterfront-park"
+        },
+        {
+          "label": "Tidings and Twinkle",
+          "url": "https://www.fernandinamainstreet.com/all-events-1/tidings-and-twinkle"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=123%20S%20Front%20St%2C%20Fernandina%20Beach%2C%20FL%2032034"
+    },
+    {
+      "id": 21,
+      "name": "Wildlight Chanukah celebration and menorah lighting",
+      "area": "Nassau County",
+      "address": "Wildlight Ave & Tinker St, Yulee, FL 32097",
+      "lat": 30.6265,
+      "lng": -81.641,
+      "dates": "One night: Wednesday, Dec 9",
+      "hours": "Starts at 5 PM",
+      "cost": "See the Wildlight events page",
+      "notes": "Chabad Amelia Island hosts a menorah lighting and holiday treats in the Town District at Pioneer Park, by the flagpole. Good to know: This is one evening, not a light display; the end time is on Wildlight's event page.",
+      "source_url": "https://wildlight.com/town-district/town-district-whats-happening/",
+      "sources": [
+        {
+          "label": "Wildlight events",
+          "url": "https://wildlight.com/town-district/town-district-whats-happening/"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Wildlight%20Ave%20%26%20Tinker%20St%2C%20Yulee%2C%20FL%2032097"
+    },
+    {
+      "id": 22,
+      "name": "Nights of Lights",
+      "area": "St. Augustine",
+      "address": "Plaza de la Constitución, St. Augustine, FL 32084",
+      "lat": 29.8925,
+      "lng": -81.3121,
+      "dates": "Nightly, Nov 21 to Jan 18, 2027",
+      "hours": "Lights come on at dusk and stay on into the early morning",
+      "cost": "Free",
+      "notes": "About three million white lights across historic downtown. The Plaza de la Constitución is the densest spot. Free Park and Ride shuttles run on select busy days, usually 1 to 11 PM, from Broudy's Lot (198 W. King St.), the San Marco lot and the County Health Department lot to the Visitor Information Center, 10 S. Castillo Dr.",
+      "source_url": "https://www.visitstaugustine.com/article/ultimate-survival-guide-to-st-augustine-nights-lights",
+      "sources": [
+        {
+          "label": "Visit St. Augustine guide",
+          "url": "https://www.visitstaugustine.com/article/ultimate-survival-guide-to-st-augustine-nights-lights"
+        },
+        {
+          "label": "City of St. Augustine",
+          "url": "https://www.citystaug.com/1299/Nights-of-Lights"
+        }
+      ],
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Plaza%20de%20la%20Constituci%C3%B3n%2C%20St.%20Augustine%2C%20FL%2032084"
+    }
+  ]
+}
