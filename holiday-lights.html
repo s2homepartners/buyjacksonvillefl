@@ -375,6 +375,10 @@
                   <option>Just here for the lights</option>
                 </select>
               </div>
+              <div class="flex items-start gap-3 rounded-xl border border-momentum-grayLight bg-momentum-bgLight p-3">
+                <input id="lights-updates" type="checkbox" name="SubscribeCommunityUpdates" value="Yes" class="mt-1 h-4 w-4 shrink-0 rounded border-momentum-grayLight accent-teal-600" />
+                <label for="lights-updates" class="text-xs leading-relaxed text-slate-700">Yes! Send me future community news, local events and updates from the S² Home Partners Real Estate Team, brokered by Momentum Realty.</label>
+              </div>
               <div class="flex items-start gap-3">
                 <input id="lights-consent" type="checkbox" name="Consent" value="Yes - phone, text, and email" class="mt-1 h-4 w-4 shrink-0 rounded border-momentum-grayLight accent-teal-600" />
                 <label for="lights-consent" class="text-xs leading-relaxed text-slate-600">I agree that S² Home Partners Real Estate Team, brokered by Momentum Realty, may contact me by phone, text, and email at the number and email I provide, including by automated technology, about real estate services. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out of texts. <a href="/privacy" class="font-semibold text-momentum-blue underline underline-offset-2">Privacy Policy</a>.</label>
@@ -948,6 +952,7 @@
           var phone = form.Phone.value.trim();
           var intent = form.BuyingOrSelling.value;
           var consent = document.getElementById('lights-consent').checked;
+          var updates = document.getElementById('lights-updates').checked ? 'Yes' : 'No';
           var honey = form.elements['_honey'];
           if (!first || !last) return showError('Please enter your first and last name.');
           if (!email || !form.Email.checkValidity()) return showError('Please enter a valid email address.');
@@ -966,15 +971,23 @@
           data.set('Name', first + ' ' + last);
           data.set('Email', email);
           data.set('Phone', phone);
+          var OPT_IN_TAG = 'Community Updates Opt-In';
           data.set('BuyingOrSelling', intent);
+          data.set('SubscribeCommunityUpdates', updates);
           data.set('FormType', SOURCE);
           data.set('source', SOURCE);
           data.set('Source', SOURCE);
           data.set('Page', location.pathname + location.search);
+          if (updates === 'Yes') {
+            data.set('tags', SOURCE + ', ' + OPT_IN_TAG);
+            data.set('Tag', OPT_IN_TAG);
+          }
           data.set('Message',
             SOURCE + '\n' +
             'First name: ' + first + '\nLast name: ' + last + '\nEmail: ' + email + '\nPhone: ' + phone + '\n' +
             'Are you thinking about buying or selling?: ' + intent + '\n' +
+            'SubscribeCommunityUpdates: ' + updates + '\n' +
+            (updates === 'Yes' ? 'Tag: ' + OPT_IN_TAG + '\n' : '') +
             'Consent: Yes — phone, text, and email\n' +
             'Page: ' + location.pathname + location.search);
 
