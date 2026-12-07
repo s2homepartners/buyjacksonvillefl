@@ -59,4 +59,7 @@ Disallow: /new-construction-incentives
 Disallow: /new-construction-incentives.html
 Disallow: /December-2026-New-Construction-Incentive-List.pdf
 
+# Pin list for the holiday lights map. The registration page is public; this file is not for search.
+Disallow: /data/holiday-lights-2026.json
+
 Sitemap: https://buyjacksonvillefl.com/sitemap.xml

@@ -146,6 +146,10 @@
 # December 2026 incentive list. The clean URL is what the Meta thank-you button uses.
 /new-construction-incentives/    /new-construction-incentives    301
 /new-construction-incentives     /new-construction-incentives.html    200
+
+# Holiday lights map. The clean URL is what the Facebook comment reply uses.
+/holiday-lights/    /holiday-lights    301
+/holiday-lights     /holiday-lights.html    200
 /new-construction/yulee-fl     /new-construction/yulee-fl.html    301!
 /new-construction/yulee-fl/    /new-construction/yulee-fl.html    301!
 /new-construction/st-johns-county-fl     /new-construction/st-johns-county-fl.html    301!

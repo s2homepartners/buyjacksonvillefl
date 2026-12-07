@@ -23,3 +23,9 @@
   for = "/December-2026-New-Construction-Incentive-List.pdf"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# The map file is fetched after registration. Keep it out of search results.
+[[headers]]
+  for = "/data/holiday-lights-2026.json"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
