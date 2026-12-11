@@ -1,8 +1,9 @@
 rules_version = '2';
 
 // Seller Portal access rules. Paste these into Firebase console > Firestore Database > Rules.
+// Do not publish this file until the owners say go live.
 // Sellers can only read their own index document and the listings that name their email.
-// Nobody can write from the website; only the nightly updater (service account) writes.
+// The website may write only that person's own VOW registration. Listing reports are written by the updater.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -17,6 +18,37 @@ service cloud.firestore {
 
     match /listings/{listingId} {
       allow get: if signedInEmail() != '' && signedInEmail() in resource.data.sellerEmails;
+    }
+
+    // Unguessable private link. The document id is a 64-character hex token.
+    // get is allowed only when the caller already knows that id. list is denied,
+    // so the collection cannot be browsed. The website never writes.
+    match /shares/{token} {
+      allow get: if token.matches('^[a-f0-9]{64}$');
+      allow list: if false;
+    }
+
+    // The signed-in seller's own Terms of Use record. No passwords are stored.
+    match /vowRegistrations/{email} {
+      allow get: if signedInEmail() != '' && signedInEmail() == email;
+      allow create: if signedInEmail() != '' && signedInEmail() == email
+        && request.resource.data.email == email
+        && request.resource.data.agreed == true
+        && request.resource.data.keys().hasOnly(['name', 'email', 'username', 'agreed', 'termsVersion', 'agreedAt', 'expiresAt']);
+      allow update: if signedInEmail() != '' && signedInEmail() == email
+        && request.resource.data.email == email
+        && request.resource.data.agreed == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'email', 'username', 'agreed', 'termsVersion', 'agreedAt', 'expiresAt']);
+      allow list: if false;
+    }
+
+    // Other brokers' listings. Readable only by a registered seller of this listing.
+    match /vowListings/{listingId} {
+      allow get: if signedInEmail() != ''
+        && signedInEmail() in resource.data.sellerEmails
+        && exists(/databases/$(database)/documents/vowRegistrations/$(signedInEmail()))
+        && get(/databases/$(database)/documents/vowRegistrations/$(signedInEmail())).data.agreed == true;
+      allow list: if false;
     }
   }
 }

@@ -2,21 +2,34 @@
  * S² Home Partners Real Estate Team — Seller Portal nightly updater (Google Apps Script, bound to the "Seller Portal" Sheet).
  *
  * Every night it:
- *   1. files new ShowingTime feedback emails into the Feedback tab,
- *   2. pulls the latest 30- and 15-year mortgage rates (Freddie Mac, via FRED),
- *   3. reads each listing's newest Flexmls export from the Drive folder (comps + ZIP stats),
- *   4. builds one report per listing and saves it to Firestore, where only that listing's sellers can read it.
+ *   1. copies listing facts from Airtable when AIRTABLE_TOKEN is set (address, price, size, status, MLS number, seller emails),
+ *   2. files new ShowingTime feedback emails into the Feedback tab,
+ *   3. pulls the latest 30- and 15-year mortgage rates (Freddie Mac, via FRED),
+ *   4. reads each listing's newest Flexmls export from the Drive folder,
+ *   5. records a price-history row when the list price or status changes,
+ *   6. builds one report per listing and saves it to Firestore.
+ *
+ * Sellers read their report by email-link sign-in, or by an unguessable link (shares/{token}).
+ * Other people's MLS comps and sold data are left out until Settings > VOW License is Yes.
+ * Seller names, phones, offers, and door codes are never copied into the report.
  *
  * See SETUP.md for the one-time setup. Run setup() once, then everything runs on its own.
  */
 
 var TABS = {
-  Listings: ['Listing ID', 'Show In Portal', 'Address', 'ZIP', 'Status', 'List Price', 'List Date', 'MLS #', 'Beds', 'Baths', 'Sq Ft', 'Seller Emails', 'Photo URL', 'Listing Link', 'Agent Note'],
+  Listings: ['Listing ID', 'Show In Portal', 'Address', 'ZIP', 'Neighborhood', 'Status', 'List Price', 'List Date', 'MLS DOM', 'MLS #', 'Beds', 'Baths', 'Sq Ft', 'Seller Emails', 'Photo URL', 'Listing Link', 'Agent Note', 'Portal Token'],
   Marketing: ['Listing ID', 'Step', 'Status', 'Date', 'Notes'],
   Feedback: ['Listing ID', 'Date', 'Showing Agent', 'Interest', 'Price Opinion', 'Comments', 'Source'],
   'Weekly Stats': ['Listing ID', 'Week Of', 'Showings', 'Zillow Views', 'Zillow Saves', 'Realtor Views', 'Realtor Saves', 'Homes Views', 'Homes Saves'],
+  'Price History': ['Listing ID', 'Date', 'List Price', 'Status', 'Source'],
+  'Market News': ['Date', 'Headline', 'Source', 'URL', 'Summary'],
   Settings: ['Setting', 'Value']
 };
+
+// Public listing fields plus the emails that grant access. Names, phones, offers, and door codes are not requested.
+var AIRTABLE_FIELDS = ['Property Address', 'List Price', 'SqFt', 'Status', 'Area, Neighborhood', 'MLS# & Agent', 'Seller 1 Email', 'Seller 2 Email'];
+var AIRTABLE_BASE_DEFAULT = 'app4r2ph79gMCsHnX';
+var AIRTABLE_TABLE_DEFAULT = 'tblEYwknqVxtW9yki';
 
 var DEFAULT_MARKETING = [
   'Pricing strategy & market analysis',
@@ -47,18 +60,13 @@ function onOpen() {
 /** Creates the tabs, the Drive folder for Flexmls exports, and the nightly trigger. Safe to run again. */
 function setup() {
   var ss = SpreadsheetApp.getActive();
-  Object.keys(TABS).forEach(function (name) {
-    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
-    if (sh.getLastRow() === 0) {
-      sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
-      sh.setFrozenRows(1);
-    }
-  });
+  ensureHeaders_(ss);
   var first = ss.getSheetByName('Sheet1');
   if (first && first.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(first);
 
-  var settings = ss.getSheetByName('Settings');
-  if (settings.getLastRow() < 2) settings.getRange(2, 1, 1, 2).setValues([['Market Note', 'Write a short note about the market here. It shows on every seller\'s page.']]);
+  ensureSetting_(ss, 'Market Note', 'Write a short note about the market here. It shows on every seller\'s page.');
+  ensureSetting_(ss, 'VOW License', 'No');
+  ensureSetting_(ss, 'IDX Broker', 'No');
 
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('EXPORTS_FOLDER_ID')) {
@@ -96,7 +104,13 @@ function addMarketingPlanForSelection() {
 
 function nightlyUpdate() {
   var ss = SpreadsheetApp.getActive();
+  ensureHeaders_(ss);
+  syncAirtable_(ss);
   var listings = readTable_(ss, 'Listings').filter(function (l) { return l['Listing ID']; });
+  var listSheet = ss.getSheetByName('Listings');
+  var listCols = headerMap_(listSheet);
+  var listGrid = listSheet.getDataRange().getValues();
+  var idCol = listCols['Listing ID'] - 1;
 
   importShowingTimeFeedback_(ss, listings);
 
@@ -108,6 +122,12 @@ function nightlyUpdate() {
 
   var market = fetchRates_();
   market.note = settings['Market Note'] && !/^Write a short note/.test(settings['Market Note']) ? String(settings['Market Note']) : '';
+  var vowOn = /^y/i.test(String(settings['VOW License'] || ''));
+  applyIdxFeatured_(ss, settings);
+  listings = readTable_(ss, 'Listings').filter(function (l) { return l['Listing ID']; });
+  listCols = headerMap_(listSheet);
+  listGrid = listSheet.getDataRange().getValues();
+  idCol = listCols['Listing ID'] - 1;
 
   var zipTrends = fetchZipTrends_(listings.map(function (l) { return String(l.ZIP || '').trim(); }));
   var photosFolder = ensureFolder_('PHOTOS_FOLDER_ID', 'Seller Portal - Photos');
@@ -118,19 +138,48 @@ function nightlyUpdate() {
   listings.forEach(function (l) {
     var id = cleanId_(l['Listing ID']);
     var emails = String(l['Seller Emails'] || '').split(/[,;\s]+/).map(function (e) { return e.trim().toLowerCase(); }).filter(function (e) { return /@/.test(e); });
-    if (/^n/i.test(String(l['Show In Portal'])) || !emails.length) {
+    var row = 0;
+    for (var i = 1; i < listGrid.length; i++) if (cleanId_(listGrid[i][idCol]) === id) { row = i + 1; break; }
+    var hidden = /^n/i.test(String(l['Show In Portal']));
+    var token = String(l['Portal Token'] || '').trim();
+    if (!hidden && !/^[a-f0-9]{64}$/.test(token) && row) token = ensurePortalToken_(listSheet, row, listCols);
+    if (hidden) {
       firestore_('delete', 'listings/' + id);
+      if (/^[a-f0-9]{64}$/.test(token)) firestore_('delete', 'shares/' + token);
       log.push(id + ': hidden');
       return;
     }
-    var report = buildReport_(id, l, marketing, feedback, stats, market, zipTrends, photosFolder);
-    firestore_('patch', 'listings/' + id, {
-      sellerEmails: { arrayValue: { values: emails.map(function (e) { return { stringValue: e }; }) } },
-      report: { stringValue: JSON.stringify(report) },
-      updatedAt: { timestampValue: new Date().toISOString() }
-    });
-    emails.forEach(function (e) { (sellers[e] = sellers[e] || []).push(id); });
-    log.push(id + ': updated (' + emails.length + ' seller' + (emails.length > 1 ? 's' : '') + ', ' + report.comps.active.length + ' active comps)');
+    var report = buildReport_(id, l, marketing, feedback, stats, market, zipTrends, photosFolder, ss, vowOn);
+    var vowPayload = report.vowPayload;
+    delete report.vowPayload;
+    var reportJson = JSON.stringify(report);
+    if (vowOn && vowPayload) {
+      firestore_('patch', 'vowListings/' + id, {
+        sellerEmails: { arrayValue: { values: emails.map(function (e) { return { stringValue: e }; }) } },
+        payload: { stringValue: JSON.stringify(vowPayload) },
+        updatedAt: { timestampValue: new Date().toISOString() }
+      });
+    } else {
+      firestore_('delete', 'vowListings/' + id);
+    }
+    if (emails.length) {
+      firestore_('patch', 'listings/' + id, {
+        sellerEmails: { arrayValue: { values: emails.map(function (e) { return { stringValue: e }; }) } },
+        report: { stringValue: reportJson },
+        updatedAt: { timestampValue: new Date().toISOString() }
+      });
+      emails.forEach(function (e) { (sellers[e] = sellers[e] || []).push(id); });
+    } else {
+      firestore_('delete', 'listings/' + id);
+    }
+    if (/^[a-f0-9]{64}$/.test(token)) {
+      // The share document is the secret. It holds the report only, never an email address.
+      firestore_('patch', 'shares/' + token, {
+        report: { stringValue: reportJson },
+        updatedAt: { timestampValue: new Date().toISOString() }
+      });
+    }
+    log.push(id + ': updated (' + emails.length + ' email sign-in' + (emails.length === 1 ? '' : 's') + ', ' + (vowOn ? report.comps.active.length + ' active comps' : 'comps withheld') + ')');
   });
 
   Object.keys(sellers).forEach(function (email) {
@@ -138,10 +187,11 @@ function nightlyUpdate() {
       listingIds: { arrayValue: { values: sellers[email].map(function (id) { return { stringValue: id }; }) } }
     });
   });
+  try { confirmVowRegistrations_(); } catch (e) { Logger.log('VOW confirmation mail skipped: ' + e); }
   Logger.log(log.join('\n'));
 }
 
-function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, photosFolder) {
+function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, photosFolder, ss, vowOn) {
   var zip = String(l.ZIP || '').trim();
   var address = String(l.Address || '');
   var mls = String(l['MLS #'] || '').trim();
@@ -162,6 +212,8 @@ function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, phot
   var dom = null;
   if (own.dom !== null && own.dom !== undefined && exp.asOfMs) {
     dom = own.dom + (/active|coming/i.test(status) ? Math.max(0, Math.floor((Date.now() - exp.asOfMs) / 864e5)) : 0);
+  } else if (toNum_(l['MLS DOM']) !== null) {
+    dom = toNum_(l['MLS DOM']);
   } else if (listDate) {
     dom = Math.max(0, Math.floor((Date.now() - listDate.getTime()) / 864e5));
   }
@@ -187,9 +239,11 @@ function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, phot
     photo: photos[0] || '',
     photos: photos.slice(0, 40),
     link: String(l['Listing Link'] || ''),
-    agentNote: String(l['Agent Note'] || '')
+    agentNote: String(l['Agent Note'] || ''),
+    neighborhood: String(l.Neighborhood || '')
   };
   comps.compare.yourPricePerSqft = listing.pricePerSqft;
+  var priceHistory = recordPrice_(ss, id, price, status, own.mls ? 'Flexmls' : 'Listing record');
 
   var mine = function (rows) { return rows.filter(function (r) { return cleanId_(r['Listing ID']) === id; }); };
 
@@ -211,18 +265,30 @@ function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, phot
     return w;
   }).sort(function (a, b) { return a.week < b.week ? -1 : 1; });
 
-  return {
+  var report = {
     updatedAt: new Date().toISOString(),
     listing: listing,
     marketing: plan,
     feedback: fb,
     exposure: { weeks: weeks, totals: totals },
-    comps: { asOf: exp.asOf, active: comps.active, pending: comps.pending, sold: comps.sold },
-    compare: comps.compare,
-    zip: comps.zip,
+    priceHistory: priceHistory,
+    // mlsDisplay tells the page the switch is on. The listings themselves are not in this object.
+    mlsDisplay: !!vowOn,
+    comps: { asOf: '', active: [], pending: [], sold: [] },
+    compare: {},
+    zip: {},
     zipTrends: zipTrends[zip] || null,
+    news: buildNews_(ss, market, zip, zipTrends[zip] || null),
     market: market
   };
+  // Stripped before the report is saved. Written to vowListings/{id} when the switch is on.
+  report.vowPayload = vowOn ? {
+    asOf: exp.asOf,
+    comps: { asOf: exp.asOf, active: comps.active, pending: comps.pending, sold: comps.sold },
+    compare: comps.compare,
+    zip: comps.zip
+  } : null;
+  return report;
 }
 
 /* ------------------------------------------------------------------ Flexmls exports */
@@ -267,7 +333,10 @@ var FIELDS = {
   beds: ['beds', 'bedrooms', 'bedstotal', 'totalbedrooms', 'br', 'bdrms'],
   baths: ['baths', 'bathrooms', 'bathstotal', 'totalbaths', 'bathroomstotal', 'ba'],
   sqft: ['sqft', 'livingarea', 'heatedsqft', 'sqftheated', 'heatedarea', 'sqftliving', 'livingsqft', 'approxsqft', 'squarefeet', 'totalsqft', 'buildingareatotal'],
-  dom: ['dom', 'daysonmarket', 'cdom', 'cumulativedaysonmarket', 'adom'],
+  // Cumulative DOM is a confidential Flexmls field (realMLS Rules section 14.15). Do not display it.
+  dom: ['dom', 'daysonmarket', 'adom'],
+  internet: ['internetdisplay', 'publishtointernet', 'idxyn', 'internetentirelistingdisplayyn'],
+  internetAddress: ['internetaddressdisplayyn', 'publishaddress', 'showaddress'],
   closeDate: ['closedate', 'solddate', 'closingdate', 'closeddate', 'saledate'],
   newConstruction: ['newconstruction', 'newconstructionyn', 'propertycondition', 'constructionstatus', 'newconstructionyesno'],
   mls: ['mls', 'mlsnumber', 'mlsno', 'mlsid', 'listingid', 'listnumber', 'listingnumber', 'mlslistingnumber'],
@@ -278,6 +347,25 @@ var FIELDS = {
 function pick_(row, field) {
   var names = FIELDS[field];
   for (var i = 0; i < names.length; i++) if (row[names[i]] !== undefined && row[names[i]] !== '') return row[names[i]];
+  return '';
+}
+
+function isNo_(v) { return /^(n|no|false|0)$/i.test(String(v || '').trim()); }
+
+/** 'listing' if the seller withheld the listing from the internet, 'address' if only the street is withheld. */
+function internetBlock_(row) {
+  if (isNo_(pick_(row, 'internet'))) return 'listing';
+  if (isNo_(pick_(row, 'internetAddress'))) return 'address';
+  return '';
+}
+
+/** realMLS Rules section 14.15: no Coming Soon, expired, or withdrawn listings on a VOW. Pending may be shown. */
+function vowGroup_(status) {
+  var s = String(status || '');
+  if (/coming\s*soon|expired|withdrawn|incomplete|cancel/i.test(s)) return '';
+  if (/sold|closed/i.test(s)) return 'sold';
+  if (/pend|contract|contingent|under/i.test(s)) return 'pending';
+  if (/active/i.test(s)) return 'active';
   return '';
 }
 
@@ -300,6 +388,8 @@ function analyzeComps_(rows, listing) {
     var mls = String(pick_(r, 'mls')).trim();
     // The seller's own home (matched by MLS # or street address): counted in ZIP totals, never shown as its own competition.
     var isOwn = (ownMls && normalize_(mls) === ownMls) || (ownStreet && normalize_(address.split(',')[0]) === ownStreet);
+    var withheld = internetBlock_(r);
+    if (withheld === 'address' && !isOwn) address = 'Address withheld by seller';
     if (isOwn && !ownRow) {
       var listed = toDate_(pick_(r, 'listDate'));
       ownRow = {
@@ -310,7 +400,7 @@ function analyzeComps_(rows, listing) {
     }
     return {
       address: address,
-      group: /sold|closed/i.test(status) ? 'sold' : /pend|contract|contingent|under/i.test(status) ? 'pending' : /active|coming|new/i.test(status) ? 'active' : '',
+      group: withheld === 'listing' && !isOwn ? '' : vowGroup_(status),
       price: price,
       soldPrice: sold,
       beds: toNum_(pick_(r, 'beds')),
@@ -328,7 +418,13 @@ function analyzeComps_(rows, listing) {
   var group = function (g) { return all.filter(function (c) { return c.group === g; }); };
   var active = group('active'), pending = group('pending'), sold = group('sold');
   var others = function (list) { return list.filter(function (c) { return !c.own; }); };
-  var recentSold = sold.filter(function (c) { return !c.closeMs || now - c.closeMs <= 90 * 864e5; });
+  // Recent sales shown to the seller: closed within 90 days, and never older than three years.
+  // The three-year figure is from the realMLS data-products page, not from Rules section 14.
+  var recentSold = sold.filter(function (c) {
+    if (!c.closeMs) return false;
+    var age = now - c.closeMs;
+    return age >= 0 && age <= 90 * 864e5 && age <= 3 * 365 * 864e5;
+  });
 
   var bySimilarity = function (a, b) {
     if (!listing.sqft) return 0;
@@ -550,6 +646,335 @@ function firestoreToken_(sa) {
   var token = JSON.parse(res.getContentText()).access_token;
   cache.put('firestore_token', token, 3300);
   return token;
+}
+
+/* ------------------------------------------------------------------ sheet shape, Airtable, price history, news */
+
+/** Adds any tab or column this version needs. Safe to run on a sheet created by an older setup. */
+function ensureHeaders_(ss) {
+  Object.keys(TABS).forEach(function (name) {
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    if (sh.getLastRow() === 0 && sh.getLastColumn() === 1 && !sh.getRange(1, 1).getValue()) {
+      sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+      return;
+    }
+    var width = Math.max(sh.getLastColumn(), 1);
+    var have = sh.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim(); });
+    TABS[name].forEach(function (h) {
+      if (have.indexOf(h) !== -1) return;
+      var col = sh.getLastColumn() + 1;
+      sh.getRange(1, col).setValue(h).setFontWeight('bold');
+      have.push(h);
+    });
+  });
+}
+
+function ensureSetting_(ss, key, value) {
+  var sh = ss.getSheetByName('Settings');
+  if (!sh) return;
+  var rows = sh.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) if (String(rows[i][0]).trim() === key) return;
+  sh.appendRow([key, value]);
+}
+
+function headerMap_(sh) {
+  var width = Math.max(sh.getLastColumn(), 1);
+  var head = sh.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim(); });
+  var map = {};
+  head.forEach(function (h, i) { if (h) map[h] = i + 1; });
+  return map;
+}
+
+function setCell_(sh, row, colMap, name, value) {
+  var col = colMap[name];
+  if (!col || value === null || value === undefined || value === '') return;
+  sh.getRange(row, col).setValue(value);
+}
+
+/** Street number plus the first word, so "Oak L" and "Oak Lane" match. */
+function addressKey_(s) {
+  var m = String(s || '').toLowerCase().match(/(\d+)\s+([a-z0-9]+)/);
+  return m ? m[1] + ' ' + m[2] : normalize_(String(s || '').split(',')[0]);
+}
+
+function sha256Hex_(text) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text);
+  return bytes.map(function (b) {
+    var n = b < 0 ? b + 256 : b;
+    return ('0' + n.toString(16)).slice(-2);
+  }).join('');
+}
+
+function ensurePortalToken_(sh, row, colMap) {
+  var col = colMap['Portal Token'];
+  if (!col) return '';
+  var cur = String(sh.getRange(row, col).getValue() || '').trim();
+  if (/^[a-f0-9]{64}$/.test(cur)) return cur;
+  var token = sha256Hex_(Utilities.getUuid() + Utilities.getUuid() + String(new Date().getTime()));
+  sh.getRange(row, col).setValue(token);
+  return token;
+}
+
+/**
+ * Fills the private Listings tab from Airtable. No-op until AIRTABLE_TOKEN is saved
+ * in Script properties. Does not read names, phones, offers, notes, or door codes.
+ */
+function syncAirtable_(ss) {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('AIRTABLE_TOKEN');
+  if (!token) { Logger.log('AIRTABLE_TOKEN is not set, so the Listings tab was not refreshed from Airtable.'); return; }
+  var base = props.getProperty('AIRTABLE_BASE_ID') || AIRTABLE_BASE_DEFAULT;
+  var table = props.getProperty('AIRTABLE_TABLE_ID') || AIRTABLE_TABLE_DEFAULT;
+  var url = 'https://api.airtable.com/v0/' + base + '/' + table + '?' + AIRTABLE_FIELDS.map(function (f) {
+    return 'fields%5B%5D=' + encodeURIComponent(f);
+  }).join('&') + '&pageSize=100';
+  var records = [];
+  var offset = '';
+  do {
+    var res = UrlFetchApp.fetch(url + (offset ? '&offset=' + encodeURIComponent(offset) : ''), {
+      muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (res.getResponseCode() !== 200) {
+      Logger.log('Airtable sync skipped: HTTP ' + res.getResponseCode());
+      return;
+    }
+    var body = JSON.parse(res.getContentText());
+    records = records.concat(body.records || []);
+    offset = body.offset || '';
+  } while (offset);
+
+  var sh = ss.getSheetByName('Listings');
+  var cols = headerMap_(sh);
+  var grid = sh.getDataRange().getValues();
+  var addrCol = cols.Address - 1;
+  var byKey = {};
+  for (var i = 1; i < grid.length; i++) {
+    var key = addressKey_(grid[i][addrCol]);
+    if (key) byKey[key] = i + 1;
+  }
+
+  records.forEach(function (rec) {
+    var f = rec.fields || {};
+    var address = String(f['Property Address'] || '').trim();
+    if (!address) return;
+    var key = addressKey_(address);
+    var emails = [f['Seller 1 Email'], f['Seller 2 Email']].map(function (e) { return String(e || '').trim().toLowerCase(); }).filter(function (e) { return /@/.test(e); });
+    var mls = String(f['MLS# & Agent'] || '').match(/\d{5,}/);
+    var zip = String(address).match(/\b(\d{5})\b/);
+    var status = f.Status ? String(f.Status) : '';
+    var values = {
+      Address: address,
+      ZIP: zip ? zip[1] : '',
+      Neighborhood: f['Area, Neighborhood'] ? String(f['Area, Neighborhood']) : '',
+      Status: status,
+      'List Price': f['List Price'] ? String(f['List Price']) : '',
+      'Sq Ft': f.SqFt ? String(f.SqFt) : '',
+      'MLS #': mls ? mls[0] : ''
+    };
+    var row = byKey[key];
+    if (row) {
+      Object.keys(values).forEach(function (name) { setCell_(sh, row, cols, name, values[name]); });
+      if (emails.length) setCell_(sh, row, cols, 'Seller Emails', emails.join(', '));
+      return;
+    }
+    var id = mls ? mls[0] : key.replace(/\s+/g, '-');
+    var show = emails.length ? 'Yes' : '';
+    var blank = {};
+    Object.keys(cols).forEach(function (name) { blank[name] = ''; });
+    blank['Listing ID'] = id;
+    blank['Show In Portal'] = show;
+    Object.keys(values).forEach(function (name) { if (values[name]) blank[name] = values[name]; });
+    if (emails.length) blank['Seller Emails'] = emails.join(', ');
+    var width = sh.getLastColumn();
+    var headers = sh.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim(); });
+    sh.appendRow(headers.map(function (h) { return blank[h] || ''; }));
+    byKey[key] = sh.getLastRow();
+  });
+  Logger.log('Airtable sync read ' + records.length + ' listing' + (records.length === 1 ? '' : 's') + '.');
+}
+
+/**
+ * Optional. Fills blank cells on the seller's own row from IDX Broker featured listings.
+ * Off unless Settings "IDX Broker" is Yes and IDX_BROKER_ACCESS_KEY is set.
+ * The API returns only that account's listings. It cannot search nearby homes or sold comps.
+ */
+function applyIdxFeatured_(ss, settings) {
+  if (!/^y/i.test(String(settings['IDX Broker'] || ''))) {
+    Logger.log('IDX Broker is off. Own-listing facts stay on the sheet until that setting is Yes.');
+    return;
+  }
+  var key = PropertiesService.getScriptProperties().getProperty('IDX_BROKER_ACCESS_KEY');
+  if (!key) { Logger.log('IDX Broker is Yes, but IDX_BROKER_ACCESS_KEY is not set.'); return; }
+  try { applyIdxFeaturedFetch_(ss, key); } catch (e) { Logger.log('IDX Broker featured listings skipped: ' + e); }
+}
+
+function applyIdxFeaturedFetch_(ss, key) {
+  var res = UrlFetchApp.fetch('https://api.idxbroker.com/clients/featured', {
+    muteHttpExceptions: true,
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'accesskey': key,
+      'outputtype': 'json',
+      'apiversion': '1.8.0'
+    }
+  });
+  if (res.getResponseCode() !== 200) {
+    Logger.log('IDX Broker featured listings skipped: HTTP ' + res.getResponseCode());
+    return;
+  }
+  var body = JSON.parse(res.getContentText());
+  var list = [];
+  var bucket = body && body.data ? body.data : body;
+  if (Array.isArray(bucket)) list = bucket;
+  else if (bucket && typeof bucket === 'object') {
+    Object.keys(bucket).forEach(function (k) {
+      var item = bucket[k];
+      if (item && typeof item === 'object' && (item.address || item.listingPrice)) list.push(item);
+    });
+  }
+  var sh = ss.getSheetByName('Listings');
+  var cols = headerMap_(sh);
+  var grid = sh.getDataRange().getValues();
+  var addrCol = cols.Address - 1;
+  var byKey = {};
+  for (var i = 1; i < grid.length; i++) {
+    var keyAddr = addressKey_(grid[i][addrCol]);
+    if (keyAddr) byKey[keyAddr] = i + 1;
+  }
+  var matched = 0;
+  list.forEach(function (item) {
+    var row = byKey[addressKey_(item.address || '')];
+    if (!row) return;
+    matched++;
+    setCellIfBlank_(sh, row, cols, 'List Price', item.listingPrice || item.price || '');
+    setCellIfBlank_(sh, row, cols, 'Status', item.propStatus || item.status || '');
+    setCellIfBlank_(sh, row, cols, 'Beds', item.bedrooms || item.beds || '');
+    setCellIfBlank_(sh, row, cols, 'Baths', item.totalBaths || item.baths || '');
+    setCellIfBlank_(sh, row, cols, 'Sq Ft', item.sqFt || item.sqft || item.squareFeet || '');
+    setCellIfBlank_(sh, row, cols, 'MLS DOM', item.daysOnMarket || item.listingDaysOnMarket || '');
+    setCellIfBlank_(sh, row, cols, 'Listing Link', item.fullDetailsURL || '');
+    setCellIfBlank_(sh, row, cols, 'Photo URL', idxPhoto_(item));
+    var mls = item.mlsNumber || item.listingNumber || '';
+    if (/^\d{5,}$/.test(String(mls))) setCellIfBlank_(sh, row, cols, 'MLS #', String(mls));
+  });
+  Logger.log('IDX Broker featured listings: ' + list.length + ' returned, ' + matched + ' matched a portal row. Nearby and sold listings are not available from this API.');
+}
+
+function setCellIfBlank_(sh, row, colMap, name, value) {
+  var col = colMap[name];
+  if (!col || value === null || value === undefined || value === '') return;
+  var cur = sh.getRange(row, col).getValue();
+  if (cur !== '' && cur !== null && cur !== undefined) return;
+  sh.getRange(row, col).setValue(value);
+}
+
+function idxPhoto_(item) {
+  var img = item.image;
+  if (!img) return '';
+  if (typeof img === 'string') return img;
+  if (img.url) return img.url;
+  if (Object.prototype.toString.call(img) === '[object Array]' && img[0]) return img[0].url || '';
+  var keys = Object.keys(img);
+  if (keys.length && img[keys[0]] && img[keys[0]].url) return img[keys[0]].url;
+  return '';
+}
+
+/** Emails a terms confirmation once a registration is stored. No listing data is included. */
+function confirmVowRegistrations_() {
+  var sa = serviceAccount_();
+  var url = 'https://firestore.googleapis.com/v1/projects/' + sa.project_id + '/databases/(default)/documents/vowRegistrations?pageSize=50';
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + firestoreToken_(sa) } });
+  if (res.getResponseCode() !== 200) { Logger.log('VOW registration mail skipped: HTTP ' + res.getResponseCode()); return; }
+  var docs = JSON.parse(res.getContentText()).documents || [];
+  docs.forEach(function (doc) {
+    var f = doc.fields || {};
+    var email = f.email && f.email.stringValue;
+    var agreed = f.agreed && f.agreed.booleanValue;
+    var agreedAt = (f.agreedAt && f.agreedAt.stringValue) || '';
+    var sent = (f.confirmationSent && f.confirmationSent.stringValue) || '';
+    var version = (f.termsVersion && f.termsVersion.stringValue) || '';
+    if (!email || !agreed || (sent && (!agreedAt || sent >= agreedAt))) return;
+    GmailApp.sendEmail(email, 'Seller portal terms of use',
+      'Hello,\n\nThis confirms you agreed to the Terms of Use for the seller portal of S² Home Partners Real Estate Team, brokered by Momentum Realty.\n\n' +
+      'Agreement version: ' + version + '\n' +
+      'Northeast Florida Multiple Listing Service, Inc. and its participants may access the portal to check that MLS information is displayed according to the rules.\n\n' +
+      'The MLS information is for your personal, non-commercial use. This email does not create a new representation agreement or a financial obligation.\n\n' +
+      '434-713-1221 | 850-328-9800\nS2HomePartners@gmail.com\n');
+    firestore_('patch', 'vowRegistrations/' + email, {
+      confirmationSent: { stringValue: new Date().toISOString() }
+    });
+  });
+}
+
+/** Appends a row when the list price or status changes, then returns the listing's history, oldest first. */
+function recordPrice_(ss, id, price, status, source) {
+  var sh = ss.getSheetByName('Price History');
+  var rows = readTable_(ss, 'Price History').filter(function (r) { return cleanId_(r['Listing ID']) === id; });
+  if (price !== null && price !== undefined && price !== '') {
+    var last = rows.length ? rows[rows.length - 1] : null;
+    var lastPrice = last ? toNum_(last['List Price']) : null;
+    var lastStatus = last ? String(last.Status || '') : '';
+    if (!last || lastPrice !== price || lastStatus !== String(status || '')) {
+      var when = new Date();
+      sh.appendRow([id, when, price, status || '', source || 'Listing record']);
+      rows.push({ Date: when, 'List Price': price, Status: status || '', Source: source || 'Listing record' });
+    }
+  }
+  return rows.map(function (r) {
+    return {
+      date: r.Date ? isoDate_(toDate_(r.Date)) : '',
+      price: toNum_(r['List Price']),
+      status: String(r.Status || ''),
+      source: String(r.Source || '')
+    };
+  }).filter(function (r) { return r.price; });
+}
+
+function clip_(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+/** Team-written headlines from the Market News tab, plus short notes from public rate and ZIP data. */
+function buildNews_(ss, market, zip, trend) {
+  var manual = readTable_(ss, 'Market News').filter(function (r) { return r.Headline; }).map(function (r) {
+    return {
+      date: r.Date ? isoDate_(toDate_(r.Date)) : '',
+      headline: clip_(r.Headline, 140),
+      source: clip_(r.Source || 'S² Home Partners Real Estate Team', 80),
+      url: String(r.URL || ''),
+      summary: clip_(r.Summary, 280)
+    };
+  });
+  var auto = [];
+  if (market && market.rate30) {
+    var week = changePoints_(market.rate30, market.rate30WeekAgo);
+    auto.push({
+      date: market.rateDate || '',
+      headline: '30-year fixed mortgage rate is ' + Number(market.rate30).toFixed(2) + '%',
+      source: 'Freddie Mac',
+      url: 'https://www.freddiemac.com/pmms',
+      summary: week ? week + ' from the prior week. Public weekly average, not an MLS statistic.' : 'Public weekly average, not an MLS statistic.'
+    });
+  }
+  if (trend && zip) {
+    var yoy = trend.medianListPriceYoY;
+    var yoyText = (typeof yoy === 'number' && !isNaN(yoy)) ? ' Median list price is ' + (yoy > 0 ? 'up ' : 'down ') + Math.abs(Math.round(yoy * 100)) + '% from a year ago.' : '';
+    auto.push({
+      date: trend.month || '',
+      headline: 'ZIP ' + zip + ' listing trends',
+      source: 'Realtor.com',
+      url: 'https://www.realtor.com/research/data/',
+      summary: clip_('Public monthly inventory and list-price data for this ZIP.' + yoyText, 280)
+    });
+  }
+  return manual.concat(auto).slice(0, 8);
+}
+
+function changePoints_(now, then) {
+  if (typeof now !== 'number' || typeof then !== 'number' || isNaN(now) || isNaN(then)) return '';
+  var d = now - then;
+  if (Math.abs(d) < 0.005) return 'Unchanged';
+  return (d > 0 ? 'Up ' : 'Down ') + Math.abs(d).toFixed(2) + ' points';
 }
 
 /* ------------------------------------------------------------------ helpers */

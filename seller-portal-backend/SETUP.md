@@ -10,6 +10,102 @@ When you're done:
 - Every morning around 5 AM the portal refreshes from your Google Sheet, your
   Flexmls exports, ShowingTime feedback emails and the latest mortgage rates.
 
+This folder is the updater. It does not run from the website host. Paste it into the
+Google Sheet (step 5) and publish `firestore.rules` in the Firebase console.
+Merging the website pull request does not install the updater, and nothing here
+should be treated as live until the owners say go live.
+
+### Secrets (Script properties, never in git)
+
+| Property | Required | What it is |
+|---|---|---|
+| `SERVICE_ACCOUNT_JSON` | Yes, to publish | Firebase service-account key. Same as step 4. |
+| `AIRTABLE_TOKEN` | No | Airtable personal access token with read access to the CRM base only. When it is missing, the Listings tab is left as typed. |
+| `AIRTABLE_BASE_ID` | No | Defaults to `app4r2ph79gMCsHnX` (S2 Home Partners CRM). |
+| `AIRTABLE_TABLE_ID` | No | Defaults to `tblEYwknqVxtW9yki` (Active Listings). |
+
+The Airtable sync copies address, list price, square feet, status, neighborhood,
+MLS number, and seller emails into this private Sheet. It does not request
+seller names, phone numbers, offers, notes, or door codes. Emails are used only
+to decide who can sign in. They are not written into the report the seller sees.
+
+The Firebase web config in `seller-portal-config.js` (`apiKey`, `authDomain`,
+`projectId`, `appId`) identifies the project. It is not a secret. Access is
+`firestore.rules`.
+
+### VOW License switch (one step at go-live)
+
+realMLS approved the VOW license on December 11, 2026. The portal still keeps
+the switch off.
+
+On the **Settings** tab, change **VOW License** from `No` to `Yes`, then choose
+**Seller Portal > Update portal now**. That is the only switch. Leave it `No`
+until the owners say go live.
+
+While it is `No`, the page shows the seller's own price, status, days on market,
+marketing plan, showings, feedback, price history, public mortgage rates, and
+public ZIP trends. It does not show other people's active, pending, or sold
+listings. After it is `Yes`, those listings are stored separately and the page
+shows them only after the seller registers and agrees to the Terms of Use.
+
+### IDX Broker (optional, off)
+
+The seller portal does not use IDX Broker, `search.buyjacksonvillefl.com`, or
+widget 182332. Those power the public home search.
+
+Set **IDX Broker** to `Yes` and save script property `IDX_BROKER_ACCESS_KEY`
+only if you want the nightly run to fill blank cells on a seller's own row
+(price, status, beds, baths, size, days on market, photo, listing link) from
+IDX Broker featured listings. The key is created in the IDX Broker control
+panel under Home > Access Control. Do not put it in the repo.
+
+Documented API limits, from IDX Broker's own docs (May 2026 support article and
+the developer site): the API does not provide MLS-wide search, lookup by MLS
+number, or sold comps. It returns featured listings for the agents on the
+account. Platinum accounts are limited to 500 requests an hour, Lite to 300.
+One nightly call is inside either limit. The API is included with an active
+IDX Broker account; this draft does not change the plan. Which plan the team
+is on was not verified.
+
+Nearby active listings and sold comps do not come from IDX Broker. Sold comps
+should come from a realMLS/Flexmls Spark VOW feed once that credential exists,
+because the feed can carry internet-display flags and sold status. Until then,
+the Flexmls CSV export remains the coded source. A CSV cannot honor an
+internet opt-out unless the export includes that column.
+
+### Rules this draft does not fully meet
+
+Checked against realMLS Rules and Regulations, Section 14 (file dated 260101)
+and Section 15:
+
+- Section 14.3 requires a username and password, and Section 14.20 says the
+  password is reconfirmed or changed every 90 days. This portal uses a verified
+  email link instead, and asks the seller to agree again every 90 days. It does
+  not store a password. Ask realMLS whether that satisfies 14.3 and 14.20
+  before go-live.
+- Section 14.3 also requires an email that confirms the Terms of Use. The
+  updater sends that email only after it is installed and a registration has
+  been saved. Publishing `firestore.rules` is what allows the page to save the
+  registration. Neither step is done in this pull request.
+- Section 14.3(i) requires the broker-consumer relationship that state law
+  requires, including the listing agreement. The page cannot see that agreement.
+  Turn **Show In Portal** on only for a seller who already has one.
+- Section 14.6 and 14.15 hide internet opt-outs, Coming Soon, expired, and
+  withdrawn listings, and confidential fields such as cumulative days on market
+  and the MLS price-change history. The CSV filter runs only when those columns
+  are in the export. The seller's own price history on the page is the team's
+  record, not that MLS field.
+- Section 14.9 requires a refresh at least every three days. The nightly run
+  meets that if it is installed. The page hides MLS rows older than three days.
+- The realMLS data-products page says a VOW feed includes three years of sold
+  data. Section 14 itself does not state that number. This portal shows sales
+  from the last 90 days only.
+
+Each shown listing gets a `Portal Token` (64 hex characters). The private link
+is `https://buyjacksonvillefl.com/seller-portal.html?t=` plus that token. Treat
+the token like a password. The page sends `no-referrer` so the token is not
+attached when a seller clicks an outbound link.
+
 The pieces:
 
 | Piece | What it does |
@@ -112,7 +208,7 @@ Links to both Drive folders are kept on the **Settings** tab.
 |---|---|
 | Listing ID | Any short ID, e.g. the MLS number. Used to link every other tab. |
 | Show In Portal | `Yes` (set `No` to take it down, e.g. after closing) |
-| Address | Full address, e.g. `75888 Saffron Lane, Yulee, FL 32097` (used to find the home in the export) |
+| Address | Full address, e.g. `123 Sample Lane, Yulee, FL 32097` (used to find the home in the export) |
 | ZIP | `32097` |
 | MLS # | Recommended: the surest way to find the home in the export |
 | Status, List Price, List Date, Beds, Baths, Sq Ft | Optional: filled in from the Flexmls export when blank |

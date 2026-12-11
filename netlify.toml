@@ -24,6 +24,20 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Seller reports are private. Keep the page out of search, and don't send the
+# private-link token to other sites in the Referer header.
+[[headers]]
+  for = "/seller-portal.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/seller-portal"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
 # The map file is fetched after registration. Keep it out of search results.
 [[headers]]
   for = "/data/holiday-lights-2026.json"
