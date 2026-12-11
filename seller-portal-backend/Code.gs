@@ -17,7 +17,7 @@
  */
 
 var TABS = {
-  Listings: ['Listing ID', 'Show In Portal', 'Address', 'ZIP', 'Neighborhood', 'Status', 'List Price', 'List Date', 'MLS #', 'Beds', 'Baths', 'Sq Ft', 'Seller Emails', 'Photo URL', 'Listing Link', 'Agent Note', 'Portal Token'],
+  Listings: ['Listing ID', 'Show In Portal', 'Address', 'ZIP', 'Neighborhood', 'Status', 'List Price', 'List Date', 'MLS DOM', 'MLS #', 'Beds', 'Baths', 'Sq Ft', 'Seller Emails', 'Photo URL', 'Listing Link', 'Agent Note', 'Portal Token'],
   Marketing: ['Listing ID', 'Step', 'Status', 'Date', 'Notes'],
   Feedback: ['Listing ID', 'Date', 'Showing Agent', 'Interest', 'Price Opinion', 'Comments', 'Source'],
   'Weekly Stats': ['Listing ID', 'Week Of', 'Showings', 'Zillow Views', 'Zillow Saves', 'Realtor Views', 'Realtor Saves', 'Homes Views', 'Homes Saves'],
@@ -66,6 +66,7 @@ function setup() {
 
   ensureSetting_(ss, 'Market Note', 'Write a short note about the market here. It shows on every seller\'s page.');
   ensureSetting_(ss, 'VOW License', 'No');
+  ensureSetting_(ss, 'IDX Broker', 'No');
 
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('EXPORTS_FOLDER_ID')) {
@@ -122,6 +123,11 @@ function nightlyUpdate() {
   var market = fetchRates_();
   market.note = settings['Market Note'] && !/^Write a short note/.test(settings['Market Note']) ? String(settings['Market Note']) : '';
   var vowOn = /^y/i.test(String(settings['VOW License'] || ''));
+  applyIdxFeatured_(ss, settings);
+  listings = readTable_(ss, 'Listings').filter(function (l) { return l['Listing ID']; });
+  listCols = headerMap_(listSheet);
+  listGrid = listSheet.getDataRange().getValues();
+  idCol = listCols['Listing ID'] - 1;
 
   var zipTrends = fetchZipTrends_(listings.map(function (l) { return String(l.ZIP || '').trim(); }));
   var photosFolder = ensureFolder_('PHOTOS_FOLDER_ID', 'Seller Portal - Photos');
@@ -144,7 +150,18 @@ function nightlyUpdate() {
       return;
     }
     var report = buildReport_(id, l, marketing, feedback, stats, market, zipTrends, photosFolder, ss, vowOn);
+    var vowPayload = report.vowPayload;
+    delete report.vowPayload;
     var reportJson = JSON.stringify(report);
+    if (vowOn && vowPayload) {
+      firestore_('patch', 'vowListings/' + id, {
+        sellerEmails: { arrayValue: { values: emails.map(function (e) { return { stringValue: e }; }) } },
+        payload: { stringValue: JSON.stringify(vowPayload) },
+        updatedAt: { timestampValue: new Date().toISOString() }
+      });
+    } else {
+      firestore_('delete', 'vowListings/' + id);
+    }
     if (emails.length) {
       firestore_('patch', 'listings/' + id, {
         sellerEmails: { arrayValue: { values: emails.map(function (e) { return { stringValue: e }; }) } },
@@ -170,6 +187,7 @@ function nightlyUpdate() {
       listingIds: { arrayValue: { values: sellers[email].map(function (id) { return { stringValue: id }; }) } }
     });
   });
+  try { confirmVowRegistrations_(); } catch (e) { Logger.log('VOW confirmation mail skipped: ' + e); }
   Logger.log(log.join('\n'));
 }
 
@@ -194,6 +212,8 @@ function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, phot
   var dom = null;
   if (own.dom !== null && own.dom !== undefined && exp.asOfMs) {
     dom = own.dom + (/active|coming/i.test(status) ? Math.max(0, Math.floor((Date.now() - exp.asOfMs) / 864e5)) : 0);
+  } else if (toNum_(l['MLS DOM']) !== null) {
+    dom = toNum_(l['MLS DOM']);
   } else if (listDate) {
     dom = Math.max(0, Math.floor((Date.now() - listDate.getTime()) / 864e5));
   }
@@ -245,25 +265,30 @@ function buildReport_(id, l, marketing, feedback, stats, market, zipTrends, phot
     return w;
   }).sort(function (a, b) { return a.week < b.week ? -1 : 1; });
 
-  var mlsComps = vowOn
-    ? { asOf: exp.asOf, active: comps.active, pending: comps.pending, sold: comps.sold }
-    : { asOf: '', active: [], pending: [], sold: [] };
-  return {
+  var report = {
     updatedAt: new Date().toISOString(),
     listing: listing,
     marketing: plan,
     feedback: fb,
     exposure: { weeks: weeks, totals: totals },
     priceHistory: priceHistory,
-    // Other brokers' listings, including sold prices, stay out until realMLS confirms a VOW license.
+    // mlsDisplay tells the page the switch is on. The listings themselves are not in this object.
     mlsDisplay: !!vowOn,
-    comps: mlsComps,
-    compare: vowOn ? comps.compare : {},
-    zip: vowOn ? comps.zip : {},
+    comps: { asOf: '', active: [], pending: [], sold: [] },
+    compare: {},
+    zip: {},
     zipTrends: zipTrends[zip] || null,
     news: buildNews_(ss, market, zip, zipTrends[zip] || null),
     market: market
   };
+  // Stripped before the report is saved. Written to vowListings/{id} when the switch is on.
+  report.vowPayload = vowOn ? {
+    asOf: exp.asOf,
+    comps: { asOf: exp.asOf, active: comps.active, pending: comps.pending, sold: comps.sold },
+    compare: comps.compare,
+    zip: comps.zip
+  } : null;
+  return report;
 }
 
 /* ------------------------------------------------------------------ Flexmls exports */
@@ -308,7 +333,10 @@ var FIELDS = {
   beds: ['beds', 'bedrooms', 'bedstotal', 'totalbedrooms', 'br', 'bdrms'],
   baths: ['baths', 'bathrooms', 'bathstotal', 'totalbaths', 'bathroomstotal', 'ba'],
   sqft: ['sqft', 'livingarea', 'heatedsqft', 'sqftheated', 'heatedarea', 'sqftliving', 'livingsqft', 'approxsqft', 'squarefeet', 'totalsqft', 'buildingareatotal'],
-  dom: ['dom', 'daysonmarket', 'cdom', 'cumulativedaysonmarket', 'adom'],
+  // Cumulative DOM is a confidential Flexmls field (realMLS Rules section 14.15). Do not display it.
+  dom: ['dom', 'daysonmarket', 'adom'],
+  internet: ['internetdisplay', 'publishtointernet', 'idxyn', 'internetentirelistingdisplayyn'],
+  internetAddress: ['internetaddressdisplayyn', 'publishaddress', 'showaddress'],
   closeDate: ['closedate', 'solddate', 'closingdate', 'closeddate', 'saledate'],
   newConstruction: ['newconstruction', 'newconstructionyn', 'propertycondition', 'constructionstatus', 'newconstructionyesno'],
   mls: ['mls', 'mlsnumber', 'mlsno', 'mlsid', 'listingid', 'listnumber', 'listingnumber', 'mlslistingnumber'],
@@ -319,6 +347,25 @@ var FIELDS = {
 function pick_(row, field) {
   var names = FIELDS[field];
   for (var i = 0; i < names.length; i++) if (row[names[i]] !== undefined && row[names[i]] !== '') return row[names[i]];
+  return '';
+}
+
+function isNo_(v) { return /^(n|no|false|0)$/i.test(String(v || '').trim()); }
+
+/** 'listing' if the seller withheld the listing from the internet, 'address' if only the street is withheld. */
+function internetBlock_(row) {
+  if (isNo_(pick_(row, 'internet'))) return 'listing';
+  if (isNo_(pick_(row, 'internetAddress'))) return 'address';
+  return '';
+}
+
+/** realMLS Rules section 14.15: no Coming Soon, expired, or withdrawn listings on a VOW. Pending may be shown. */
+function vowGroup_(status) {
+  var s = String(status || '');
+  if (/coming\s*soon|expired|withdrawn|incomplete|cancel/i.test(s)) return '';
+  if (/sold|closed/i.test(s)) return 'sold';
+  if (/pend|contract|contingent|under/i.test(s)) return 'pending';
+  if (/active/i.test(s)) return 'active';
   return '';
 }
 
@@ -341,6 +388,8 @@ function analyzeComps_(rows, listing) {
     var mls = String(pick_(r, 'mls')).trim();
     // The seller's own home (matched by MLS # or street address): counted in ZIP totals, never shown as its own competition.
     var isOwn = (ownMls && normalize_(mls) === ownMls) || (ownStreet && normalize_(address.split(',')[0]) === ownStreet);
+    var withheld = internetBlock_(r);
+    if (withheld === 'address' && !isOwn) address = 'Address withheld by seller';
     if (isOwn && !ownRow) {
       var listed = toDate_(pick_(r, 'listDate'));
       ownRow = {
@@ -351,7 +400,7 @@ function analyzeComps_(rows, listing) {
     }
     return {
       address: address,
-      group: /sold|closed/i.test(status) ? 'sold' : /pend|contract|contingent|under/i.test(status) ? 'pending' : /active|coming|new/i.test(status) ? 'active' : '',
+      group: withheld === 'listing' && !isOwn ? '' : vowGroup_(status),
       price: price,
       soldPrice: sold,
       beds: toNum_(pick_(r, 'beds')),
@@ -369,7 +418,13 @@ function analyzeComps_(rows, listing) {
   var group = function (g) { return all.filter(function (c) { return c.group === g; }); };
   var active = group('active'), pending = group('pending'), sold = group('sold');
   var others = function (list) { return list.filter(function (c) { return !c.own; }); };
-  var recentSold = sold.filter(function (c) { return !c.closeMs || now - c.closeMs <= 90 * 864e5; });
+  // Recent sales shown to the seller: closed within 90 days, and never older than three years.
+  // The three-year figure is from the realMLS data-products page, not from Rules section 14.
+  var recentSold = sold.filter(function (c) {
+    if (!c.closeMs) return false;
+    var age = now - c.closeMs;
+    return age >= 0 && age <= 90 * 864e5 && age <= 3 * 365 * 864e5;
+  });
 
   var bySimilarity = function (a, b) {
     if (!listing.sqft) return 0;
@@ -738,6 +793,119 @@ function syncAirtable_(ss) {
     byKey[key] = sh.getLastRow();
   });
   Logger.log('Airtable sync read ' + records.length + ' listing' + (records.length === 1 ? '' : 's') + '.');
+}
+
+/**
+ * Optional. Fills blank cells on the seller's own row from IDX Broker featured listings.
+ * Off unless Settings "IDX Broker" is Yes and IDX_BROKER_ACCESS_KEY is set.
+ * The API returns only that account's listings. It cannot search nearby homes or sold comps.
+ */
+function applyIdxFeatured_(ss, settings) {
+  if (!/^y/i.test(String(settings['IDX Broker'] || ''))) {
+    Logger.log('IDX Broker is off. Own-listing facts stay on the sheet until that setting is Yes.');
+    return;
+  }
+  var key = PropertiesService.getScriptProperties().getProperty('IDX_BROKER_ACCESS_KEY');
+  if (!key) { Logger.log('IDX Broker is Yes, but IDX_BROKER_ACCESS_KEY is not set.'); return; }
+  try { applyIdxFeaturedFetch_(ss, key); } catch (e) { Logger.log('IDX Broker featured listings skipped: ' + e); }
+}
+
+function applyIdxFeaturedFetch_(ss, key) {
+  var res = UrlFetchApp.fetch('https://api.idxbroker.com/clients/featured', {
+    muteHttpExceptions: true,
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'accesskey': key,
+      'outputtype': 'json',
+      'apiversion': '1.8.0'
+    }
+  });
+  if (res.getResponseCode() !== 200) {
+    Logger.log('IDX Broker featured listings skipped: HTTP ' + res.getResponseCode());
+    return;
+  }
+  var body = JSON.parse(res.getContentText());
+  var list = [];
+  var bucket = body && body.data ? body.data : body;
+  if (Array.isArray(bucket)) list = bucket;
+  else if (bucket && typeof bucket === 'object') {
+    Object.keys(bucket).forEach(function (k) {
+      var item = bucket[k];
+      if (item && typeof item === 'object' && (item.address || item.listingPrice)) list.push(item);
+    });
+  }
+  var sh = ss.getSheetByName('Listings');
+  var cols = headerMap_(sh);
+  var grid = sh.getDataRange().getValues();
+  var addrCol = cols.Address - 1;
+  var byKey = {};
+  for (var i = 1; i < grid.length; i++) {
+    var keyAddr = addressKey_(grid[i][addrCol]);
+    if (keyAddr) byKey[keyAddr] = i + 1;
+  }
+  var matched = 0;
+  list.forEach(function (item) {
+    var row = byKey[addressKey_(item.address || '')];
+    if (!row) return;
+    matched++;
+    setCellIfBlank_(sh, row, cols, 'List Price', item.listingPrice || item.price || '');
+    setCellIfBlank_(sh, row, cols, 'Status', item.propStatus || item.status || '');
+    setCellIfBlank_(sh, row, cols, 'Beds', item.bedrooms || item.beds || '');
+    setCellIfBlank_(sh, row, cols, 'Baths', item.totalBaths || item.baths || '');
+    setCellIfBlank_(sh, row, cols, 'Sq Ft', item.sqFt || item.sqft || item.squareFeet || '');
+    setCellIfBlank_(sh, row, cols, 'MLS DOM', item.daysOnMarket || item.listingDaysOnMarket || '');
+    setCellIfBlank_(sh, row, cols, 'Listing Link', item.fullDetailsURL || '');
+    setCellIfBlank_(sh, row, cols, 'Photo URL', idxPhoto_(item));
+    var mls = item.mlsNumber || item.listingNumber || '';
+    if (/^\d{5,}$/.test(String(mls))) setCellIfBlank_(sh, row, cols, 'MLS #', String(mls));
+  });
+  Logger.log('IDX Broker featured listings: ' + list.length + ' returned, ' + matched + ' matched a portal row. Nearby and sold listings are not available from this API.');
+}
+
+function setCellIfBlank_(sh, row, colMap, name, value) {
+  var col = colMap[name];
+  if (!col || value === null || value === undefined || value === '') return;
+  var cur = sh.getRange(row, col).getValue();
+  if (cur !== '' && cur !== null && cur !== undefined) return;
+  sh.getRange(row, col).setValue(value);
+}
+
+function idxPhoto_(item) {
+  var img = item.image;
+  if (!img) return '';
+  if (typeof img === 'string') return img;
+  if (img.url) return img.url;
+  if (Object.prototype.toString.call(img) === '[object Array]' && img[0]) return img[0].url || '';
+  var keys = Object.keys(img);
+  if (keys.length && img[keys[0]] && img[keys[0]].url) return img[keys[0]].url;
+  return '';
+}
+
+/** Emails a terms confirmation once a registration is stored. No listing data is included. */
+function confirmVowRegistrations_() {
+  var sa = serviceAccount_();
+  var url = 'https://firestore.googleapis.com/v1/projects/' + sa.project_id + '/databases/(default)/documents/vowRegistrations?pageSize=50';
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + firestoreToken_(sa) } });
+  if (res.getResponseCode() !== 200) { Logger.log('VOW registration mail skipped: HTTP ' + res.getResponseCode()); return; }
+  var docs = JSON.parse(res.getContentText()).documents || [];
+  docs.forEach(function (doc) {
+    var f = doc.fields || {};
+    var email = f.email && f.email.stringValue;
+    var agreed = f.agreed && f.agreed.booleanValue;
+    var agreedAt = (f.agreedAt && f.agreedAt.stringValue) || '';
+    var sent = (f.confirmationSent && f.confirmationSent.stringValue) || '';
+    var version = (f.termsVersion && f.termsVersion.stringValue) || '';
+    if (!email || !agreed || (sent && (!agreedAt || sent >= agreedAt))) return;
+    GmailApp.sendEmail(email, 'Seller portal terms of use',
+      'Hello,\n\nThis confirms you agreed to the Terms of Use for the seller portal of S² Home Partners Real Estate Team, brokered by Momentum Realty.\n\n' +
+      'Agreement version: ' + version + '\n' +
+      'Northeast Florida Multiple Listing Service, Inc. and its participants may access the portal to check that MLS information is displayed according to the rules.\n\n' +
+      'The MLS information is for your personal, non-commercial use. This email does not create a new representation agreement or a financial obligation.\n\n' +
+      '434-713-1221 | 850-328-9800\nS2HomePartners@gmail.com\n');
+    firestore_('patch', 'vowRegistrations/' + email, {
+      confirmationSent: { stringValue: new Date().toISOString() }
+    });
+  });
 }
 
 /** Appends a row when the list price or status changes, then returns the listing's history, oldest first. */

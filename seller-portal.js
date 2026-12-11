@@ -133,7 +133,7 @@ function renderPriceHistory(rows) {
       const change = delta === null ? '—' : delta === 0 ? 'No change' : (delta > 0 ? '+' : '−') + money(Math.abs(delta));
       return `<tr><td class="${td}">${date(row.date)}</td><td class="${td}">${money(row.price)}</td><td class="${td}">${esc(row.status || '—')}</td><td class="${td}">${change}</td></tr>`;
     }).join('')}</tbody></table></div>`;
-  return section('Your price', 'Price History', body, 'Your own list price. This is not a history of other homes.');
+  return section('Your price', 'Price History', body, 'Our record of your list price. This is not the MLS price-change history, which realMLS treats as confidential.');
 }
 
 function safeUrl(u) {
@@ -189,6 +189,81 @@ function renderExposure(exp) {
   return section('Online exposure', 'Views & Saves', tiles + table, 'How many people are finding your home on the major home search sites.');
 }
 
+const VOW_TERMS_VERSION = 'realmls-vow-2026-01';
+const VOW_TERMS_MS = 90 * 864e5;
+const VOW_KEY = 's2-vow-terms';
+
+function readVowAcceptance() {
+  try {
+    const parsed = JSON.parse(recall(VOW_KEY) || 'null');
+    if (!parsed || parsed.termsVersion !== VOW_TERMS_VERSION || parsed.agreed !== true) return null;
+    if (!parsed.email || !parsed.name || !parsed.expiresAt || Date.parse(parsed.expiresAt) < Date.now()) return null;
+    return parsed;
+  } catch (e) { return null; }
+}
+
+function saveVowAcceptance(name, email) {
+  const now = new Date();
+  const rec = {
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    agreed: true,
+    termsVersion: VOW_TERMS_VERSION,
+    agreedAt: now.toISOString(),
+    expiresAt: new Date(now.getTime() + VOW_TERMS_MS).toISOString(),
+  };
+  store(VOW_KEY, JSON.stringify(rec));
+  return rec;
+}
+
+/* needed: no current agreement. confirm: agreed, email not verified yet. ready: verified email matches. */
+function vowState(sessionEmail) {
+  const rec = readVowAcceptance();
+  if (!rec) return 'needed';
+  if (!sessionEmail) return 'confirm';
+  if (rec.email !== String(sessionEmail).toLowerCase()) return 'needed';
+  return 'ready';
+}
+
+function mlsFresh(asOf) {
+  const t = Date.parse(asOf || '');
+  return !Number.isNaN(t) && Date.now() - t <= 3 * 864e5;
+}
+
+function vowNotice(asOf) {
+  const end = asOf ? date(asOf) : 'the latest refresh';
+  return `<div class="mt-5 space-y-2 text-xs leading-relaxed text-slate-600">
+    <p>The Northeast Florida Multiple Listing Service, Inc. listing information displayed here is deemed reliable but is not guaranteed accurate by the Northeast Florida Multiple Listing Service, Inc.</p>
+    <p>Based on information from Northeast Florida Multiple Listing Service, Inc. through ${end}. Northeast Florida Multiple Listing Service, Inc. does not guarantee and is not in any way responsible for its accuracy. Data maintained by Northeast Florida Multiple Listing Service, Inc. does not reflect all real estate activity in the market.</p>
+    <p>© Northeast Florida Multiple Listing Service, Inc. For your personal, non-commercial use. Refreshed at least every three days. S² Home Partners Real Estate Team, brokered by Momentum Realty · <a href="tel:+14347131221" class="underline">434-713-1221</a> | <a href="tel:+18503289800" class="underline">850-328-9800</a> · <a href="mailto:S2HomePartners@gmail.com" class="underline">S2HomePartners@gmail.com</a> · <a href="/privacy" class="underline">Privacy policy</a>.</p>
+  </div>`;
+}
+
+function vowGate(sessionEmail) {
+  const rec = readVowAcceptance();
+  const mail = sessionEmail || (rec && rec.email) || '';
+  const locked = sessionEmail ? 'readonly' : '';
+  const boxes = [
+    ['relationship', 'I acknowledge that I have a brokerage relationship with S² Home Partners Real Estate Team, brokered by Momentum Realty. This click does not create a new representation agreement or a financial obligation.'],
+    ['personal', 'MLS information I see here is only for my personal, non-commercial use.'],
+    ['interest', 'I have a bona fide interest in the sale or purchase of real estate of the kind shown here.'],
+    ['nocopy', 'I will not copy, redistribute, or retransmit this information except to consider the purchase or sale of an individual property.'],
+    ['copyright', 'I acknowledge that Northeast Florida Multiple Listing Service, Inc. owns the copyright in its listing database.'],
+    ['audit', 'I agree that Northeast Florida Multiple Listing Service, Inc. and its participants may access this portal to check compliance.'],
+  ];
+  return `<form id="vow-terms-form" class="space-y-4" novalidate>
+    <p class="text-sm text-slate-700">Competing listings and recent sales are MLS information. realMLS requires your name, a verified email address, and agreement to these terms before that information is shown. Your own price, showings, and feedback stay visible either way.</p>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <label class="block text-sm">Name<input id="vow-name" required value="${esc(rec && rec.name || '')}" class="mt-1 h-11 w-full rounded-xl border border-momentum-grayLight px-3" /></label>
+      <label class="block text-sm">Email<input id="vow-email" type="email" required ${locked} value="${esc(mail)}" class="mt-1 h-11 w-full rounded-xl border border-momentum-grayLight px-3" /></label>
+    </div>
+    <ul class="space-y-2 text-sm text-slate-700">${boxes.map(([id, label]) => `<li><label class="flex gap-2"><input type="checkbox" name="${id}" required class="mt-1" /><span>${label}</span></label></li>`).join('')}</ul>
+    <p class="text-xs text-slate-500">You will be asked to agree again every 90 days. The <a href="/privacy" class="underline">privacy policy</a> describes how this page uses your name and email. Questions: 434-713-1221 | 850-328-9800.</p>
+    <p id="vow-terms-error" class="hidden text-sm text-rose-700"></p>
+    <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-teal-600 text-sm font-bold text-white hover:bg-teal-700 sm:w-auto sm:px-6">Agree and continue</button>
+  </form>`;
+}
+
 function compsTable(rows, sold) {
   if (!rows?.length) return empty(sold ? 'No recent sales to show.' : 'None right now.');
   const th = 'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500';
@@ -206,14 +281,26 @@ function compsTable(rows, sold) {
     </tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderComps(r) {
+function renderComps(r, sessionEmail) {
   const c = r.comps || {};
   const cmp = r.compare || {};
   if (!r.mlsDisplay) {
-    return section('Your competition', 'How Your Home Compares', empty('Comparable sales and competing listings stay off this page until realMLS confirms the VOW license requested on October 27, 2026. Your own price, days on market, showings, and feedback are still shown above.'));
+    return section('Your competition', 'How Your Home Compares', empty('Competing listings and recent sales stay off this page while the Settings value VOW License is No. At go-live, change that value to Yes and run Update portal now. Your own price, days on market, showings, and feedback stay visible.'));
+  }
+  const state = vowState(sessionEmail);
+  if (state === 'needed') return section('Your competition', 'How Your Home Compares', vowGate(sessionEmail), 'Northeast Florida Multiple Listing Service, Inc. listing information.');
+  if (state === 'confirm') {
+    const rec = readVowAcceptance();
+    return section('Your competition', 'How Your Home Compares', empty('Check ' + (rec ? rec.email : 'your email') + ' and open the confirmation link on this device. Competing listings appear after that email is verified.'));
+  }
+  if ((c.asOf || c.active?.length || c.sold?.length) && !mlsFresh(c.asOf) && !r.sample) {
+    return section('Your competition', 'How Your Home Compares', empty('This MLS information is more than three days old, so it is hidden until the next refresh.') + vowNotice(c.asOf));
   }
   if (!c.active?.length && !c.pending?.length && !c.sold?.length) {
-    return section('Your competition', 'How Your Home Compares', empty('Comparable homes in your ZIP code will appear here after our next market update.'));
+    const waiting = r.vowServer === 'blocked' || r.vowServer === 'not-saved'
+      ? 'Your agreement is saved on this device. Competing listings and recent sales stay hidden until the portal rules are published at go-live and the confirmation email is sent.'
+      : 'Comparable homes in your ZIP code will appear here after our next market update.';
+    return section('Your competition', 'How Your Home Compares', empty(waiting));
   }
   const bars = [['Your home', cmp.yourPricePerSqft, 'bg-teal-600'], ['Active competition (median)', cmp.activeMedianPricePerSqft, 'bg-momentum-blue'], ['Recently sold (median)', cmp.soldMedianPricePerSqft, 'bg-slate-400']].filter((b) => has(b[1]));
   const max = Math.max(...bars.map((b) => b[1]), 1);
@@ -226,8 +313,8 @@ function renderComps(r) {
     + block('Active competition', c.active, false)
     + block('Under contract', c.pending, false)
     + block('Recently sold', c.sold, true)
-    + (c.asOf ? `<p class="mt-4 text-xs text-slate-500">Comparable homes from the MLS as of ${date(c.asOf)}.</p>` : ''),
-  'Homes buyers are comparing yours to, and what similar homes have sold for.');
+    + vowNotice(c.asOf),
+  'Homes buyers are comparing yours to, and what similar homes have sold for. At most 500 listings are shown for any one view; this page shows the closest matches.');
 }
 
 function marketLabel(months) {
@@ -244,11 +331,12 @@ function trend(v, label = 'vs last year') {
   return `${p > 0 ? '+' : ''}${p}% ${label}`;
 }
 
-function renderZip(r) {
+function renderZip(r, sessionEmail) {
   const z = r.zip || {};
   const t = r.zipTrends;
   const zipCode = r.listing.zip || '';
-  const mlsTiles = has(z.active) || has(z.soldLast90) ? `<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+  const mlsAllowed = r.mlsDisplay && vowState(sessionEmail) === 'ready' && (r.sample || mlsFresh(r.comps && r.comps.asOf));
+  const mlsTiles = mlsAllowed && (has(z.active) || has(z.soldLast90)) ? `<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
     ${tile('Active listings', num(z.active), has(z.newConstructionActive) ? `${num(z.newConstructionActive)} new construction` : '')}
     ${tile('Under contract', num(z.pending))}
     ${tile('Sold (90 days)', num(z.soldLast90))}
@@ -312,11 +400,12 @@ function renderMarket(r) {
   return section('The bigger picture', 'Market Conditions', rates + note);
 }
 
-function renderDashboard(report, email, onSignOut) {
+function renderDashboard(report, email, onSignOut, hooks) {
   const d = $('portal-dashboard');
-  const who = email === 'private-link'
-    ? 'Opened with your private link. Anyone with this link can see this listing, so don’t forward it.'
-    : `Signed in as <strong class="text-slate-800">${esc(email)}</strong>`;
+  const sessionEmail = email && email !== 'private-link' ? email : '';
+  const who = sessionEmail
+    ? `Signed in as <strong class="text-slate-800">${esc(sessionEmail)}</strong>`
+    : 'Opened with your private link. Anyone with this link can see this listing, so don’t forward it.';
   const sample = report.sample ? `<p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">Sample preview. These are not real listings, sellers, or MLS records.</p>` : '';
   d.innerHTML = `<div class="space-y-6">
     ${sample}
@@ -329,14 +418,35 @@ function renderDashboard(report, email, onSignOut) {
     ${renderPriceHistory(report.priceHistory)}
     <div class="grid gap-6 lg:grid-cols-2">${renderMarketing(report.marketing || [])}${renderShowings(report)}</div>
     ${renderExposure(report.exposure)}
-    ${renderComps(report)}
-    ${renderZip(report)}
+    ${renderComps(report, sessionEmail)}
+    ${renderZip(report, sessionEmail)}
     ${renderNews(report.news)}
     ${renderMarket(report)}
-    <p class="text-center text-xs text-slate-500">This page is private to this listing. Your own price, showings, and feedback update from our records. Other homes’ sale prices stay hidden until the realMLS VOW license is confirmed. Figures are estimates, not an appraisal. S² Home Partners Real Estate Team, brokered by Momentum Realty · 434-713-1221 | 850-328-9800.</p>
+    <p class="text-center text-xs text-slate-500">This page is private to this listing. Your own price, showings, and feedback update from our records. Other homes’ prices are Northeast Florida Multiple Listing Service, Inc. information and appear only after you register. Figures are estimates, not an appraisal. S² Home Partners Real Estate Team, brokered by Momentum Realty · 434-713-1221 | 850-328-9800.</p>
   </div>`;
   show('portal-dashboard');
   d.querySelectorAll('[data-portal-signout]').forEach((b) => b.addEventListener('click', onSignOut));
+  const form = d.querySelector('#vow-terms-form');
+  if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.querySelector('#vow-name').value.trim();
+    const mail = (sessionEmail || form.querySelector('#vow-email').value).trim().toLowerCase();
+    const err = form.querySelector('#vow-terms-error');
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || !form.checkValidity()) {
+      err.textContent = 'Enter your name and email, and check every box.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (sessionEmail && mail !== sessionEmail) {
+      err.textContent = 'Use the email address you are signed in with.';
+      err.classList.remove('hidden');
+      return;
+    }
+    saveVowAcceptance(name, mail);
+    const next = hooks && hooks.onAccept ? await hooks.onAccept(report, mail) : report;
+    renderDashboard(next || report, sessionEmail || email, onSignOut, hooks);
+  });
 }
 
 /* ---------- sample data for ?demo ---------- */
@@ -410,41 +520,90 @@ async function main() {
   const auth = authMod.getAuth(app);
   const db = fsMod.getFirestore(app);
 
-  if (shareToken) {
-    show('portal-loading');
+  const signOutNow = async () => { await authMod.signOut(auth); store(EMAIL_KEY, null); store(VOW_KEY, null); show('portal-signin'); };
+
+  async function persistVow(report, mail) {
+    const user = auth.currentUser;
+    const verified = user && (user.email || '').toLowerCase() === mail;
+    if (!verified) {
+      try {
+        const keep = shareToken ? '?t=' + shareToken : '';
+        await authMod.sendSignInLinkToEmail(auth, mail, { url: location.origin + location.pathname + keep, handleCodeInApp: true });
+        store(EMAIL_KEY, mail);
+      } catch (err) { console.error('VOW confirmation link failed:', err && err.code); }
+      return report;
+    }
+    const rec = readVowAcceptance();
+    let next = Object.assign({}, report);
     try {
-      const snap = await fsMod.getDoc(fsMod.doc(db, 'shares', shareToken));
-      if (snap.exists() && snap.data().report) {
-        renderDashboard(JSON.parse(snap.data().report), 'private-link', () => { location.href = location.pathname; });
-        return;
+      await fsMod.setDoc(fsMod.doc(db, 'vowRegistrations', mail), {
+        name: rec ? rec.name : '',
+        email: mail,
+        username: mail,
+        agreed: true,
+        termsVersion: VOW_TERMS_VERSION,
+        agreedAt: rec ? rec.agreedAt : new Date().toISOString(),
+        expiresAt: rec ? rec.expiresAt : new Date(Date.now() + VOW_TERMS_MS).toISOString(),
+      }, { merge: true });
+    } catch (err) {
+      console.error('VOW registration was not saved on the server:', err && err.code);
+      next.vowServer = 'not-saved';
+    }
+    const listingId = report.listing && report.listing.id;
+    if (!listingId) return next;
+    try {
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'vowListings', listingId));
+      if (snap.exists() && snap.data().payload) {
+        const vow = JSON.parse(snap.data().payload);
+        next = Object.assign({}, next, { comps: vow.comps || next.comps, compare: vow.compare || {}, zip: vow.zip || {}, vowServer: 'loaded' });
+      } else if (next.vowServer !== 'not-saved') {
+        next.vowServer = 'empty';
       }
-    } catch (err) { console.error('Seller portal link failed:', err && err.code, err); }
-    show('portal-bad-link');
-    return;
+    } catch (err) {
+      console.error('VOW listings are not readable yet:', err && err.code);
+      next.vowServer = next.vowServer === 'not-saved' ? 'not-saved' : 'blocked';
+    }
+    return next;
   }
 
-  const signOutNow = async () => { await authMod.signOut(auth); store(EMAIL_KEY, null); show('portal-signin'); };
-  document.querySelectorAll('[data-portal-signout]').forEach((b) => b.addEventListener('click', signOutNow));
+  const hooks = { onAccept: persistVow };
 
-  // Coming back from the emailed link.
   if (authMod.isSignInWithEmailLink(auth, location.href)) {
-    const finish = async (email) => {
+    const done = async (email) => {
       await authMod.signInWithEmailLink(auth, email, location.href);
       store(EMAIL_KEY, null);
-      history.replaceState(null, '', location.pathname);
+      location.replace(location.pathname + (shareToken ? '?t=' + shareToken : ''));
     };
     const saved = recall(EMAIL_KEY);
     if (saved) {
-      try { await finish(saved); } catch (err) { linkFailed(err); }
+      try { await done(saved); } catch (err) { linkFailed(err); }
     } else {
       show('portal-confirm-email');
       $('portal-confirm-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = $('portal-confirm-input').value.trim().toLowerCase();
-        try { await finish(email); } catch (err) { linkFailed(err); }
+        try { await done($('portal-confirm-input').value.trim().toLowerCase()); } catch (err) { linkFailed(err); }
       });
     }
+    return;
   }
+
+  if (shareToken) {
+    show('portal-loading');
+    let shareReport = null;
+    try {
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'shares', shareToken));
+      if (snap.exists() && snap.data().report) shareReport = JSON.parse(snap.data().report);
+    } catch (err) { console.error('Seller portal link failed:', err && err.code, err); }
+    if (!shareReport) { show('portal-bad-link'); return; }
+    authMod.onAuthStateChanged(auth, async (user) => {
+      const sessionEmail = user && user.email ? user.email.toLowerCase() : '';
+      let report = shareReport;
+      if (sessionEmail && vowState(sessionEmail) === 'ready') report = await persistVow(report, sessionEmail);
+      renderDashboard(report, sessionEmail, signOutNow, hooks);
+    });
+    return;
+  }
+  document.querySelectorAll('[data-portal-signout]').forEach((b) => b.addEventListener('click', signOutNow));
 
   // A link that can't be used: explain why (with Firebase's reason code) and offer a fresh link on the same screen.
   function linkFailed(err) {
@@ -491,7 +650,12 @@ async function main() {
       for (const id of ids) {
         try {
           const snap = await fsMod.getDoc(fsMod.doc(db, 'listings', id));
-          if (snap.exists()) { renderDashboard(JSON.parse(snap.data().report), email, signOutNow); return; }
+          if (snap.exists()) {
+            let report = JSON.parse(snap.data().report);
+            if (vowState(email) === 'ready') report = await persistVow(report, email);
+            renderDashboard(report, email, signOutNow, hooks);
+            return;
+          }
         } catch (err) { reason = 'listing-' + (err.code || 'error'); }
       }
     } catch (err) { reason = 'seller-' + (err.code || 'error'); console.error('Seller portal lookup failed:', err); }
