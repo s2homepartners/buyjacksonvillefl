@@ -10,6 +10,43 @@ When you're done:
 - Every morning around 5 AM the portal refreshes from your Google Sheet, your
   Flexmls exports, ShowingTime feedback emails and the latest mortgage rates.
 
+This folder is the updater. It does not run from the website host. Paste it into the
+Google Sheet (step 5) and publish `firestore.rules` in the Firebase console.
+Merging the website pull request does not install the updater, and nothing here
+should be treated as live until the owners say go live.
+
+### Secrets (Script properties, never in git)
+
+| Property | Required | What it is |
+|---|---|---|
+| `SERVICE_ACCOUNT_JSON` | Yes, to publish | Firebase service-account key. Same as step 4. |
+| `AIRTABLE_TOKEN` | No | Airtable personal access token with read access to the CRM base only. When it is missing, the Listings tab is left as typed. |
+| `AIRTABLE_BASE_ID` | No | Defaults to `app4r2ph79gMCsHnX` (S2 Home Partners CRM). |
+| `AIRTABLE_TABLE_ID` | No | Defaults to `tblEYwknqVxtW9yki` (Active Listings). |
+
+The Airtable sync copies address, list price, square feet, status, neighborhood,
+MLS number, and seller emails into this private Sheet. It does not request
+seller names, phone numbers, offers, notes, or door codes. Emails are used only
+to decide who can sign in. They are not written into the report the seller sees.
+
+The Firebase web config in `seller-portal-config.js` (`apiKey`, `authDomain`,
+`projectId`, `appId`) identifies the project. It is not a secret. Access is
+`firestore.rules`.
+
+### What sellers can see before the VOW license
+
+On the **Settings** tab, `VOW License` stays `No` until realMLS confirms the
+VOW license in writing. While it is `No`, the page shows the seller's own
+price, status, days on market, marketing plan, showings, feedback, price
+history, public mortgage rates, and public ZIP trends. It does not show other
+people's active, pending, or sold listings. Set the value to `Yes` only after
+that confirmation, then run **Update portal now**.
+
+Each shown listing gets a `Portal Token` (64 hex characters). The private link
+is `https://buyjacksonvillefl.com/seller-portal.html?t=` plus that token. Treat
+the token like a password. The page sends `no-referrer` so the token is not
+attached when a seller clicks an outbound link.
+
 The pieces:
 
 | Piece | What it does |
@@ -112,7 +149,7 @@ Links to both Drive folders are kept on the **Settings** tab.
 |---|---|
 | Listing ID | Any short ID, e.g. the MLS number. Used to link every other tab. |
 | Show In Portal | `Yes` (set `No` to take it down, e.g. after closing) |
-| Address | Full address, e.g. `75888 Saffron Lane, Yulee, FL 32097` (used to find the home in the export) |
+| Address | Full address, e.g. `123 Sample Lane, Yulee, FL 32097` (used to find the home in the export) |
 | ZIP | `32097` |
 | MLS # | Recommended: the surest way to find the home in the export |
 | Status, List Price, List Date, Beds, Baths, Sq Ft | Optional: filled in from the Flexmls export when blank |

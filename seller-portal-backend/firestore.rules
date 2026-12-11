@@ -18,5 +18,13 @@ service cloud.firestore {
     match /listings/{listingId} {
       allow get: if signedInEmail() != '' && signedInEmail() in resource.data.sellerEmails;
     }
+
+    // Unguessable private link. The document id is a 64-character hex token.
+    // get is allowed only when the caller already knows that id. list is denied,
+    // so the collection cannot be browsed. The website never writes.
+    match /shares/{token} {
+      allow get: if token.matches('^[a-f0-9]{64}$');
+      allow list: if false;
+    }
   }
 }

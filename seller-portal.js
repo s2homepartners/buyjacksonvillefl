@@ -13,7 +13,8 @@ const config = window.SELLER_PORTAL_FIREBASE || {};
 const demo = new URLSearchParams(location.search).has('demo');
 
 const $ = (id) => document.getElementById(id);
-const VIEWS = ['portal-loading', 'portal-setup', 'portal-signin', 'portal-check-email', 'portal-confirm-email', 'portal-nolisting', 'portal-dashboard'];
+const VIEWS = ['portal-loading', 'portal-setup', 'portal-signin', 'portal-check-email', 'portal-confirm-email', 'portal-nolisting', 'portal-bad-link', 'portal-dashboard'];
+const shareToken = (/^[a-f0-9]{64}$/.test(new URLSearchParams(location.search).get('t') || '')) ? new URLSearchParams(location.search).get('t') : '';
 function show(id) { VIEWS.forEach((v) => $(v).classList.toggle('hidden', v !== id)); }
 
 function store(key, value) { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) {} }
@@ -78,6 +79,7 @@ function renderHeader(r) {
         ${l.mls ? `<span class="text-xs text-slate-500">MLS #${esc(l.mls)}</span>` : ''}
       </div>
       <h2 class="mt-3 font-serif text-3xl font-bold leading-tight text-momentum-blue">${esc(l.address)}</h2>
+      ${l.neighborhood ? `<p class="mt-1 text-sm text-slate-600">${esc(l.neighborhood)}</p>` : ''}
       <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
         ${facts.map(([k, v]) => `<div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">${k}</dt><dd class="mt-0.5 text-lg font-semibold text-slate-800">${v}</dd></div>`).join('')}
       </dl>
@@ -117,6 +119,42 @@ function renderMarketing(items) {
         </div></li>`).join('')}
     </ul>`;
   return section('What we are doing', 'Your Marketing Plan', body);
+}
+
+function renderPriceHistory(rows) {
+  if (!rows?.length) return section('Your price', 'Price History', empty('Price and status changes are recorded automatically. The first entry appears the next time the listing is refreshed.'));
+  const th = 'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500';
+  const td = 'px-3 py-2 text-sm text-slate-700 whitespace-nowrap';
+  const body = `<div class="overflow-x-auto"><table class="min-w-full divide-y divide-momentum-grayLight">
+    <thead><tr><th class="${th}">Date</th><th class="${th}">List price</th><th class="${th}">Status</th><th class="${th}">Change</th></tr></thead>
+    <tbody class="divide-y divide-momentum-grayLight">${rows.map((row, i) => {
+      const prev = i > 0 ? rows[i - 1].price : null;
+      const delta = has(prev) && has(row.price) ? row.price - prev : null;
+      const change = delta === null ? '—' : delta === 0 ? 'No change' : (delta > 0 ? '+' : '−') + money(Math.abs(delta));
+      return `<tr><td class="${td}">${date(row.date)}</td><td class="${td}">${money(row.price)}</td><td class="${td}">${esc(row.status || '—')}</td><td class="${td}">${change}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+  return section('Your price', 'Price History', body, 'Your own list price. This is not a history of other homes.');
+}
+
+function safeUrl(u) {
+  const s = String(u || '').trim();
+  return /^https?:\/\//i.test(s) ? s : '';
+}
+
+function renderNews(items) {
+  if (!items?.length) return section('Local market', 'Market Notes', empty('Market notes appear here from public mortgage rates, public ZIP trends, and notes we write for you.'));
+  const body = `<ul class="space-y-3">${items.map((item) => {
+    const href = safeUrl(item.url);
+    const headline = href
+      ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="text-momentum-blue underline hover:text-teal-700">${esc(item.headline)}</a>`
+      : esc(item.headline);
+    return `<li class="rounded-xl border border-momentum-grayLight p-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-slate-500"><span>${esc(item.source || 'Market note')}</span><span>${date(item.date)}</span></div>
+      <p class="mt-1 font-semibold text-slate-800">${headline}</p>
+      ${item.summary ? `<p class="mt-1 text-sm text-slate-600">${esc(item.summary)}</p>` : ''}
+    </li>`;
+  }).join('')}</ul>`;
+  return section('Local market', 'Market Notes', body, 'Short notes from public sources and from us. Full news articles are linked, not copied.');
 }
 
 function renderShowings(r) {
@@ -171,6 +209,9 @@ function compsTable(rows, sold) {
 function renderComps(r) {
   const c = r.comps || {};
   const cmp = r.compare || {};
+  if (!r.mlsDisplay) {
+    return section('Your competition', 'How Your Home Compares', empty('Comparable sales and competing listings stay off this page until realMLS confirms the VOW license requested on October 27, 2026. Your own price, days on market, showings, and feedback are still shown above.'));
+  }
   if (!c.active?.length && !c.pending?.length && !c.sold?.length) {
     return section('Your competition', 'How Your Home Compares', empty('Comparable homes in your ZIP code will appear here after our next market update.'));
   }
@@ -273,19 +314,26 @@ function renderMarket(r) {
 
 function renderDashboard(report, email, onSignOut) {
   const d = $('portal-dashboard');
+  const who = email === 'private-link'
+    ? 'Opened with your private link. Anyone with this link can see this listing, so don’t forward it.'
+    : `Signed in as <strong class="text-slate-800">${esc(email)}</strong>`;
+  const sample = report.sample ? `<p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">Sample preview. These are not real listings, sellers, or MLS records.</p>` : '';
   d.innerHTML = `<div class="space-y-6">
+    ${sample}
     <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
-      <span>Signed in as <strong class="text-slate-800">${esc(email)}</strong></span>
+      <span>${who}</span>
       <button type="button" data-portal-signout class="font-semibold text-momentum-blue underline hover:text-teal-700">Sign out</button>
     </div>
     ${renderHeader(report)}
     ${renderNote(report)}
+    ${renderPriceHistory(report.priceHistory)}
     <div class="grid gap-6 lg:grid-cols-2">${renderMarketing(report.marketing || [])}${renderShowings(report)}</div>
     ${renderExposure(report.exposure)}
     ${renderComps(report)}
     ${renderZip(report)}
+    ${renderNews(report.news)}
     ${renderMarket(report)}
-    <p class="text-center text-xs text-slate-500">This page is private to you. Market figures come from the MLS and public sources and are updated daily; they are estimates, not an appraisal.</p>
+    <p class="text-center text-xs text-slate-500">This page is private to this listing. Your own price, showings, and feedback update from our records. Other homes’ sale prices stay hidden until the realMLS VOW license is confirmed. Figures are estimates, not an appraisal. S² Home Partners Real Estate Team, brokered by Momentum Realty · 434-713-1221 | 850-328-9800.</p>
   </div>`;
   show('portal-dashboard');
   d.querySelectorAll('[data-portal-signout]').forEach((b) => b.addEventListener('click', onSignOut));
@@ -298,7 +346,17 @@ function sampleReport() {
   const series = Array.from({ length: 26 }, (_, i) => ({ date: ago((25 - i) * 7), value: +(6.9 - i * 0.03 + Math.sin(i / 3) * 0.06).toFixed(2) }));
   return {
     updatedAt: today.toISOString(),
-    listing: { address: '123 Sample Lane, Yulee, FL 32097', zip: '32097', status: 'Active', price: 449900, listDate: ago(24), daysOnMarket: 24, mls: '0000000', beds: 4, baths: 2.5, sqft: 2210, pricePerSqft: 203.6, photo: 'images/eagle-harbor.webp', photos: ['images/eagle-harbor.webp', 'images/wildlight.webp', 'images/amelia-national.jpg', 'images/oakleaf-plantation.webp'], link: '', agentNote: 'Sample note: Great turnout at Saturday’s open house. Two agents asked for disclosures, so we expect a second showing this week.' },
+    sample: true,
+    mlsDisplay: true,
+    listing: { address: '123 Sample Lane, Yulee, FL 32097', zip: '32097', neighborhood: 'Sample Neighborhood', status: 'Active', price: 449900, listDate: ago(24), daysOnMarket: 24, mls: '0000000', beds: 4, baths: 2.5, sqft: 2210, pricePerSqft: 203.6, photo: 'images/eagle-harbor.webp', photos: ['images/eagle-harbor.webp', 'images/wildlight.webp', 'images/amelia-national.jpg', 'images/oakleaf-plantation.webp'], link: '', agentNote: 'Sample note: Great turnout at Saturday’s open house. Two agents asked for disclosures, so we expect a second showing this week.' },
+    priceHistory: [
+      { date: ago(24), price: 469900, status: 'Active', source: 'Sample' },
+      { date: ago(10), price: 449900, status: 'Active', source: 'Sample' },
+    ],
+    news: [
+      { date: ago(3), headline: '30-year fixed mortgage rate is 6.21%', source: 'Freddie Mac', url: 'https://www.freddiemac.com/pmms', summary: 'Sample note from public weekly rate data.' },
+      { date: ago(30), headline: 'ZIP 32097 listing trends', source: 'Realtor.com', url: 'https://www.realtor.com/research/data/', summary: 'Sample note from public monthly ZIP data. Median list price is down 2% from a year ago.' },
+    ],
     marketing: [
       { step: 'Pricing strategy & market analysis', status: 'Done', date: ago(30) },
       { step: 'Professional photography', status: 'Done', date: ago(27) },
@@ -351,6 +409,19 @@ async function main() {
   const app = initializeApp(config);
   const auth = authMod.getAuth(app);
   const db = fsMod.getFirestore(app);
+
+  if (shareToken) {
+    show('portal-loading');
+    try {
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'shares', shareToken));
+      if (snap.exists() && snap.data().report) {
+        renderDashboard(JSON.parse(snap.data().report), 'private-link', () => { location.href = location.pathname; });
+        return;
+      }
+    } catch (err) { console.error('Seller portal link failed:', err && err.code, err); }
+    show('portal-bad-link');
+    return;
+  }
 
   const signOutNow = async () => { await authMod.signOut(auth); store(EMAIL_KEY, null); show('portal-signin'); };
   document.querySelectorAll('[data-portal-signout]').forEach((b) => b.addEventListener('click', signOutNow));
