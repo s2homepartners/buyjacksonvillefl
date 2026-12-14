@@ -27,7 +27,9 @@ need(!gs.includes('Seller 1 First Name') && !gs.includes('Offer Price') && !gs.i
 need(rules.includes('match /shares/{token}') && rules.includes('allow list: if false'), 'share links must not be listable');
 need(rules.includes('vowRegistrations') && rules.includes('vowListings'), 'VOW registration rules must be in the file, unpublished');
 need(setup.includes('AIRTABLE_TOKEN') && setup.includes('SERVICE_ACCOUNT_JSON'), 'setup must document the script properties');
-need(setup.includes('change **VOW License** from `No` to `Yes`'), 'setup must document the one-step VOW switch');
+need(setup.includes('**VOW License** stays `No`'), 'VOW License must stay off until realMLS confirms email-link sign-in');
+need(gs.includes('A missing MLS number does not hide the row'), 'coming-soon listings with no MLS number still get a private link');
+need(gs.includes('coming\\s*soon'), 'other brokers coming-soon rows stay out of comps');
 need(setup.includes('IDX_BROKER_ACCESS_KEY') && setup.includes('Spark'), 'setup must document IDX limits and the sold-comps source');
 
 const privateMarkers = ['Chandelier', 'Saffron', 'Pebble Point', 'Falcon trace', 'Falcon Trace', 'Woodruff', '75888', '1712 ', '2165 ', '8755', '1360 '];

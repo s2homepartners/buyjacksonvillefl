@@ -777,10 +777,13 @@ function syncAirtable_(ss) {
     if (row) {
       Object.keys(values).forEach(function (name) { setCell_(sh, row, cols, name, values[name]); });
       if (emails.length) setCell_(sh, row, cols, 'Seller Emails', emails.join(', '));
+      // A missing MLS number does not hide the row. Coming-soon listings get the same private link.
       return;
     }
+    // No MLS number: still create the row. The nightly run mints a 64-character token.
+    // The link shows this seller's own Airtable facts only. Other brokers' Coming Soon rows are not comps.
     var id = mls ? mls[0] : key.replace(/\s+/g, '-');
-    var show = emails.length ? 'Yes' : '';
+    var show = 'Yes';
     var blank = {};
     Object.keys(cols).forEach(function (name) { blank[name] = ''; });
     blank['Listing ID'] = id;

@@ -36,11 +36,13 @@ The Firebase web config in `seller-portal-config.js` (`apiKey`, `authDomain`,
 ### VOW License switch (one step at go-live)
 
 realMLS approved the VOW license on December 11, 2026. The portal still keeps
-the switch off.
+the switch off, because realMLS has not confirmed that an email link plus a
+90-day re-agreement satisfies the username and password rule.
 
-On the **Settings** tab, change **VOW License** from `No` to `Yes`, then choose
-**Seller Portal > Update portal now**. That is the only switch. Leave it `No`
-until the owners say go live.
+On the **Settings** tab, **VOW License** stays `No`. Competing listings and
+recent sales stay off. Change it to `Yes` and choose **Seller Portal > Update
+portal now** only after realMLS confirms that sign-in method. That is the only
+switch.
 
 While it is `No`, the page shows the seller's own price, status, days on market,
 marketing plan, showings, feedback, price history, public mortgage rates, and
