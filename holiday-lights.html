@@ -997,7 +997,7 @@
             if (params.get(key)) data.set(key, params.get(key).slice(0, 80));
           });
 
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: data })
+          s2SubmitLead(data)
             .then(function () {
               markUnlocked();
               return reveal(true);
@@ -1005,7 +1005,7 @@
             .catch(function () {
               button.disabled = false;
               button.textContent = 'Unlock the map';
-              showError('Something went wrong submitting your request. Please email us at S2HomePartners@gmail.com.');
+              showError('We could not send that. Please call or text 434-713-1221 | 850-328-9800.');
             });
         });
       }

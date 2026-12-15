@@ -723,7 +723,7 @@
       pcsGuideForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(pcsGuideForm);
-        fetch(MILITARY_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        s2SubmitLead(formData)
           .then(() => {
             pcsGuideForm.classList.add('hidden');
             pcsGuideSuccess.classList.remove('hidden');
@@ -736,7 +736,7 @@
             guideLink.remove();
           })
           .catch(() => {
-            alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+            if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
           });
       });
     }
@@ -956,13 +956,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -1008,13 +1008,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
