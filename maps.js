@@ -134,7 +134,7 @@
     if (mode === 'buyer') {
       BASES.forEach(function (b) {
         L.marker([b.lat, b.lng], { icon: L.divIcon({ className: '', html: '<div class="s2m-base"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), title: b.name })
-          .bindPopup('<div class="s2m-pop"><h4>' + b.name + '</h4><small>Military installation</small><p>See our <a href="military-relocation.html" style="padding:0;background:none;color:#1E4A5C!important;text-decoration:underline">PCS hub</a> for relocation help.</p></div>').addTo(baseLayer);
+          .bindPopup('<div class="s2m-pop"><h4>' + b.name + '</h4><small>Military installation</small><p>See our <a href="military-relocation.html" style="padding:0;background:none;color:#0C2340!important;text-decoration:underline">PCS hub</a> for relocation help.</p></div>').addTo(baseLayer);
       });
       baseLayer.addTo(map);
     }

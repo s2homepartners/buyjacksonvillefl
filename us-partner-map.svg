@@ -3,13 +3,13 @@
   <title>Blank map of the United States, territories not included</title>
 <defs>
 <style type="text/css">
-.state {fill:#E2E8F0; transition: fill 0.2s ease;}
+.state {fill:#F4F7FB; transition: fill 0.2s ease;}
 .borders {stroke:#FFFFFF; stroke-width:1.5}
-.has-partner {fill:#1A4B6E; cursor:pointer;}
-.has-partner:hover {fill:#0F2C42;}
-.dccircle.has-partner {fill:#1A4B6E; stroke:#0F2C42; stroke-width:1;}
+.has-partner {fill:#0C2340; cursor:pointer;}
+.has-partner:hover {fill:#071628;}
+.dccircle.has-partner {fill:#0C2340; stroke:#071628; stroke-width:1;}
 .dccircle {display:yes}                      /* set display to yes to show the circle for the District of Columbia, or none to hide it */
-.separator1 {stroke:#B0B0B0; stroke-width:2} /* color and width of lines around Alaska and Hawaii */
+.separator1 {stroke:#C6A35A; stroke-width:2} /* color and width of lines around Alaska and Hawaii */
 </style>
 </defs>
 

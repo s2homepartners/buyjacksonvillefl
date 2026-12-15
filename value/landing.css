@@ -20,7 +20,7 @@
   --lp-paper: #FFFFFF;
   --lp-cream: #FFFFFF;
   --lp-ink: #0C2340;
-  --lp-muted: #3D5270;
+  --lp-muted: #16325A;
   --lp-display: 'Cormorant Garamond', Georgia, serif;
   --lp-body: 'Montserrat', system-ui, sans-serif;
   --lp-script: 'Cormorant Garamond', Georgia, serif;
@@ -291,7 +291,7 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 .mono-board {
   position: relative; border-radius: 18px; padding: 22px 18px 18px;
   background: #FFFFFF; border: 6px solid #0C2340;
-  box-shadow: inset 0 0 0 3px #D9A441, 0 18px 40px rgba(0, 0, 0, .28);
+  box-shadow: inset 0 0 0 3px #C6A35A, 0 18px 40px rgba(0, 0, 0, .28);
 }
 .mono-house { width: 78%; margin: 0 0 0 auto; }
 .mono-deed {
@@ -299,18 +299,18 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
   background: #FFFFFF; color: #0C2340; border: 2px solid #0C2340; border-radius: 4px;
   padding: 6px; transform: rotate(-7deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
 }
-.mono-deed__band { background: #1A2A8C; color: #fff; text-align: center; padding: 6px 4px 7px; border: 1.5px solid #1F2440; }
+.mono-deed__band { background: #0C2340; color: #fff; text-align: center; padding: 6px 4px 7px; border: 1.5px solid #0C2340; }
 .mono-deed__band small { display: block; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
 .mono-deed__band b { display: block; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .04em; line-height: 1.1; }
 .mono-deed ul { list-style: none; margin: 6px 4px 0; padding: 0; font-size: 12px; line-height: 1.55; }
 .mono-deed li { display: flex; justify-content: space-between; gap: 6px; }
-.mono-deed li span:last-child { font-weight: 700; color: #1A2A8C; }
-.mono-deed__foot { margin: 5px 4px 2px; padding-top: 4px; border-top: 1px solid #1F2440; text-align: center; font-size: 11px; font-weight: 700; }
+.mono-deed li span:last-child { font-weight: 700; color: #0C2340; }
+.mono-deed__foot { margin: 5px 4px 2px; padding-top: 4px; border-top: 1px solid #0C2340; text-align: center; font-size: 11px; font-weight: 700; }
 .mono-money { position: absolute; right: -4px; bottom: 0; display: flex; gap: 6px; transform: rotate(4deg); }
 .mono-stack { position: relative; width: 74px; height: 44px; }
 .mono-bill {
   position: absolute; inset: 0; border-radius: 3px; border: 1.5px solid rgba(0, 0, 0, .25);
-  display: grid; place-items: center; font-family: 'League Spartan', sans-serif; font-weight: 800; color: #3A3320;
+  display: grid; place-items: center; font-family: 'League Spartan', sans-serif; font-weight: 800; color: #0C2340;
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .45);
 }
 .mono-bill:nth-child(1) { transform: translate(4px, 6px); }

@@ -1,0 +1,52 @@
+# Weekly Zillow Research refresh. Updates data/market-stats.json on main and
+# nothing else. Netlify publishes that file with the rest of the site.
+# The schedule is on. A manual run is also available from the Actions tab.
+name: Refresh market stats
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-market-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the latest Zillow Research figures
+        run: python3 scripts/refresh-zillow-market.py
+
+      - name: Commit the data file when the figures changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/market-stats.json
+          if git diff --cached --quiet; then
+            echo "Market stats unchanged. No commit."
+            exit 0
+          fi
+          changed="$(git diff --cached --name-only)"
+          if [ "$changed" != "data/market-stats.json" ]; then
+            echo "Refusing to commit because the change is not only the stats file:"
+            echo "$changed"
+            exit 1
+          fi
+          git commit -m "Refresh Zillow Research market stats"
+          git push origin HEAD:main

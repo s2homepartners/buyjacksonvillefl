@@ -145,7 +145,7 @@
     "publisher": { "@id": "https://buyjacksonvillefl.com/#organization" }
   }
   </script>
-<link rel="stylesheet" href="coastal.css?v=7" />
+<link rel="stylesheet" href="coastal.css?v=8" />
   <script src="site.js" defer></script>
 </head>
 <body class="bg-momentum-bgLight font-sans text-slate-800 antialiased">
@@ -360,20 +360,61 @@
       </div>
     </section>
 
-    <section class="market-placeholder" aria-label="Market numbers placeholder">
+    <section id="market-stats" class="market-stats" hidden aria-label="Market numbers from Zillow Research">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.22em] text-teal-200">Northeast Florida right now</p>
         <h2 class="mt-3 max-w-3xl font-serif text-4xl text-white sm:text-6xl">The numbers we watch each week</h2>
-        <p class="market-placeholder__note mt-5">Placeholder. These market figures are not in the site yet. Replace each mark with a sourced number, and name the source and week, before this band is treated as live.</p>
-        <dl>
-          <div><dt>Median list price</dt><dd>Needs a real figure</dd></div>
-          <div><dt>Days on market</dt><dd>Needs a real figure</dd></div>
-          <div><dt>Homes for sale</dt><dd>Needs a real figure</dd></div>
-          <div><dt>Months of supply</dt><dd>Needs a real figure</dd></div>
-          <div><dt>Sale to list</dt><dd>Needs a real figure</dd></div>
-        </dl>
+        <dl id="market-stats-list"></dl>
+        <p id="market-stats-source" class="market-stats__source"></p>
       </div>
     </section>
+    <script>
+      (function () {
+        var root = document.getElementById("market-stats");
+        var list = document.getElementById("market-stats-list");
+        var source = document.getElementById("market-stats-source");
+        if (!root || !list || !source) return;
+        fetch("/data/market-stats.json", { credentials: "same-origin" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("stats");
+            return response.json();
+          })
+          .then(function (data) {
+            var stats = data && data.stats;
+            if (!stats || !stats.length) return;
+            list.replaceChildren();
+            stats.forEach(function (stat) {
+              if (!stat || !stat.value || !stat.label || !stat.geography || !stat.period) return;
+              var item = document.createElement("div");
+              var number = document.createElement("dd");
+              number.textContent = stat.value;
+              var name = document.createElement("dt");
+              name.textContent = stat.label;
+              var where = document.createElement("p");
+              where.className = "market-stats__where";
+              where.textContent = stat.geography + " · " + stat.period;
+              item.append(number, name, where);
+              if (stat.note) {
+                var note = document.createElement("p");
+                note.className = "market-stats__note";
+                note.textContent = stat.note;
+                item.append(note);
+              }
+              list.append(item);
+            });
+            if (!list.children.length) return;
+            source.replaceChildren();
+            source.append("Source: ");
+            var link = document.createElement("a");
+            link.href = (data && data.sourceUrl) || "https://www.zillow.com/research/data/";
+            link.textContent = "Zillow Research";
+            source.append(link);
+            source.append(". Each figure is the latest month published for that series. The geography and month are on the figure.");
+            root.hidden = false;
+          })
+          .catch(function () {});
+      })();
+    </script>
 
     <!-- Featured communities -->
     <section id="communities" class="bg-momentum-bgLight pb-16 pt-6 sm:pb-20">
