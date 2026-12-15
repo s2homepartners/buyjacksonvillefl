@@ -251,10 +251,10 @@
         </div>
 
         <div class="rounded-2xl border border-momentum-grayLight bg-momentum-bgLight p-6 shadow-md sm:p-8">
-          <form id="referralRequestForm" action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="space-y-4">
+          <form id="referralRequestForm" action="#" method="POST" class="space-y-4">
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="formType" value="referral-request" />
-            <input type="hidden" id="ref-subject" name="_subject" value="Referral Request — S² Home Partners Real Estate Team" />
+            <input type="hidden" id="ref-subject" name="_subject" value="NEW LEAD: Referral Request — referral.html" />
             <input type="hidden" id="ref-direct" name="servedDirectly" value="no" />
             <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/referral.html#submitted" />
             <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
@@ -375,10 +375,10 @@
         </div>
 
         <div class="rounded-2xl border border-momentum-grayLight bg-momentum-bgLight p-6 shadow-md sm:p-8">
-          <form id="partnerSignupForm" action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="space-y-4">
+          <form id="partnerSignupForm" action="#" method="POST" class="space-y-4">
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="formType" value="partner-signup" />
-            <input type="hidden" name="_subject" value="Referral Partner Signup — S² Home Partners Real Estate Team" />
+            <input type="hidden" name="_subject" value="NEW LEAD: Referral Partner Signup — referral.html" />
             <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/referral.html#submitted" />
             <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -548,13 +548,13 @@
         if (!backendConfigured) return; // let it submit to FormSubmit normally
         event.preventDefault();
         const formData = new FormData(form);
-        fetch(REFERRAL_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        s2SubmitLead(formData, REFERRAL_BACKEND_URL)
           .then(() => {
             form.classList.add('hidden');
             success.classList.remove('hidden');
           })
           .catch(() => {
-            alert("Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.");
+            if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
           });
       });
     }
@@ -814,13 +814,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -866,13 +866,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }

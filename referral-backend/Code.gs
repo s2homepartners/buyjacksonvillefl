@@ -10,7 +10,8 @@
 // https://docs.google.com/spreadsheets/d/PASTE_THIS_PART/edit
 var SHEET_ID = 'PASTE_YOUR_SHEET_ID_HERE';
 
-var NOTIFY_EMAIL = 'S2HomePartners@gmail.com';
+var NOTIFY_EMAIL = 's2homepartners@gmail.com';
+var BRAND = 'S² Home Partners Real Estate Team, brokered by Momentum Realty';
 
 var REFERRAL_SHEET_NAME = 'Buyer-Seller Referrals';
 var PARTNER_SHEET_NAME = 'Realtor Partners';
@@ -20,7 +21,11 @@ function getSpreadsheet() {
 }
 
 function doPost(e) {
-  var params = e.parameter;
+  try {
+  var params = (e && e.parameter) || {};
+  if (params._honey) {
+    return json_({ ok: true, ignored: 'honey' });
+  }
   var formType = params.formType;
   var ss = getSpreadsheet();
   var timestamp = new Date();
@@ -38,15 +43,9 @@ function doPost(e) {
       params.timeline || '',
       params.message || ''
     ]);
-    sendNotification('New Referral Request', params.name, [
-      ['Name', params.name],
-      ['Email', params.email],
-      ['Phone', params.phone],
-      ['Looking to', params.buyingOrSelling],
-      ['Destination', (params.destCity || '') + ', ' + (params.destState || '')],
-      ['Timeline', params.timeline],
-      ['Message', params.message]
-    ]);
+    var requestPage = params.Page || 'referral.html';
+    var requestFub = notifyAndSync_('Referral Request', requestPage, params, false);
+    sendNotification('NEW LEAD: Referral Request — ' + requestPage, params, requestFub);
   } else if (formType === 'partner-signup') {
     var pSheet = ss.getSheetByName(PARTNER_SHEET_NAME);
     pSheet.appendRow([
@@ -62,19 +61,21 @@ function doPost(e) {
       params.message || '',
       'Yes' // Display on map — change to No on any row to hide it from the map
     ]);
-    sendNotification('New Referral Partner Signup', params.name, [
-      ['Name', params.name],
-      ['Brokerage', params.brokerage],
-      ['Email', params.email],
-      ['Phone', params.phone],
-      ['Location', (params.city || '') + ', ' + (params.state || '')],
-      ['License #', params.license],
-      ['Areas Served', params.areas],
-      ['Message', params.message]
-    ]);
+    var partnerPage = params.Page || 'referral.html';
+    var partnerFub = notifyAndSync_('Referral Partner Signup', partnerPage, params, true);
+    sendNotification('NEW LEAD: Referral Partner Signup — ' + partnerPage, params, partnerFub);
+  } else {
+    return json_({ ok: false, error: 'Unknown referral form' });
   }
 
-  return ContentService.createTextOutput(JSON.stringify({ result: 'success' }))
+  return json_({ ok: true, result: 'success' });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -105,10 +106,56 @@ function doGet(e) {
   return ContentService.createTextOutput('S² Home Partners Real Estate Team referral backend is running.');
 }
 
-function sendNotification(subject, name, fields) {
-  var body = 'New submission from ' + (name || 'Unknown') + '\n\n';
-  fields.forEach(function (f) {
-    body += f[0] + ': ' + (f[1] || '-') + '\n';
+function sendNotification(subject, params, fubStatus) {
+  var lines = [];
+  Object.keys(params || {}).forEach(function (key) {
+    if (key.charAt(0) === '_') return;
+    lines.push(key + ': ' + (params[key] || '-'));
   });
-  MailApp.sendEmail(NOTIFY_EMAIL, subject + ' — S² Home Partners Real Estate Team', body);
+  var body = BRAND + '\n\n' + lines.join('\n') + '\n\nFollow Up Boss: ' + (fubStatus || 'not sent');
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: subject,
+    body: body,
+    name: BRAND,
+    replyTo: params.email || NOTIFY_EMAIL
+  });
+}
+
+function notifyAndSync_(formName, page, params, isPartner) {
+  return postToFollowUpBoss_(formName, page, params, isPartner);
+}
+
+function postToFollowUpBoss_(formName, page, params, isPartner) {
+  var key = PropertiesService.getScriptProperties().getProperty('FUB_API_KEY');
+  if (!key) return 'skipped: set Script Property FUB_API_KEY';
+  var full = String(params.name || '').trim();
+  var parts = full.split(/\s+/);
+  var person = {
+    firstName: parts[0] || '',
+    lastName: parts.slice(1).join(' '),
+    emails: params.email ? [{ value: params.email }] : [],
+    phones: params.phone ? [{ value: params.phone }] : [],
+    tags: isPartner ? ['Referral Partner', 'Website: Referral Partner'] : ['Website: Referral Request']
+  };
+  if (isPartner) person.stage = 'Sphere';
+  var payload = {
+    source: 'buyjacksonvillefl.com',
+    system: 'buyjacksonvillefl.com',
+    type: 'Registration',
+    message: formName + ' — ' + page,
+    person: person
+  };
+  try {
+    var res = UrlFetchApp.fetch('https://api.followupboss.com/v1/events', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Basic ' + Utilities.base64Encode(key + ':') },
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    return res.getResponseCode() + ' ' + res.getContentText().slice(0, 160);
+  } catch (err) {
+    return 'error: ' + err;
+  }
 }

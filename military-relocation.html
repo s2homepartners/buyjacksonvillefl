@@ -639,7 +639,7 @@
           <h3 class="mb-2 font-serif text-2xl font-bold text-momentum-blue">Get Your Free Military PCS Guide</h3>
           <p class="mb-6 text-xs text-slate-600">Fill out the quick form below and your guide will download right away.</p>
 
-          <form id="pcs-guide-form" action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="space-y-4">
+          <form id="pcs-guide-form" action="#" method="POST" class="space-y-4">
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/military-relocation.html#submitted" />
             <input type="hidden" name="_subject" value="New Military PCS Guide Request - S² Home Partners Real Estate Team" />
@@ -723,7 +723,7 @@
       pcsGuideForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(pcsGuideForm);
-        fetch(MILITARY_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        s2SubmitLead(formData)
           .then(() => {
             pcsGuideForm.classList.add('hidden');
             pcsGuideSuccess.classList.remove('hidden');
@@ -736,7 +736,7 @@
             guideLink.remove();
           })
           .catch(() => {
-            alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+            if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
           });
       });
     }
@@ -956,13 +956,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -1008,13 +1008,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }

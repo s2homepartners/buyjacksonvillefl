@@ -1180,7 +1180,7 @@
       </div>
       <p class="mt-2 text-sm text-slate-600">Get current market data, available homes, and new construction options in <span id="leadModalAreaInline">this area</span> — sent straight to your inbox.</p>
 
-      <form action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="mt-6 space-y-4" id="areaLeadForm">
+      <form action="#" method="POST" class="mt-6 space-y-4" id="areaLeadForm">
             <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_subject" id="leadModalSubject" value="Neighborhood Guide Lead — S² Home Partners Real Estate Team" />
         <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/area-guides.html#submitted" />
@@ -1287,13 +1287,13 @@
       areaLeadForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(areaLeadForm);
-        fetch(SITE_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        s2SubmitLead(formData)
           .then(() => {
             areaLeadForm.classList.add('hidden');
             areaLeadFormSuccess.classList.remove('hidden');
           })
           .catch(() => {
-            alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+            if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
           });
       });
     })();
@@ -1511,13 +1511,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -1563,13 +1563,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }

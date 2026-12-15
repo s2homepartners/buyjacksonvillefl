@@ -1,3 +1,45 @@
+/* One lead path for every website form. The Apps Script returns JSON.
+   A failed response shows the call/text line instead of a false thank-you. */
+(function () {
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbybi0InSUyh5Rw45uFUlwg2t29wzsYxWrcKXWuf9NqH9Nprlf_YZ3htq-x4n0pr_I5p_w/exec';
+  window.S2_LEAD_BACKEND_URL = LEAD_URL;
+  window.s2SubmitLead = function (body, url) {
+    var data = body instanceof FormData ? body : new FormData();
+    if (!data.get('Page')) data.append('Page', location.pathname + location.search);
+    if (!data.get('PageUrl')) data.append('PageUrl', location.href);
+    return fetch(url || LEAD_URL, { method: 'POST', mode: 'cors', body: data }).then(function (res) {
+      return res.text().then(function (text) {
+        var parsed = {};
+        try { parsed = JSON.parse(text); } catch (e) { parsed = {}; }
+        if (!res.ok || parsed.ok === false || parsed.result === 'error') {
+          throw new Error('lead');
+        }
+        return parsed;
+      });
+    });
+  };
+  window.s2ShowLeadError = function (form) {
+    var host = form;
+    if (!host || !host.querySelector) {
+      var active = document.activeElement && document.activeElement.form;
+      host = active || document.querySelector('form');
+    }
+    if (!host) return;
+    var box = host.querySelector('[data-lead-error]');
+    if (!box) {
+      box = document.createElement('p');
+      box.setAttribute('data-lead-error', '');
+      box.setAttribute('role', 'alert');
+      box.className = 'mt-3 text-sm font-semibold text-momentum-blue';
+      var button = host.querySelector('[type="submit"]');
+      if (button) button.insertAdjacentElement('afterend', box);
+      else host.appendChild(box);
+    }
+    box.textContent = 'We could not send that. Please call or text 434-713-1221 | 850-328-9800.';
+    box.classList.remove('hidden');
+  };
+})();
+
 /* Sticky masthead contact line on every page that has the shared header. */
 (function () {
   var header = document.querySelector('body > header');
@@ -177,7 +219,7 @@
       data.append('Guide', current.title);
       data.append('Page', location.pathname);
 
-      fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: data })
+      s2SubmitLead(data)
         .then(function () {
           saveContact({ Name: name, Phone: phone, Email: email });
           modal.querySelector('[data-guide-link]').setAttribute('href', current.href);
@@ -187,7 +229,7 @@
         })
         .catch(function () {
           submitBtn.disabled = false;
-          showError('Something went wrong. Please try again, or email us at S2HomePartners@gmail.com.');
+          showError('We could not send that. Please call or text 434-713-1221 | 850-328-9800.');
         });
     });
 
@@ -370,7 +412,7 @@
       data.append('Email', email);
       data.append('Phone', phone);
       data.append('Page', location.pathname);
-      fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: data })
+      s2SubmitLead(data)
         .then(function () {
           remember();
           stepForm.classList.add('hidden');
@@ -379,7 +421,7 @@
         })
         .catch(function () {
           submitBtn.disabled = false;
-          showError('Something went wrong. Email us at S2HomePartners@gmail.com.');
+          showError('We could not send that. Please call or text 434-713-1221 | 850-328-9800.');
         });
     });
 
