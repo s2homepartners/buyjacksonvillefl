@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Start Your Home Search or Sale in Jacksonville | S² Home Partners Real Estate Team</title>
+  <title>Start Your Home Search or Sale in Jacksonville | S² Home Partners</title>
   <meta name="description" content="Tell us your goal, timeline and base, and Sarah &amp; Sarah will send a custom plan for buying, selling or PCSing in Northeast Florida." />
   <link rel="canonical" href="https://buyjacksonvillefl.com/get-started.html" />
-  <meta property="og:title" content="Start Your Home Search or Sale in Jacksonville | S² Home Partners Real Estate Team" />
+  <meta property="og:title" content="Start Your Home Search or Sale in Jacksonville | S² Home Partners" />
   <meta property="og:description" content="Tell us your goal, timeline and base, and Sarah &amp; Sarah will send a custom plan for buying, selling or PCSing in Northeast Florida." />
   <meta property="og:url" content="https://buyjacksonvillefl.com/get-started.html" />
   <meta property="og:image" content="https://buyjacksonvillefl.com/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="S² Home Partners Real Estate Team" />
+  <meta property="og:site_name" content="S² Home Partners Real Estate Team, brokered by Momentum Realty" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Start Your Home Search or Sale in Jacksonville | S² Home Partners Real Estate Team" />
+  <meta name="twitter:title" content="Start Your Home Search or Sale in Jacksonville | S² Home Partners" />
   <meta name="twitter:description" content="Tell us your goal, timeline and base, and Sarah &amp; Sarah will send a custom plan for buying, selling or PCSing in Northeast Florida." />
   <meta name="twitter:image" content="https://buyjacksonvillefl.com/og-cover.jpg" />
   <link rel="preload" href="/fonts/cormorant-garamond-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -25,8 +25,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/fonts.css?v=2" />
   <link rel="stylesheet" href="/tailwind.css?v=1" />
-<link rel="stylesheet" href="coastal.css?v=8" />
+<link rel="stylesheet" href="coastal.css?v=9" />
   <script src="site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Start Your Home Search or Sale in Jacksonville | S² Home Partners","url":"https://buyjacksonvillefl.com/get-started.html","isPartOf":{"@type":"WebSite","name":"S² Home Partners Real Estate Team, brokered by Momentum Realty","url":"https://buyjacksonvillefl.com/"}}</script>
 </head>
 <body class="bg-momentum-bgLight font-sans text-slate-800 antialiased">
 
@@ -200,24 +201,44 @@
           </div>
         </div>
 
-        <div id="buyerTabContent" class="rounded-2xl border border-momentum-grayLight bg-white p-3 shadow-xl sm:p-6">
-          <iframe
-            class="airtable-embed w-full min-h-[580px] rounded-xl border-0"
-            src="https://airtable.com/embed/app4r2ph79gMCsHnX/paglQIvTFjkDItOw6/form"
-            width="100%"
-            height="580"
-            style="background: transparent;">
-          </iframe>
+        <div id="buyerTabContent" class="rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-xl sm:p-8">
+          <h2 class="font-serif text-2xl font-bold text-momentum-blue">Buyer questionnaire</h2>
+          <p class="mt-2 text-sm text-slate-600">We follow up within 24 hours. This form emails the team. An Airtable copy is sent only after the Apps Script properties are set.</p>
+          <form id="buyerIntakeForm" class="mt-6 space-y-4" action="#">
+            <input type="hidden" name="FormType" value="Get Started Buyer" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+            <div><label for="buy-name" class="mb-1 block text-xs font-bold uppercase">Name</label><input id="buy-name" name="Name" required class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+            <div><label for="buy-email" class="mb-1 block text-xs font-bold uppercase">Email</label><input id="buy-email" name="Email" type="email" required class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+            <div><label for="buy-phone" class="mb-1 block text-xs font-bold uppercase">Phone <span class="font-medium normal-case">(optional)</span></label><input id="buy-phone" name="Phone" type="tel" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+            <div><label for="buy-area" class="mb-1 block text-xs font-bold uppercase">Area</label><input id="buy-area" name="Area" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" placeholder="Yulee, Jacksonville, a base" /></div>
+            <div><label for="buy-when" class="mb-1 block text-xs font-bold uppercase">Timeline</label><input id="buy-when" name="Timeline" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+            <div><label for="buy-mil" class="mb-1 block text-xs font-bold uppercase">Military move?</label><select id="buy-mil" name="Military" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+            <div><label for="buy-note" class="mb-1 block text-xs font-bold uppercase">Anything else?</label><textarea id="buy-note" name="Message" rows="4" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base"></textarea></div>
+            <button type="submit" class="w-full rounded-xl bg-momentum-blue py-4 text-sm font-bold text-white">Send my request</button>
+          </form>
+          <div id="buyerIntakeForm-success" class="hidden py-8 text-center"><p class="font-serif text-2xl font-bold text-momentum-blue">Thanks. Request received.</p></div>
         </div>
 
-        <div id="sellerTabContent" class="hidden rounded-2xl border border-momentum-grayLight bg-white p-3 shadow-xl sm:p-6">
-          <iframe
-            class="airtable-embed w-full min-h-[580px] rounded-xl border-0"
-            src="https://airtable.com/embed/app4r2ph79gMCsHnX/pagOTqIbo52GnC3VQ/form"
-            width="100%"
-            height="580"
-            style="background: transparent;">
-          </iframe>
+        <div id="sellerTabContent" class="hidden rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-xl sm:p-8">
+          <h2 class="font-serif text-2xl font-bold text-momentum-blue">Home value follow-up</h2>
+          <p class="mt-2 text-sm text-slate-600">Two steps. We reply within 24 hours. This is not an instant estimate.</p>
+          <form id="sellerIntakeForm" class="mt-6 space-y-4" action="#">
+            <input type="hidden" name="FormType" value="Get Started Home Value" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+            <div data-seller-step="1">
+              <label for="sell-address" class="mb-1 block text-xs font-bold uppercase">Property address</label>
+              <input id="sell-address" name="Address" required class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" />
+              <button type="button" id="seller-next" class="mt-4 w-full rounded-xl bg-momentum-blue py-4 text-sm font-bold text-white">Continue</button>
+            </div>
+            <div data-seller-step="2" hidden>
+              <div><label for="sell-name" class="mb-1 block text-xs font-bold uppercase">Name</label><input id="sell-name" name="Name" required class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+              <div class="mt-4"><label for="sell-email" class="mb-1 block text-xs font-bold uppercase">Email</label><input id="sell-email" name="Email" type="email" required class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+              <div class="mt-4"><label for="sell-phone" class="mb-1 block text-xs font-bold uppercase">Phone <span class="font-medium normal-case">(optional)</span></label><input id="sell-phone" name="Phone" type="tel" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+              <div class="mt-4"><label for="sell-when" class="mb-1 block text-xs font-bold uppercase">Timeline</label><input id="sell-when" name="Timeline" class="w-full rounded-xl border border-momentum-grayLight px-4 py-3 text-base" /></div>
+              <button type="submit" class="mt-4 w-full rounded-xl bg-momentum-blue py-4 text-sm font-bold text-white">Request my home value</button>
+            </div>
+          </form>
+          <div id="sellerIntakeForm-success" class="hidden py-8 text-center"><p class="font-serif text-2xl font-bold text-momentum-blue">Thanks. We will follow up within 24 hours.</p></div>
         </div>
 
         <p class="mt-6 text-center text-xs text-momentum-gray">
@@ -288,6 +309,29 @@
 
       buyerBtn.addEventListener('click', () => showTab('buyer'));
       sellerBtn.addEventListener('click', () => showTab('seller'));
+
+      function sendForm(form, successId) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          s2SubmitLead(new FormData(form))
+            .then(function () {
+              form.classList.add('hidden');
+              document.getElementById(successId).classList.remove('hidden');
+            })
+            .catch(function () {
+              if (window.s2ShowLeadError) window.s2ShowLeadError(form);
+            });
+        });
+      }
+      sendForm(document.getElementById('buyerIntakeForm'), 'buyerIntakeForm-success');
+      var sellerForm = document.getElementById('sellerIntakeForm');
+      document.getElementById('seller-next').addEventListener('click', function () {
+        var address = sellerForm.querySelector('[name="Address"]');
+        if (!address.value.trim()) { address.focus(); return; }
+        sellerForm.querySelector('[data-seller-step="1"]').hidden = true;
+        sellerForm.querySelector('[data-seller-step="2"]').hidden = false;
+      });
+      sendForm(sellerForm, 'sellerIntakeForm-success');
     })();
   </script>
   <!-- ==========================================================================
@@ -322,7 +366,7 @@
       </span>
     </a>
     <button type="button" data-action="open-value-modal" class="group flex items-center gap-3">
-      <span class="whitespace-nowrap rounded-lg bg-momentum-blueDark px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">Instant Home Value</span>
+      <span class="whitespace-nowrap rounded-lg bg-momentum-blueDark px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">Home Value Request</span>
       <span class="flex h-14 w-14 items-center justify-center rounded-full border border-momentum-grayLight bg-white/90 text-momentum-blue shadow-md backdrop-blur-md transition-all hover:-translate-y-0.5 hover:shadow-lg">
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
       </span>
@@ -412,16 +456,16 @@
     </a>
   </div>
 
-  <!-- Instant Home Value modal (shared by mobile bar + desktop widget) -->
+  <!-- Home Value Request modal (shared by mobile bar + desktop widget) -->
   <div id="mobile-value-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-900/60 p-4">
     <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
       <button type="button" id="mobile-value-close-btn" aria-label="Close" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-2xl leading-none text-momentum-gray transition-colors hover:text-momentum-blue">&times;</button>
-      <p class="text-xs font-bold uppercase tracking-widest text-teal-600">Free, No-Obligation</p>
-      <h3 class="mt-1 font-serif text-2xl font-bold text-momentum-blue">Instant Home Value</h3>
+      <p class="text-xs font-bold uppercase tracking-widest text-teal-600">24-hour follow-up</p>
+      <h3 class="mt-1 font-serif text-2xl font-bold text-momentum-blue">Home Value Request</h3>
       <p class="mt-2 text-sm text-slate-600">Tell us your address and we'll send your home's current market value and equity estimate.</p>
       <form id="mobileValueForm" class="mt-5 space-y-3">
         <input type="hidden" name="FormType" value="Hero Seller Lead" />
-        <input type="hidden" name="_subject" value="New Instant Home Value Request - S² Home Partners Real Estate Team" />
+        <input type="hidden" name="_subject" value="New Home Value Request Request - S² Home Partners Real Estate Team" />
         <div>
           <label for="mobile-value-address" class="sr-only">Property Address</label>
           <input id="mobile-value-address" type="text" name="Address" required placeholder="Property Address" class="h-14 w-full rounded-xl border border-momentum-grayLight px-4 text-base text-slate-800 placeholder:text-momentum-gray transition-colors focus:border-momentum-blue focus:outline-none focus:ring-2 focus:ring-momentum-blue/30" />
@@ -471,7 +515,7 @@
         });
       }
 
-      // --- Instant Home Value modal (triggered from mobile bar AND desktop widget) ---
+      // --- Home Value Request modal (triggered from mobile bar AND desktop widget) ---
       const valueTriggers = document.querySelectorAll('[data-action="open-value-modal"]');
       const valueModal = document.getElementById('mobile-value-modal');
       const valueCloseBtn = document.getElementById('mobile-value-close-btn');

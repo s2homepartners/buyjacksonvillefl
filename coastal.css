@@ -583,6 +583,75 @@ body > footer .lux-legal {
 }
 .market-stats .market-stats__source a { color: var(--gold-bright); }
 
+/* Footer copyright sits on navy. Keep it white, and give the link row a 44px tap height. */
+footer.bg-slate-900 { color: #fff; }
+footer.bg-slate-900 p,
+footer.bg-slate-900 address { color: #fff; }
+footer.bg-slate-900 .lux-legal { color: rgba(255, 255, 255, 0.92); }
+footer.bg-slate-900 a {
+  color: #fff;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.2rem;
+}
+
+/* 16px fields so iOS does not zoom, without restyling IDX widgets. */
+main form input,
+main form select,
+main form textarea,
+#mobile-value-modal input,
+#mobile-value-modal select,
+#mobile-value-modal textarea,
+#ask-sarah-modal input,
+#ask-sarah-modal textarea,
+#guide-modal input,
+#quiz-modal input,
+#quiz-modal select,
+#quiz-modal textarea { font-size: 16px; }
+
+/* One floating action: Call / Text. Search and home value stay in the page. */
+#mobile-bottom-nav .grid { grid-template-columns: 1fr; }
+#mobile-bottom-nav a[href*="home-search"],
+#mobile-bottom-nav button[data-action="open-value-modal"],
+#desktop-quick-actions > a,
+#desktop-quick-actions > button[data-action="open-value-modal"],
+#ask-sarah-fab { display: none !important; }
+
+/* Reserve the contact bar so it does not push the header after site.js runs. */
+body > header { position: relative; padding-top: 2.15rem; }
+.lux-contact { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
+
+/* IDX widgets: cap photo height and brand the links IDX injects. */
+#featured-listings img,
+#idx-sold-widget img {
+  max-height: 240px;
+  width: 100%;
+  object-fit: cover;
+}
+#featured-listings a,
+#idx-sold-widget a {
+  color: var(--navy);
+  font-weight: 600;
+}
+.idx-disclaimer {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--navy-mid);
+}
+
+/* Flodesk embeds on the referral page. If a form is inside an iframe, set the button to navy in Flodesk. */
+#fd-form-6a8dc65cb8123dcfc8c0d9c1 button,
+#fd-form-6a8dc89ef09380a7989114a1 button,
+.fd-button,
+.fd-form button {
+  background: #0C2340 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
