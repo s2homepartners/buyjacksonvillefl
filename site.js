@@ -134,7 +134,7 @@
         '<p class="mt-2 text-sm text-slate-600">Tell us where to reach you and your guide will download right away.</p>' +
         '<form class="mt-5 space-y-3" novalidate>' +
           '<div><label for="guide-name" class="sr-only">Full Name</label><input id="guide-name" type="text" name="Name" required autocomplete="name" placeholder="Full Name" class="' + FIELD + '" /></div>' +
-          '<div><label for="guide-phone" class="sr-only">Phone</label><input id="guide-phone" type="tel" name="Phone" required autocomplete="tel" placeholder="Phone Number" class="' + FIELD + '" /></div>' +
+          '<div><label for="guide-phone" class="sr-only">Phone, optional</label><input id="guide-phone" type="tel" name="Phone" autocomplete="tel" placeholder="Phone (optional)" class="' + FIELD + '" /></div>' +
           '<div><label for="guide-email" class="sr-only">Email</label><input id="guide-email" type="email" name="Email" required autocomplete="email" placeholder="Email Address" class="' + FIELD + '" /></div>' +
           '<p data-guide-error class="hidden text-sm text-rose-700"></p>' +
           '<button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-teal-600 text-sm font-bold text-white shadow-md transition-colors hover:bg-teal-700 disabled:opacity-60">Send My Guide</button>' +
@@ -204,8 +204,8 @@
       var name = form.Name.value.trim();
       var phone = form.Phone.value.trim();
       var email = form.Email.value.trim();
-      if (!name || !phone || !email) return showError('Please fill in your name, phone and email.');
-      if (phone.replace(/\D/g, '').length < 10) return showError('Please enter a phone number with area code.');
+      if (!name || !email) return showError('Please fill in your name and email. Phone is optional.');
+      if (phone && phone.replace(/\D/g, '').length < 10) return showError('Please enter a phone number with area code, or leave it blank.');
       if (!form.Email.checkValidity()) return showError('Please enter a valid email address.');
       errorBox.classList.add('hidden');
       submitBtn.disabled = true;
@@ -430,4 +430,167 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSignup);
   else initSignup();
+})();
+
+/* Analytics and the Google review link. Paste IDs here and nowhere else.
+   Leave a value empty and that tag does not load. */
+window.S2_ANALYTICS = window.S2_ANALYTICS || {
+  ga4MeasurementId: '',
+  metaPixelId: ''
+};
+window.S2_REVIEWS = window.S2_REVIEWS || {
+  googleReviewUrl: ''
+};
+
+(function () {
+  var cfg = window.S2_ANALYTICS || {};
+  var ga = String(cfg.ga4MeasurementId || '').trim();
+  var pixel = String(cfg.metaPixelId || '').trim();
+
+  function track(name, params) {
+    if (ga && window.gtag) window.gtag('event', name, params || {});
+    if (pixel && window.fbq) window.fbq('trackCustom', name, params || {});
+  }
+  window.s2Track = track;
+
+  if (ga) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ga);
+  }
+  if (pixel) {
+    !function (f, b, e, v, n, t, s2) {
+      if (f.fbq) return;
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s2 = b.getElementsByTagName(e)[0]; s2.parentNode.insertBefore(t, s2);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', pixel);
+    window.fbq('track', 'PageView');
+  }
+
+  var orig = window.s2SubmitLead;
+  if (orig) {
+    window.s2SubmitLead = function (body, url) {
+      return orig(body, url).then(function (parsed) {
+        var formName = '';
+        try { formName = (body && body.get && (body.get('FormType') || body.get('formType') || body.get('_subject'))) || ''; } catch (e) {}
+        track('generate_lead', { form_name: String(formName || 'website form'), page: location.pathname });
+        return parsed;
+      });
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) track('phone_click', { link_url: href });
+    if (href.indexOf('sms:') === 0) track('sms_click', { link_url: href });
+  });
+
+  var reviewUrl = String((window.S2_REVIEWS && window.S2_REVIEWS.googleReviewUrl) || '').trim();
+  var slot = document.getElementById('google-review-slot');
+  if (slot && reviewUrl) {
+    slot.hidden = false;
+    slot.innerHTML = '<a href="' + reviewUrl.replace(/"/g, '') + '" target="_blank" rel="noopener noreferrer">Read our Google reviews</a>';
+  }
+})();
+
+/* Optional, unchecked text-message consent on lead forms. */
+(function () {
+  function addConsent(form) {
+    if (!form || form.querySelector('[name="SmsConsent"]')) return;
+    if (form.id === 'seller-login' || form.closest('#seller-portal')) return;
+    if (!form.querySelector('[name="Email"], [name="email"], [name="Name"], [name="name"]')) return;
+    var button = form.querySelector('[type="submit"]');
+    if (!button) return;
+    var wrap = document.createElement('label');
+    wrap.className = 'mt-2 flex items-start gap-2 text-left text-xs leading-relaxed text-slate-600';
+    wrap.innerHTML = '<input type="checkbox" name="SmsConsent" value="yes" class="mt-1 h-4 w-4 shrink-0" /> <span>You may text me about this request. Optional. Message and data rates may apply. Reply STOP to opt out.</span>';
+    button.parentNode.insertBefore(wrap, button);
+  }
+  function run() { document.querySelectorAll('form').forEach(addConsent); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+/* Home value modal: address first, then contact. The follow-up is within 24 hours. */
+(function () {
+  function setup(form) {
+    if (!form || form.getAttribute('data-two-step')) return;
+    var address = form.querySelector('[name="Address"]');
+    var button = form.querySelector('[type="submit"]');
+    if (!address || !button) return;
+    form.setAttribute('data-two-step', '1');
+    var step = 1;
+    Array.prototype.forEach.call(form.children, function (child) {
+      if (child.contains(address) || child === button || (child.querySelector && child.querySelector('[type="submit"]'))) return;
+      if (child.querySelector && child.querySelector('input, select, textarea')) child.hidden = true;
+      child.setAttribute('data-value-later', '1');
+    });
+    var heading = document.getElementById('mobile-value-modal');
+    button.textContent = 'Continue';
+    form.addEventListener('submit', function (e) {
+      if (step !== 1) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!address.value.trim()) { address.focus(); return; }
+      step = 2;
+      form.querySelectorAll('[data-value-later]').forEach(function (el) { el.hidden = false; });
+      button.textContent = 'Request My Home Value';
+    }, true);
+    if (heading) {
+      var h = heading.querySelector('h3');
+      if (h) h.textContent = 'Home Value Request';
+    }
+  }
+  function run() { document.querySelectorAll('#mobileValueForm').forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+/* Hero search: city or ZIP goes to IDX results, active listings only. */
+window.s2IdxSearchUrl = function (raw) {
+  var q = String(raw || '').trim();
+  var basic = 'https://search.buyjacksonvillefl.com/idx/search/basic';
+  var results = 'https://search.buyjacksonvillefl.com/idx/results/listings?pt=sfr&idxStatus[]=active';
+  if (!q) return basic;
+  var places = window.S2_IDX_PLACES || {};
+  var key = q.toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s+(fl|florida)$/, '');
+  var zip = key.match(/^(\d{5})(?:-\d{4})?$/);
+  var place = places[zip ? zip[1] : key];
+  if (!place) {
+    var keys = Object.keys(places);
+    var hit = keys.filter(function (k) { return k.indexOf(key) !== -1 || key.indexOf(k) !== -1; });
+    if (hit.length === 1) place = places[hit[0]];
+  }
+  if (!place) return results + '&ccz=city&city[]=' + encodeURIComponent(q);
+  var param = place.type === 'zipcode' ? 'zipcode[]' : (place.type === 'county' ? 'county[]' : 'city[]');
+  return results + '&ccz=' + encodeURIComponent(place.type) + '&' + param + '=' + encodeURIComponent(place.id);
+};
+
+/* Ask Sarah stays available from the single Call / Text button. */
+(function () {
+  function run() {
+    var pop = document.getElementById('mobile-call-popover');
+    var fab = document.getElementById('ask-sarah-fab');
+    if (!pop || !fab || pop.querySelector('[data-open-ask]')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-open-ask', '');
+    btn.className = 'mt-2 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-momentum-blue px-4 py-3 text-sm font-bold text-white';
+    btn.textContent = 'Ask a question';
+    btn.addEventListener('click', function () { fab.click(); pop.classList.add('hidden'); });
+    pop.appendChild(btn);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
