@@ -1,3 +1,23 @@
+/* Sticky masthead contact line on every page that has the shared header. */
+(function () {
+  var header = document.querySelector('body > header');
+  if (!header || document.getElementById('lux-contact')) return;
+  var bar = document.createElement('div');
+  bar.id = 'lux-contact';
+  bar.className = 'lux-contact';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Contact S² Home Partners Real Estate Team, brokered by Momentum Realty');
+  bar.innerHTML =
+    '<p class="lux-contact__brand">S² Home Partners Real Estate Team, brokered by Momentum Realty</p>' +
+    '<p class="lux-contact__line">' +
+      '<a href="tel:+14347131221">434-713-1221</a>' +
+      '<span aria-hidden="true"> | </span>' +
+      '<a href="tel:+18503289800">850-328-9800</a>' +
+      '<span class="lux-contact__email"><span aria-hidden="true"> · </span><a href="mailto:s2homepartners@gmail.com">s2homepartners@gmail.com</a></span>' +
+    '</p>';
+  header.insertBefore(bar, header.firstChild);
+})();
+
 /* Overlay header: on pages that open with a dark hero band, the header sits transparent over the hero
    and turns solid white once the visitor scrolls. Pages without a dark hero keep the normal header. */
 (function () {

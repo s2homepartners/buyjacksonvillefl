@@ -5,26 +5,25 @@
    looks like part of buyjacksonvillefl.com and only the theme changes. */
 
 :root {
-  /* Site palette (matches the Tailwind config on the main site) */
-  --lp-site-blue: #1E4A5C;
-  --lp-site-blue-dark: #112B37;
-  --lp-site-sand: #F6F1E7;
-  --lp-site-line: #E6DFD2;
-  --lp-site-gray: #6B7A80;
-  --lp-site-footer: #16303B;
+  /* Navy, gold, and white. Month copy still changes; these colors do not. */
+  --lp-site-blue: #0C2340;
+  --lp-site-blue-dark: #071628;
+  --lp-site-sand: #FFFFFF;
+  --lp-site-line: rgba(12, 35, 64, 0.16);
+  --lp-site-gray: #16325A;
+  --lp-site-footer: #071628;
 
-  /* Theme defaults; a month's page overrides these */
-  --lp-primary: #1E4A5C;
-  --lp-primary-deep: #112B37;
-  --lp-accent: #B8894A;
-  --lp-accent-ink: #112B37;
-  --lp-paper: #FFFDF9;
-  --lp-cream: #F6F1E7;
-  --lp-ink: #293A43;
-  --lp-muted: #53636A;
-  --lp-display: 'Newsreader', Georgia, serif;
-  --lp-body: 'Source Sans 3', system-ui, sans-serif;
-  --lp-script: 'Great Vibes', cursive;
+  --lp-primary: #0C2340;
+  --lp-primary-deep: #071628;
+  --lp-accent: #C6A35A;
+  --lp-accent-ink: #0C2340;
+  --lp-paper: #FFFFFF;
+  --lp-cream: #FFFFFF;
+  --lp-ink: #0C2340;
+  --lp-muted: #3D5270;
+  --lp-display: 'Cormorant Garamond', Georgia, serif;
+  --lp-body: 'Montserrat', system-ui, sans-serif;
+  --lp-script: 'Cormorant Garamond', Georgia, serif;
   --lp-radius: 14px;
 }
 
@@ -150,11 +149,11 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 .lp-field input {
   width: 100%; height: 50px; padding: 0 14px;
   font: inherit; font-size: 16px; color: var(--lp-ink);
-  background: #fff; border: 1.5px solid #D8D0C0; border-radius: 10px;
+  background: #fff; border: 1.5px solid rgba(12, 35, 64, 0.22); border-radius: 2px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .lp-field input:focus { outline: none; border-color: var(--lp-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-primary) 22%, transparent); }
-.lp-field input[aria-invalid="true"] { border-color: #B5503F; }
+.lp-field input[aria-invalid="true"] { border-color: #C6A35A; }
 .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .lp-btn {
@@ -173,7 +172,7 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 
 .lp-form__error {
   margin: 0; padding: 10px 12px; border-radius: 8px;
-  background: #FBEFEA; color: #9A4234; font-size: 0.92rem;
+  background: #fff; color: #0C2340; border: 1px solid #C6A35A; font-size: 0.92rem;
 }
 .lp-form__fine { margin: 2px 0 0; font-size: 0.78rem; color: var(--lp-muted); text-align: center; }
 
@@ -206,18 +205,18 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 }
 @media (min-width: 640px) { .lp-letter { padding: 44px 48px; } }
 .lp-letter p { font-size: 1.12rem; line-height: 1.75; }
-.lp-letter .lp-signoff { margin: 8px 0 6px; font-family: var(--lp-script); font-size: 2.6rem; line-height: 1; color: var(--lp-primary); }
+.lp-letter .lp-signoff { margin: 8px 0 6px; font-family: var(--lp-display); font-style: italic; font-weight: 500; font-size: 2.2rem; line-height: 1; color: var(--lp-primary); }
 .lp-letter .lp-ps { font-size: 1rem; color: var(--lp-muted); margin: 0; }
 .lp-ps strong { color: var(--lp-ink); }
 .lp-letter__eyebrow { color: var(--lp-primary); }
-.lp-greeting { margin: 0 0 10px !important; font-family: var(--lp-script); font-size: 2.8rem !important; line-height: 1.1 !important; color: var(--lp-primary); }
+.lp-greeting { margin: 0 0 10px !important; font-family: var(--lp-display); font-style: italic; font-weight: 500; font-size: 2.8rem !important; line-height: 1.1 !important; color: var(--lp-primary); }
 .lp-closing { margin: 4px 0 10px !important; font-weight: 700; color: var(--lp-ink); }
 .lp-highlight { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--lp-accent) 45%, transparent) 60%); font-weight: 600; }
 
 /* Lists inside the letter: recipe, report-card grades, checklist, guest check */
 .lp-list { margin: 0 0 1em; padding-left: 1.3em; font-size: 1.08rem; line-height: 1.7; }
 .lp-grades, .lp-checklist { list-style: none; margin: 0 0 1.2em; padding: 0; font-size: 1.05rem; }
-.lp-grades li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted #C9C3B6; }
+.lp-grades li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted rgba(12, 35, 64, 0.28); }
 .lp-grades b { color: var(--lp-primary); text-align: right; }
 .lp-grades small { font-weight: 400; color: var(--lp-muted); }
 .lp-checklist li { position: relative; padding: 5px 0 5px 30px; line-height: 1.5; }
@@ -227,17 +226,17 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 }
 .lp-check {
   margin: 8px 0 1.2em; padding: 18px 20px; border-radius: 6px;
-  background: #E9F1E6; border: 1px solid #B9C9B3; color: #22302A;
+  background: #fff; border: 1px solid #C6A35A; color: #0C2340;
   font-family: 'Patrick Hand', 'Source Sans 3', sans-serif; transform: rotate(-1deg);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
-.lp-check .lp-check__title { margin: 0 0 8px; font-family: Georgia, serif; font-size: 1.7rem !important; font-weight: 700; letter-spacing: 0.02em; color: #2F2A26; }
+.lp-check .lp-check__title { margin: 0 0 8px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem !important; font-weight: 500; letter-spacing: 0.02em; color: #0C2340; }
 .lp-check ul { list-style: none; margin: 0; padding: 0; }
-.lp-check li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #C7D6C1; font-size: 1.05rem; }
-.lp-check li b { color: #1F3A5F; }
+.lp-check li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(12, 35, 64, 0.16); font-size: 1.05rem; }
+.lp-check li b { color: #0C2340; }
 .lp-check .lp-check__total { margin: 10px 0 4px; font-size: 1.1rem; }
 .lp-check .lp-check__total span { font-weight: 700; text-transform: uppercase; }
-.lp-check .lp-check__fine { margin: 0; font-size: 0.85rem !important; color: #4D5A52; }
+.lp-check .lp-check__fine { margin: 0; font-size: 0.85rem !important; color: #16325A; }
 
 /* "What's in your report" cards */
 .lp-perks { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
@@ -273,31 +272,31 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 .lp-team__links a:hover { background: var(--lp-site-blue); color: #fff; }
 
 /* ---------- Footer (injected by landing.js) ---------- */
-.lp-footer { background: var(--lp-site-footer); color: #9AA5A8; padding: 30px 0; text-align: center; font-size: 0.88rem; }
+.lp-footer { background: var(--lp-site-footer); color: rgba(255,255,255,.78); padding: 30px 0; text-align: center; font-size: 0.88rem; border-top: 1px solid #C6A35A; }
 .lp-footer p { margin: 0; }
 .lp-footer nav { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 0.8rem; }
-.lp-footer a { color: #CBC3B2; text-decoration: none; }
+.lp-footer a { color: #fff; text-decoration: none; }
 .lp-footer a:hover { color: #fff; }
 
 /* ---------- January artwork: Monopoly-style board (drawn, no images) ---------- */
 .lp-board-edge {
   height: 18px;
   background: repeating-linear-gradient(90deg,
-    #5B2C83 0 56px, #F5EEDC 56px 60px, #2E8B57 60px 116px, #F5EEDC 116px 120px,
-    #E4C243 120px 176px, #F5EEDC 176px 180px, #C8373B 180px 236px, #F5EEDC 236px 240px,
-    #E5873A 240px 296px, #F5EEDC 296px 300px, #D96BA6 300px 356px, #F5EEDC 356px 360px,
-    #7DC3E8 360px 416px, #F5EEDC 416px 420px, #7A4A2B 420px 476px, #F5EEDC 476px 480px);
+    #0C2340 0 56px, #FFFFFF 56px 60px, #C6A35A 60px 116px, #FFFFFF 116px 120px,
+    #0C2340 120px 176px, #FFFFFF 176px 180px, #C6A35A 180px 236px, #FFFFFF 236px 240px,
+    #0C2340 240px 296px, #FFFFFF 296px 300px, #C6A35A 300px 356px, #FFFFFF 356px 360px,
+    #0C2340 360px 416px, #FFFFFF 416px 420px, #C6A35A 420px 476px, #FFFFFF 476px 480px);
 }
 .mono-art { position: relative; max-width: 520px; margin: 0 auto; padding: 8px 0 24px; }
 .mono-board {
   position: relative; border-radius: 18px; padding: 22px 18px 18px;
-  background: #F5EEDC; border: 6px solid #0F1A5E;
+  background: #FFFFFF; border: 6px solid #0C2340;
   box-shadow: inset 0 0 0 3px #D9A441, 0 18px 40px rgba(0, 0, 0, .28);
 }
 .mono-house { width: 78%; margin: 0 0 0 auto; }
 .mono-deed {
   position: absolute; left: 6px; top: 34%; width: 47%; min-width: 170px;
-  background: #FFFCF4; color: #1F2440; border: 2px solid #1F2440; border-radius: 4px;
+  background: #FFFFFF; color: #0C2340; border: 2px solid #0C2340; border-radius: 4px;
   padding: 6px; transform: rotate(-7deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
 }
 .mono-deed__band { background: #1A2A8C; color: #fff; text-align: center; padding: 6px 4px 7px; border: 1.5px solid #1F2440; }
@@ -317,9 +316,9 @@ body.lp-loading main, body.lp-loading [data-lp-team] { visibility: hidden; }
 .mono-bill:nth-child(1) { transform: translate(4px, 6px); }
 .mono-bill:nth-child(2) { transform: translate(2px, 3px); }
 .mono-bill span { background: rgba(255, 255, 255, .7); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; font-size: 12px; }
-.mono-stack--500 .mono-bill { background: #E9C98E; }
-.mono-stack--100 .mono-bill { background: #CFE0B4; }
-.mono-stack--50 .mono-bill { background: #BCD6EA; }
+.mono-stack--500 .mono-bill { background: #C6A35A; }
+.mono-stack--100 .mono-bill { background: #E4C77A; }
+.mono-stack--50 .mono-bill { background: #FFFFFF; }
 @media (max-width: 420px) {
   .mono-art { padding-bottom: 40px; }
   .mono-deed { min-width: 150px; top: 40%; }

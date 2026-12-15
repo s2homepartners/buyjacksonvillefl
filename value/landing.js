@@ -15,7 +15,7 @@
   var FORM_TYPE = 'Mailer Home Value Lead';
 
   var TEAM = {
-    name: 'S² Home Partners Real Estate Team',
+    name: 'S² Home Partners Real Estate Team, brokered by Momentum Realty',
     agents: 'Sarah Fuller & Sarah Luther',
     brokerage: 'Momentum Realty',
     phones: [
@@ -77,9 +77,10 @@
     el.className = 'lp-footer';
     el.innerHTML =
       '<div class="lp-wrap">' +
-        '<p style="margin-bottom:10px;font-size:.8rem;line-height:1.6">S² Home Partners Real Estate Team | Momentum Realty<br>13475 Atlantic Blvd, Ste 8, Office S206, Jacksonville, FL 32225<br>' +
-          '<a href="tel:+18503289800">850-328-9800</a></p>' +
-        '<p>&copy; ' + new Date().getFullYear() + ' S² Home Partners Real Estate Team | Momentum Realty. All rights reserved.</p>' +
+        '<p style="margin-bottom:10px;font-size:.8rem;line-height:1.6">S² Home Partners Real Estate Team, brokered by Momentum Realty<br>13475 Atlantic Blvd, Ste 8, Office S206, Jacksonville, FL 32225<br>' +
+          '<a href="mailto:s2homepartners@gmail.com">s2homepartners@gmail.com</a><br>Call or text <a href="tel:+14347131221">434-713-1221</a> | <a href="tel:+18503289800">850-328-9800</a></p>' +
+        '<p style="font-size:.72rem;letter-spacing:.03em;line-height:1.5">Equal Housing Opportunity. Real estate brokerage services are provided through Momentum Realty (EAB RE Investments LLC). S² Home Partners Real Estate Team is not a separate brokerage.</p>' +
+        '<p>&copy; ' + new Date().getFullYear() + ' S² Home Partners Real Estate Team, brokered by Momentum Realty. All rights reserved.</p>' +
         '<nav aria-label="Footer">' +
           '<a href="/">Home</a>' +
           '<a href="/sell.html">Sell</a>' +
@@ -127,8 +128,6 @@
     return { key: chosen, cfg: all[chosen], preview: false };
   }
 
-  var GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=';
-
   function applyTheme(active) {
     var cfg = active.cfg, c = cfg.colors || {}, root = document.documentElement.style;
     var map = {
@@ -137,13 +136,32 @@
       eyebrow: '--lp-eyebrow', paper: '--lp-paper', cream: '--lp-cream', ink: '--lp-ink', muted: '--lp-muted'
     };
     Object.keys(map).forEach(function (k) { if (c[k]) root.setProperty(map[k], c[k]); });
-    if (cfg.font && cfg.font.family) {
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = GOOGLE_FONTS + cfg.font.google + '&display=swap';
-      document.head.appendChild(link);
-      root.setProperty('--lp-display', "'" + cfg.font.family + "', 'Source Sans 3', sans-serif");
-    }
+    /* Brand palette and type stay navy, gold, and white, with Cormorant Garamond and Montserrat.
+       Month themes still supply the words and artwork. */
+    var brand = {
+      '--lp-primary': '#0C2340',
+      '--lp-primary-deep': '#071628',
+      '--lp-accent': '#C6A35A',
+      '--lp-accent-ink': '#0C2340',
+      '--lp-hero-bg': '#0C2340',
+      '--lp-hero-ink': '#FFFFFF',
+      '--lp-hero-sub': '#E4C77A',
+      '--lp-hero-muted': 'rgba(255,255,255,.82)',
+      '--lp-eyebrow': '#C6A35A',
+      '--lp-paper': '#FFFFFF',
+      '--lp-cream': '#FFFFFF',
+      '--lp-ink': '#0C2340',
+      '--lp-muted': '#3D5270',
+      '--lp-display': "'Cormorant Garamond', Georgia, serif",
+      '--lp-body': "'Montserrat', system-ui, sans-serif",
+      '--lp-script': "'Cormorant Garamond', Georgia, serif",
+      '--lp-site-blue': '#0C2340',
+      '--lp-site-blue-dark': '#071628',
+      '--lp-site-sand': '#FFFFFF',
+      '--lp-site-line': 'rgba(12,35,64,.16)',
+      '--lp-site-footer': '#071628'
+    };
+    Object.keys(brand).forEach(function (k) { root.setProperty(k, brand[k]); });
     document.body.classList.toggle('lp-upper', !!cfg.uppercase);
     document.body.setAttribute('data-month', active.key);
 
