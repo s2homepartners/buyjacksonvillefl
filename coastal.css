@@ -477,6 +477,112 @@ body > footer .lux-legal {
   main > section:first-child h1.font-serif { font-size: clamp(2.45rem, 11vw, 3.4rem); }
 }
 
+/* Utilities that still painted teal, sky, emerald, indigo, amber, slate, or rose. */
+.text-slate-400,
+.text-slate-500,
+.text-slate-900 { color: var(--navy-mid); }
+.text-amber-700,
+.text-amber-800,
+.text-amber-900,
+.text-amber-950 { color: var(--gold-ink); }
+.text-amber-200,
+.text-sky-200,
+.text-emerald-200,
+.text-indigo-200 { color: var(--gold-bright); }
+.bg-sky-600,
+.bg-indigo-600,
+.bg-slate-700,
+.bg-slate-800 { background-color: var(--navy); color: var(--white); }
+.bg-emerald-600,
+.bg-amber-600 { background-color: var(--gold); color: var(--navy); }
+.bg-slate-200,
+.bg-slate-300,
+.bg-slate-400 { background-color: var(--white); }
+.border-slate-200,
+.border-slate-300,
+.border-slate-700,
+.border-amber-200,
+.divide-momentum-grayLight > :not([hidden]) ~ :not([hidden]) { border-color: var(--line); }
+.accent-teal-600 { accent-color: var(--gold); }
+
+.from-slate-950,
+.from-slate-950\/90,
+.from-emerald-950\/90,
+.from-indigo-950\/90,
+.from-sky-950\/90,
+.from-amber-950\/90,
+.from-teal-700 {
+  --tw-gradient-from: rgba(7, 22, 40, 0.92) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-slate-950\/75,
+.via-slate-950\/70,
+.via-slate-950\/65,
+.via-emerald-950\/60,
+.via-indigo-950\/60,
+.via-sky-950\/60,
+.via-amber-950\/60,
+.via-teal-800 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(7, 22, 40, 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-slate-950\/25,
+.to-slate-950\/30,
+.to-slate-950\/40,
+.to-sky-950,
+.to-teal-800,
+.to-teal-950 {
+  --tw-gradient-to: var(--navy-deep) var(--tw-gradient-to-position);
+}
+
+/* Live market band. Hidden until data/market-stats.json loads. */
+.market-stats {
+  background: var(--navy);
+  color: var(--white);
+}
+.market-stats h2 { color: var(--white); }
+.market-stats dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 2.5rem 0 0;
+}
+@media (min-width: 900px) {
+  .market-stats dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.market-stats dt {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.market-stats dd {
+  margin: 0;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: var(--white);
+}
+.market-stats .market-stats__where,
+.market-stats .market-stats__note {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+.market-stats .market-stats__source {
+  max-width: 46rem;
+  margin: 2rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+.market-stats .market-stats__source a { color: var(--gold-bright); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

@@ -1,0 +1,78 @@
+{
+  "source": "Zillow Research",
+  "sourceUrl": "https://www.zillow.com/research/data/",
+  "retrieved": "2026-12-15",
+  "stats": [
+    {
+      "id": "median_list_price",
+      "label": "Median list price",
+      "value": "$568,300",
+      "raw": 568300.0,
+      "geography": "Nassau County",
+      "regionId": "1251",
+      "regionName": "Nassau County",
+      "period": "October 2026",
+      "periodEnd": "2026-10-31",
+      "definition": "Median list price, smooth, all homes, monthly.",
+      "url": "https://files.zillowstatic.com/research/public_csvs/mlp/County_mlp_uc_sfrcondo_sm_month.csv"
+    },
+    {
+      "id": "days_to_pending",
+      "label": "Days to pending",
+      "value": "101",
+      "raw": 101.0,
+      "geography": "Nassau County",
+      "regionId": "1251",
+      "regionName": "Nassau County",
+      "period": "October 2026",
+      "periodEnd": "2026-10-31",
+      "definition": "Mean days from list date to pending, smooth, all homes, monthly.",
+      "url": "https://files.zillowstatic.com/research/public_csvs/mean_doz_pending/County_mean_doz_pending_uc_sfrcondo_sm_month.csv"
+    },
+    {
+      "id": "for_sale_inventory",
+      "label": "For-sale inventory",
+      "value": "813",
+      "raw": 813.0,
+      "geography": "Nassau County",
+      "regionId": "1251",
+      "regionName": "Nassau County",
+      "period": "October 2026",
+      "periodEnd": "2026-10-31",
+      "definition": "Unique listings active at any time in the month, smooth, all homes.",
+      "url": "https://files.zillowstatic.com/research/public_csvs/invt_fs/County_invt_fs_uc_sfrcondo_sm_month.csv"
+    },
+    {
+      "id": "sale_to_list",
+      "label": "Sale to list",
+      "value": "97.6%",
+      "raw": 0.9757192901628212,
+      "geography": "Nassau County",
+      "regionId": "1251",
+      "regionName": "Nassau County",
+      "period": "September 2026",
+      "periodEnd": "2026-09-30",
+      "definition": "Median sale price divided by list price, smooth, all homes, monthly.",
+      "url": "https://files.zillowstatic.com/research/public_csvs/median_sale_to_list/County_median_sale_to_list_uc_sfrcondo_sm_month.csv"
+    },
+    {
+      "id": "months_of_supply",
+      "label": "Months of supply",
+      "value": "5.4",
+      "raw": 5.4004,
+      "geography": "Jacksonville metro",
+      "regionId": "394714",
+      "regionName": "Jacksonville, FL",
+      "period": "October 2026",
+      "periodEnd": "2026-10-31",
+      "definition": "For-sale inventory divided by homes sold in the same month. Zillow does not publish a county sales count, so this uses the Jacksonville metro.",
+      "note": "For-sale inventory divided by homes sold that month.",
+      "inputs": {
+        "inventory": 10223.0,
+        "sales": 1893.0,
+        "inventoryUrl": "https://files.zillowstatic.com/research/public_csvs/invt_fs/Metro_invt_fs_uc_sfrcondo_sm_month.csv",
+        "salesUrl": "https://files.zillowstatic.com/research/public_csvs/sales_count_now/Metro_sales_count_now_uc_sfrcondo_month.csv"
+      }
+    }
+  ]
+}

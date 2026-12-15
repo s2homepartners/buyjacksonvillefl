@@ -369,7 +369,7 @@ function sparkline(points) {
   const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
   const w = 300, h = 60;
   const xy = vals.map((v, i) => `${((i / (vals.length - 1)) * w).toFixed(1)},${(h - 4 - ((v - min) / span) * (h - 8)).toFixed(1)}`).join(' ');
-  return `<svg viewBox="0 0 ${w} ${h}" class="mt-3 h-16 w-full" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="#3F7A68" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+  return `<svg viewBox="0 0 ${w} ${h}" class="mt-3 h-16 w-full" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="#C6A35A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
     <div class="flex justify-between text-[11px] text-slate-500"><span>${date(points[0].date, { month: 'short', year: 'numeric' })}</span><span>${date(points[points.length - 1].date, { month: 'short', year: 'numeric' })}</span></div>`;
 }
 

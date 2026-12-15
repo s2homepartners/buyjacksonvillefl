@@ -206,25 +206,25 @@
     monopoly:
       '<div class="mono-art"><div class="mono-board">' +
       '<svg class="mono-house" viewBox="0 0 320 270" xmlns="http://www.w3.org/2000/svg">' +
-        '<ellipse cx="160" cy="252" rx="140" ry="12" fill="#0F1A5E" opacity=".18"/>' +
-        '<rect x="18" y="214" width="34" height="30" rx="3" fill="#2B2B33"/><rect x="33" y="186" width="5" height="30" fill="#6B4A2B"/>' +
-        '<circle cx="35" cy="168" r="26" fill="#3E8E4E"/><circle cx="24" cy="160" r="12" fill="#57A862"/><circle cx="44" cy="176" r="11" fill="#2F7A40"/>' +
-        '<rect x="268" y="214" width="34" height="30" rx="3" fill="#2B2B33"/><rect x="283" y="186" width="5" height="30" fill="#6B4A2B"/>' +
-        '<circle cx="285" cy="168" r="26" fill="#3E8E4E"/><circle cx="274" cy="160" r="12" fill="#57A862"/><circle cx="294" cy="176" r="11" fill="#2F7A40"/>' +
-        '<rect x="92" y="40" width="22" height="44" fill="#E8DCC0" stroke="#1F2440" stroke-width="3"/>' +
-        '<rect x="66" y="108" width="188" height="136" fill="#F3E9D2" stroke="#1F2440" stroke-width="3"/>' +
-        '<polygon points="52,112 160,44 268,112" fill="#1A2A8C" stroke="#1F2440" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M78 98 L160 46 L242 98" fill="none" stroke="#3446B0" stroke-width="3" opacity=".7"/>' +
-        '<rect x="146" y="72" width="28" height="26" rx="13" fill="#0F1A5E" stroke="#F3E9D2" stroke-width="3"/>' +
-        '<g fill="#1A2A8C" stroke="#F3E9D2" stroke-width="3"><rect x="84" y="124" width="36" height="40"/><rect x="200" y="124" width="36" height="40"/><rect x="84" y="186" width="36" height="40"/><rect x="200" y="186" width="36" height="40"/></g>' +
-        '<g stroke="#F3E9D2" stroke-width="2.5"><line x1="102" y1="124" x2="102" y2="164"/><line x1="84" y1="144" x2="120" y2="144"/><line x1="218" y1="124" x2="218" y2="164"/><line x1="200" y1="144" x2="236" y2="144"/><line x1="102" y1="186" x2="102" y2="226"/><line x1="84" y1="206" x2="120" y2="206"/><line x1="218" y1="186" x2="218" y2="226"/><line x1="200" y1="206" x2="236" y2="206"/></g>' +
-        '<rect x="126" y="124" width="68" height="20" rx="2" fill="#1A2A8C" stroke="#1F2440" stroke-width="2"/>' +
-        '<text x="160" y="138" text-anchor="middle" font-family="League Spartan, sans-serif" font-weight="800" font-size="10.5" fill="#F5EEDC" letter-spacing=".5">PARK PLACE</text>' +
-        '<path d="M128 160 h64 l-6 14 h-52 z" fill="#1A2A8C" stroke="#1F2440" stroke-width="2"/>' +
-        '<rect x="140" y="174" width="40" height="70" rx="4" fill="#0F1A5E" stroke="#1F2440" stroke-width="2"/>' +
-        '<circle cx="172" cy="212" r="3" fill="#D9A441"/><rect x="132" y="244" width="56" height="8" fill="#2B2B33"/>' +
-        '<g fill="#3E8E4E"><circle cx="80" cy="244" r="9"/><circle cx="96" cy="246" r="8"/><circle cx="112" cy="245" r="9"/><circle cx="208" cy="245" r="9"/><circle cx="224" cy="246" r="8"/><circle cx="240" cy="244" r="9"/></g>' +
-        '<g transform="translate(232 18) rotate(32)"><circle cx="0" cy="0" r="20" fill="#D9A441" stroke="#8F6229" stroke-width="3"/><circle cx="0" cy="0" r="8" fill="#F5EEDC" stroke="#8F6229" stroke-width="2.5"/><rect x="18" y="-5" width="62" height="10" rx="2" fill="#D9A441" stroke="#8F6229" stroke-width="2.5"/><rect x="62" y="5" width="7" height="12" fill="#D9A441" stroke="#8F6229" stroke-width="2.5"/><rect x="72" y="5" width="7" height="8" fill="#D9A441" stroke="#8F6229" stroke-width="2.5"/></g>' +
+        '<ellipse cx="160" cy="252" rx="140" ry="12" fill="#071628" opacity=".18"/>' +
+        '<rect x="18" y="214" width="34" height="30" rx="3" fill="#071628"/><rect x="33" y="186" width="5" height="30" fill="#8A6A24"/>' +
+        '<circle cx="35" cy="168" r="26" fill="#0C2340"/><circle cx="24" cy="160" r="12" fill="#16325A"/><circle cx="44" cy="176" r="11" fill="#0C2340"/>' +
+        '<rect x="268" y="214" width="34" height="30" rx="3" fill="#071628"/><rect x="283" y="186" width="5" height="30" fill="#8A6A24"/>' +
+        '<circle cx="285" cy="168" r="26" fill="#0C2340"/><circle cx="274" cy="160" r="12" fill="#16325A"/><circle cx="294" cy="176" r="11" fill="#0C2340"/>' +
+        '<rect x="92" y="40" width="22" height="44" fill="#E4C77A" stroke="#1F2440" stroke-width="3"/>' +
+        '<rect x="66" y="108" width="188" height="136" fill="#FFFFFF" stroke="#1F2440" stroke-width="3"/>' +
+        '<polygon points="52,112 160,44 268,112" fill="#0C2340" stroke="#1F2440" stroke-width="3" stroke-linejoin="round"/>' +
+        '<path d="M78 98 L160 46 L242 98" fill="none" stroke="#16325A" stroke-width="3" opacity=".7"/>' +
+        '<rect x="146" y="72" width="28" height="26" rx="13" fill="#071628" stroke="#FFFFFF" stroke-width="3"/>' +
+        '<g fill="#0C2340" stroke="#FFFFFF" stroke-width="3"><rect x="84" y="124" width="36" height="40"/><rect x="200" y="124" width="36" height="40"/><rect x="84" y="186" width="36" height="40"/><rect x="200" y="186" width="36" height="40"/></g>' +
+        '<g stroke="#FFFFFF" stroke-width="2.5"><line x1="102" y1="124" x2="102" y2="164"/><line x1="84" y1="144" x2="120" y2="144"/><line x1="218" y1="124" x2="218" y2="164"/><line x1="200" y1="144" x2="236" y2="144"/><line x1="102" y1="186" x2="102" y2="226"/><line x1="84" y1="206" x2="120" y2="206"/><line x1="218" y1="186" x2="218" y2="226"/><line x1="200" y1="206" x2="236" y2="206"/></g>' +
+        '<rect x="126" y="124" width="68" height="20" rx="2" fill="#0C2340" stroke="#1F2440" stroke-width="2"/>' +
+        '<text x="160" y="138" text-anchor="middle" font-family="League Spartan, sans-serif" font-weight="800" font-size="10.5" fill="#E4C77A" letter-spacing=".5">PARK PLACE</text>' +
+        '<path d="M128 160 h64 l-6 14 h-52 z" fill="#0C2340" stroke="#1F2440" stroke-width="2"/>' +
+        '<rect x="140" y="174" width="40" height="70" rx="4" fill="#071628" stroke="#1F2440" stroke-width="2"/>' +
+        '<circle cx="172" cy="212" r="3" fill="#C6A35A"/><rect x="132" y="244" width="56" height="8" fill="#071628"/>' +
+        '<g fill="#0C2340"><circle cx="80" cy="244" r="9"/><circle cx="96" cy="246" r="8"/><circle cx="112" cy="245" r="9"/><circle cx="208" cy="245" r="9"/><circle cx="224" cy="246" r="8"/><circle cx="240" cy="244" r="9"/></g>' +
+        '<g transform="translate(232 18) rotate(32)"><circle cx="0" cy="0" r="20" fill="#C6A35A" stroke="#8A6A24" stroke-width="3"/><circle cx="0" cy="0" r="8" fill="#E4C77A" stroke="#8A6A24" stroke-width="2.5"/><rect x="18" y="-5" width="62" height="10" rx="2" fill="#C6A35A" stroke="#8A6A24" stroke-width="2.5"/><rect x="62" y="5" width="7" height="12" fill="#C6A35A" stroke="#8A6A24" stroke-width="2.5"/><rect x="72" y="5" width="7" height="8" fill="#C6A35A" stroke="#8A6A24" stroke-width="2.5"/></g>' +
       '</svg>' +
       '<div class="mono-deed"><div class="mono-deed__band"><small>TITLE DEED</small><b>PARK PLACE</b></div>' +
         '<ul><li><span>More bedrooms</span><span>&#10003;</span></li><li><span>Bigger yard</span><span>&#10003;</span></li><li><span>Fresh start</span><span>&#10003;</span></li><li><span>Your home&rsquo;s value</span><span>?</span></li></ul>' +

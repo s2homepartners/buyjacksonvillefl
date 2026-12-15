@@ -17,9 +17,9 @@ window.LP_MONTHS = {
     font: { family: 'League Spartan', google: 'League+Spartan:wght@600;700;800' },
     uppercase: true,
     colors: {
-      primary: '#1A2A8C', primaryDeep: '#0F1A5E', accent: '#D9A441', accentInk: '#1A1A2E',
-      heroBg: '#1A2A8C', heroInk: '#FFFFFF', heroSub: '#F5EEDC', heroMuted: 'rgba(255,255,255,.88)', eyebrow: '#D9A441',
-      paper: '#FFFCF4', cream: '#F5EEDC', ink: '#1F2440', muted: '#4F5470'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'New Year, New Square on the Board.',
     subtitle: 'Let&rsquo;s Find Your Park Place in <em>2027</em>.',
@@ -38,9 +38,9 @@ window.LP_MONTHS = {
     font: { family: 'Montserrat', google: 'Montserrat:wght@400;500;600' },
     uppercase: true,
     colors: {
-      primary: '#B0567A', primaryDeep: '#8A3E5E', accent: '#F3D3DC', accentInk: '#6B2A45',
-      heroBg: '#F6E8EC', heroInk: '#8A4A63', heroSub: '#B0567A', heroMuted: '#6E4B58', eyebrow: '#B0567A',
-      paper: '#FFFBFC', cream: '#FBF1F4', ink: '#4A2F3A', muted: '#7A5A66'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'It&rsquo;s a Love Story',
     subtitle: 'You just haven&rsquo;t met the <em>house</em> yet.',
@@ -60,9 +60,9 @@ window.LP_MONTHS = {
     font: { family: 'Cormorant Garamond', google: 'Cormorant+Garamond:wght@600;700' },
     uppercase: true,
     colors: {
-      primary: '#5E7F3A', primaryDeep: '#465F2B', accent: '#C27A44', accentInk: '#FFFFFF',
-      heroBg: '#F3F2EC', heroInk: '#5E7F3A', heroSub: '#7D9A5B', heroMuted: '#4F5A44', eyebrow: '#C27A44',
-      paper: '#FFFFFC', cream: '#F4F3EC', ink: '#2F3A24', muted: '#5C6650'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Some things get more valuable',
     subtitle: 'just by sitting there. Ask your <em>house</em>.',
@@ -82,9 +82,9 @@ window.LP_MONTHS = {
     font: { family: 'Zilla Slab', google: 'Zilla+Slab:wght@500;600;700' },
     uppercase: false,
     colors: {
-      primary: '#6B6340', primaryDeep: '#4F4930', accent: '#D9B4A0', accentInk: '#3E3824',
-      heroBg: '#F8F7F3', heroInk: '#6B6340', heroSub: '#B98D76', heroMuted: '#5A5643', eyebrow: '#B98D76',
-      paper: '#FFFFFD', cream: '#F6F4EC', ink: '#3E3824', muted: '#66614D'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Plant a little magic.',
     subtitle: '<em>Dream</em> a little bigger.',
@@ -103,9 +103,9 @@ window.LP_MONTHS = {
     font: { family: 'Marcellus', google: 'Marcellus' },
     uppercase: true,
     colors: {
-      primary: '#2B2B2B', primaryDeep: '#111111', accent: '#F2CB3C', accentInk: '#2B2B2B',
-      heroBg: '#FFF8DC', heroInk: '#1E1E1E', heroSub: '#2B2B2B', heroMuted: '#4A4636', eyebrow: '#B58F0B',
-      paper: '#FFFFFB', cream: '#FFFBEA', ink: '#2B2B2B', muted: '#5A5648'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'When life gives you lemons',
     subtitle: 'Make a <em>move!</em>',
@@ -127,9 +127,9 @@ window.LP_MONTHS = {
     font: { family: 'Marcellus', google: 'Marcellus' },
     uppercase: true,
     colors: {
-      primary: '#2A7F9E', primaryDeep: '#1D6079', accent: '#F4B4BC', accentInk: '#4A1F27',
-      heroBg: '#E4F4F8', heroInk: '#1F3B47', heroSub: '#2A7F9E', heroMuted: '#3E5763', eyebrow: '#D0607A',
-      paper: '#FFFFFF', cream: '#F2FAFC', ink: '#1F3B47', muted: '#4E6772'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Stay cool out there',
     subtitle: 'We&rsquo;ll handle the <em>hot market.</em>',
@@ -148,9 +148,9 @@ window.LP_MONTHS = {
     font: { family: 'Anton', google: 'Anton' },
     uppercase: true,
     colors: {
-      primary: '#D46A73', primaryDeep: '#B5525B', accent: '#F4D9B5', accentInk: '#5A3322',
-      heroBg: '#FFF1EE', heroInk: '#E07F86', heroSub: '#E07F86', heroMuted: '#6B4A40', eyebrow: '#A0623F',
-      paper: '#FFFFFF', cream: '#FFF6F3', ink: '#4A2C22', muted: '#6E5248'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'We tried to mail you ice cream.',
     subtitle: 'It did <em>not</em> go well.',
@@ -169,9 +169,9 @@ window.LP_MONTHS = {
     font: { family: 'Patrick Hand SC', google: 'Patrick+Hand+SC' },
     uppercase: true,
     colors: {
-      primary: '#4E5A2B', primaryDeep: '#39431F', accent: '#D8C27A', accentInk: '#2F3517',
-      heroBg: '#F3F1E6', heroInk: '#8C7F45', heroSub: '#5E6630', heroMuted: '#4F5238', eyebrow: '#7A5A35',
-      paper: '#FFFFFB', cream: '#F5F3E8', ink: '#2F3517', muted: '#5C5E45'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Love the memories, but outgrown the tent?',
     subtitle: 'Let&rsquo;s find your next <em>basecamp.</em>',
@@ -190,9 +190,9 @@ window.LP_MONTHS = {
     font: { family: 'Marcellus', google: 'Marcellus' },
     uppercase: false,
     colors: {
-      primary: '#2E2A24', primaryDeep: '#14120F', accent: '#E5B83A', accentInk: '#2E2A24',
-      heroBg: '#F5F4F0', heroInk: '#1F1D1A', heroSub: '#2E2A24', heroMuted: '#4D4943', eyebrow: '#A97F12',
-      paper: '#FFFFFF', cream: '#F7F6F2', ink: '#2E2A24', muted: '#5E5952'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Straight A&rsquo;s&hellip; with one',
     subtitle: 'Note from the <em>teacher.</em>',
@@ -212,9 +212,9 @@ window.LP_MONTHS = {
     font: { family: 'Marcellus', google: 'Marcellus' },
     uppercase: true,
     colors: {
-      primary: '#D9691E', primaryDeep: '#B3531A', accent: '#7E57A8', accentInk: '#FFFFFF',
-      heroBg: '#1E1D24', heroInk: '#F3EFE6', heroSub: '#F0A35E', heroMuted: 'rgba(243,239,230,.82)', eyebrow: '#B994DD',
-      paper: '#FFFFFF', cream: '#F2F1EF', ink: '#24222B', muted: '#575462'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Every house has secrets.',
     subtitle: 'Yours is holding <em>equity.</em>',
@@ -235,9 +235,9 @@ window.LP_MONTHS = {
     font: { family: 'Marcellus', google: 'Marcellus' },
     uppercase: true,
     colors: {
-      primary: '#8A4A25', primaryDeep: '#6B381B', accent: '#E2A35A', accentInk: '#3D1F0E',
-      heroBg: '#FBF6EF', heroInk: '#8A4A25', heroSub: '#A55E2E', heroMuted: '#5E4636', eyebrow: '#A55E2E',
-      paper: '#FFFFFF', cream: '#FBF7F1', ink: '#3D2A1E', muted: '#6A5546'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'This year, we&rsquo;re not wishing for anything.',
     subtitle: 'We&rsquo;ve got <em>you.</em>',
@@ -258,9 +258,9 @@ window.LP_MONTHS = {
     font: { family: 'Lilita One', google: 'Lilita+One' },
     uppercase: true,
     colors: {
-      primary: '#B5121B', primaryDeep: '#8E0E15', accent: '#C9A24A', accentInk: '#3A0A0C',
-      heroBg: '#F1EFEC', heroInk: '#B5121B', heroSub: '#B5121B', heroMuted: '#4A3B3B', eyebrow: '#1F6B3A',
-      paper: '#FFFFFF', cream: '#F7F4F0', ink: '#3A1E1F', muted: '#665052'
+      primary: '#0C2340', primaryDeep: '#071628', accent: '#C6A35A', accentInk: '#0C2340',
+      heroBg: '#0C2340', heroInk: '#FFFFFF', heroSub: '#E4C77A', heroMuted: 'rgba(255,255,255,.82)', eyebrow: '#C6A35A',
+      paper: '#FFFFFF', cream: '#FFFFFF', ink: '#0C2340', muted: '#16325A'
     },
     title: 'Home for the holidays',
     subtitle: 'However you <em>shake it!</em>',
