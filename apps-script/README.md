@@ -37,3 +37,14 @@ Realtor partner signups stay on the Realtor Partners sheet (so the map keeps wor
 Redeploy both scripts before the website change goes live. Until the new versions are deployed, the site reads the JSON response and shows "Please call or text 434-713-1221 | 850-328-9800" when the old script does not return `{ "ok": true }`.
 
 Do not send a test through the live forms until you are ready for a real email, a sheet row, and a Follow Up Boss person.
+
+## Optional Airtable copy of Get Started leads
+
+The website no longer embeds the Airtable forms. Email, the sheet, and Follow Up Boss still run without Airtable. A copy is pushed only when these Script Properties exist on the main lead project:
+
+- `AIRTABLE_PAT` — personal access token
+- `AIRTABLE_BASE_ID` — base id, such as `app4r2ph79gMCsHnX`
+- `AIRTABLE_BUYER_TABLE` — table id or name for buyer intake
+- `AIRTABLE_SELLER_TABLE` — table id or name for seller and home-value intake
+
+The script writes fields named Name, Email, Phone, and Notes. Those columns have to exist on the tables, or Airtable returns an error that is recorded on the sheet row and in the email. The lead is still emailed and logged. Do not put the token in git.

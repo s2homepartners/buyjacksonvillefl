@@ -35,12 +35,13 @@ function doPost(e) {
       phone: phone
     }, isPartner);
 
-    appendLead_([new Date(), formName, page, name, email, phone, fubStatus, JSON.stringify(params)]);
+    var airtableStatus = pushToAirtable_(formName, params);
+    appendLead_([new Date(), formName, page, name, email, phone, fubStatus + (airtableStatus ? '; Airtable: ' + airtableStatus : ''), JSON.stringify(params)]);
 
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       subject: 'NEW LEAD: ' + formName + ' — ' + page,
-      body: BRAND + '\n\nForm: ' + formName + '\nPage: ' + page + '\n\n' + fieldLines_(params) + '\n\nFollow Up Boss: ' + fubStatus,
+      body: BRAND + '\n\nForm: ' + formName + '\nPage: ' + page + '\n\n' + fieldLines_(params) + '\n\nFollow Up Boss: ' + fubStatus + '\nAirtable: ' + (airtableStatus || 'not configured'),
       name: BRAND,
       replyTo: email || NOTIFY_EMAIL
     });
@@ -116,6 +117,42 @@ function postToFollowUpBoss_(formName, page, person, isPartner) {
     });
     var code = res.getResponseCode();
     if (code < 200 || code >= 300) return 'error ' + code + ' ' + res.getContentText().slice(0, 160);
+    return 'ok ' + code;
+  } catch (err) {
+    return 'error: ' + err;
+  }
+}
+
+/**
+ * Optional. Get Started leads can also land in Airtable when these Script
+ * Properties are set. Missing properties skip the push and do not fail the lead.
+ * AIRTABLE_PAT, AIRTABLE_BASE_ID, AIRTABLE_BUYER_TABLE, AIRTABLE_SELLER_TABLE
+ */
+function pushToAirtable_(formName, params) {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('AIRTABLE_PAT');
+  var baseId = props.getProperty('AIRTABLE_BASE_ID');
+  if (!token || !baseId) return '';
+  var buyer = props.getProperty('AIRTABLE_BUYER_TABLE');
+  var seller = props.getProperty('AIRTABLE_SELLER_TABLE');
+  var table = /sell|value|home value/i.test(formName) ? seller : buyer;
+  if (!table) return 'skipped: set AIRTABLE_BUYER_TABLE and AIRTABLE_SELLER_TABLE';
+  var fields = {
+    Name: params.Name || params.name || '',
+    Email: params.Email || params.email || '',
+    Phone: params.Phone || params.phone || '',
+    Notes: fieldLines_(params)
+  };
+  try {
+    var res = UrlFetchApp.fetch('https://api.airtable.com/v0/' + baseId + '/' + encodeURIComponent(table), {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + token },
+      payload: JSON.stringify({ records: [{ fields: fields }] }),
+      muteHttpExceptions: true
+    });
+    var code = res.getResponseCode();
+    if (code < 200 || code >= 300) return 'error ' + code;
     return 'ok ' + code;
   } catch (err) {
     return 'error: ' + err;
