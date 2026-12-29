@@ -779,13 +779,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -859,13 +859,13 @@
             event.preventDefault();
             calculateROI();
             const formData = new FormData(equityLeadForm);
-            fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+            s2SubmitLead(formData)
               .then(() => {
                 equityLeadForm.classList.add('hidden');
                 equityLeadSuccess.classList.remove('hidden');
               })
               .catch(() => {
-                alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+                if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
               });
           });
         }
@@ -925,13 +925,13 @@
             event.preventDefault();
             updateNetProceeds();
             const formData = new FormData(netProceedsForm);
-            fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+            s2SubmitLead(formData)
               .then(() => {
                 netProceedsForm.classList.add('hidden');
                 netProceedsSuccess.classList.remove('hidden');
               })
               .catch(() => {
-                alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+                if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
               });
           });
         }
@@ -978,13 +978,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }

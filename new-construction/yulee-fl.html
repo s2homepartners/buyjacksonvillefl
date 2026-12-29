@@ -254,7 +254,8 @@
           <span class="text-xs font-semibold uppercase tracking-wider text-momentum-gray">Talk with Sarah and Sarah</span>
           <h2 class="mt-1 font-serif text-3xl font-bold text-momentum-blue">Ask about new homes in Yulee</h2>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">Tell us the community. We will come back with what is actually for sale, which incentives are written down, and whether a VA loan fits that homesite.</p>
-          <form id="newConstructionLeadForm" action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="mt-6 space-y-4">
+          <form id="newConstructionLeadForm" action="#" method="POST" class="mt-6 space-y-4">
+            <input type="hidden" name="FormType" value="New Construction" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/new-construction/yulee-fl.html#thanks" />
             <input type="hidden" name="_subject" value="New Construction inquiry - Yulee - S² Home Partners Real Estate Team" />
@@ -308,6 +309,26 @@
         });
         var params = new URLSearchParams(window.location.search);
         choose(params.get('community'));
+
+        var ncForm = document.getElementById('newConstructionLeadForm');
+        if (ncForm) {
+          ncForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var data = new FormData(ncForm);
+            if (data.get('_subject')) data.set('FormType', data.get('_subject'));
+            else if (!data.get('FormType')) data.set('FormType', 'New Construction');
+            var button = ncForm.querySelector('button[type="submit"]');
+            if (button) button.disabled = true;
+            window.s2SubmitLead(data).then(function () {
+              ncForm.classList.add('hidden');
+              var thanks = document.getElementById('thanks');
+              if (thanks) thanks.classList.remove('hidden');
+            }).catch(function () {
+              if (button) button.disabled = false;
+              if (window.s2ShowLeadError) window.s2ShowLeadError(ncForm);
+            });
+          });
+        }
         if (window.location.hash === '#thanks') {
           var thanks = document.getElementById('thanks');
           var form = document.getElementById('newConstructionLeadForm');

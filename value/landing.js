@@ -319,13 +319,13 @@
             console.info('[landing] DRY RUN on localhost, nothing sent. Add ?live=1 to send for real.', out);
             setTimeout(resolve, 400);
           })
-        : fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: data });
+        : s2SubmitLead(data);
 
       send.then(function () { showSuccess(first); })
         .catch(function () {
           button.disabled = false;
           button.innerHTML = buttonText;
-          fail('Something went wrong sending your request. Please call ' + TEAM.phones[0].display + ' or email ' + TEAM.email + '.');
+          fail('We could not send that. Please call or text 434-713-1221 | 850-328-9800.');
         });
     });
 

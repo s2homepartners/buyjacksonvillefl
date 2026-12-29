@@ -218,7 +218,7 @@
         <h2 class="font-serif text-2xl font-bold text-momentum-blue">Get matched with homes in Middleburg</h2>
         <p class="mt-2 text-sm text-slate-600">Tell us your timeline and must-haves. S² Home Partners Real Estate Team will send a shortlist — including off-market and VA-assumable options when available.</p>
 
-        <form action="https://formsubmit.co/S2HomePartners@gmail.com" method="POST" class="mt-8 space-y-4 rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-md" id="middleburgLeadForm">
+        <form action="#" method="POST" class="mt-8 space-y-4 rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-md" id="middleburgLeadForm">
             <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://buyjacksonvillefl.com/middleburg.html#submitted" />
           <input type="hidden" name="_subject" value="Area Guide Lead — Middleburg — S² Home Partners Real Estate Team" />
@@ -304,13 +304,13 @@
         form.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(form);
-          fetch(SITE_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               form.classList.add('hidden');
               if (success) success.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -530,13 +530,13 @@
         valueForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(valueForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               valueForm.classList.add('hidden');
               valueSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your request. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
@@ -582,13 +582,13 @@
         askSarahForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const formData = new FormData(askSarahForm);
-          fetch(LEAD_BACKEND_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          s2SubmitLead(formData)
             .then(() => {
               askSarahForm.classList.add('hidden');
               askSarahSuccess.classList.remove('hidden');
             })
             .catch(() => {
-              alert('Something went wrong submitting your question. Please email us directly at S2HomePartners@gmail.com.');
+              if (window.s2ShowLeadError) window.s2ShowLeadError(document.activeElement && document.activeElement.form);
             });
         });
       }
