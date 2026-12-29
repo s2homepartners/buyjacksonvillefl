@@ -14,7 +14,9 @@ Project: the Apps Script that serves
 4. Deploy, Manage deployments, edit the existing Web App, Version: New version, Deploy. Access stays "Anyone". The `/exec` URL must be unchanged.
 5. Optional: after the first real lead, Script property `LEADS_SHEET_ID` is filled automatically and a spreadsheet named "S2 Website Leads" is created in the script owner's Drive.
 
-Each accepted submission emails s2homepartners@gmail.com. The subject starts with `NEW LEAD:` and includes the form name and page. The message uses the name S² Home Partners Real Estate Team, brokered by Momentum Realty. Reply-To is the person's email. The same row is appended to the Leads sheet. Follow Up Boss receives an event with source `buyjacksonvillefl.com` and a tag `Website: ` plus the form name.
+Each accepted submission emails s2homepartners@gmail.com. The subject starts with `NEW LEAD:` and includes the form name and page. The message uses the name S² Home Partners Real Estate Team, brokered by Momentum Realty. Reply-To is the person's email. The email lists every field that arrived. The same row is appended to the Leads sheet. Follow Up Boss receives an event with source `buyjacksonvillefl.com` and a tag `Website: ` plus the form name.
+
+Automated blank posts are ignored. A request is ignored when it has no form name (`FormType`, `formType`, or `_subject`) and no name, email, phone, or message, or when its only fields are `url`, `method`, `test`, or `ping`. Those requests do not send an email, add a sheet row, or go to Follow Up Boss. A form that sends a form name is still saved even if the contact fields are blank. The honeypot field `_honey` is still ignored the same way as before.
 
 Gmail still marks mail sent from s2homepartners@gmail.com to itself as read. Add a Gmail filter for the subject `NEW LEAD:` that stars the message and marks it important, or the new subjects will sit in the inbox the same way the old ones did.
 

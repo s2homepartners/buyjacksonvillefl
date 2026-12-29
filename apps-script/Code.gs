@@ -11,22 +11,31 @@
  * Script property FUB_API_KEY: Follow Up Boss API key. Never put the key in this file.
  * Script property LEADS_SHEET_ID: optional. If empty, the first lead creates
  * a spreadsheet named "S2 Website Leads" and saves its id.
+ *
+ * Blank automated posts (no form name and no contact fields, or only
+ * url/method/test/ping) are ignored. They do not email, log, or go to
+ * Follow Up Boss.
  */
 
 var NOTIFY_EMAIL = 's2homepartners@gmail.com';
 var BRAND = 'S² Home Partners Real Estate Team, brokered by Momentum Realty';
 var FUB_SOURCE = 'buyjacksonvillefl.com';
+var TEST_KEYS = { url: true, method: true, test: true, ping: true };
 
 function doPost(e) {
   try {
-    var params = (e && e.parameter) || {};
-    if (params._honey) return json_({ ok: true, ignored: 'honey' });
+    var received = readParams_(e);
+    var params = received.params;
+    var raw = received.raw;
 
-    var formName = params.FormType || params.formType || params._subject || 'Website form';
-    var page = params.Page || params.source_page || params.PageUrl || 'unknown page';
-    var name = params.Name || params.name || [params.FirstName, params.LastName].filter(Boolean).join(' ');
-    var email = params.Email || params.email || '';
-    var phone = params.Phone || params.phone || '';
+    if (params._honey) return json_({ ok: true, ignored: 'honey' });
+    if (isJunk_(params)) return json_({ ok: false, ignored: true });
+
+    var formName = firstValue_(params, ['FormType', 'formType', '_subject']) || 'Website form';
+    var page = firstValue_(params, ['Page', 'source_page', 'PageUrl']) || 'unknown page';
+    var name = firstValue_(params, ['Name', 'name']) || [params.FirstName, params.LastName].filter(Boolean).join(' ');
+    var email = firstValue_(params, ['Email', 'email']);
+    var phone = firstValue_(params, ['Phone', 'phone']);
     var isPartner = String(params.formType || '') === 'partner-signup';
 
     var fubStatus = postToFollowUpBoss_(formName, page, {
@@ -37,10 +46,15 @@ function doPost(e) {
 
     appendLead_([new Date(), formName, page, name, email, phone, fubStatus, JSON.stringify(params)]);
 
+    var lines = fieldLines_(params);
+    var body = BRAND + '\n\nForm: ' + formName + '\nPage: ' + page + '\n\n' + (lines || '(no fields parsed)');
+    if (!lines) body += '\n\nRaw body:\n' + (raw || '(empty)');
+    body += '\n\nFollow Up Boss: ' + fubStatus;
+
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       subject: 'NEW LEAD: ' + formName + ' — ' + page,
-      body: BRAND + '\n\nForm: ' + formName + '\nPage: ' + page + '\n\n' + fieldLines_(params) + '\n\nFollow Up Boss: ' + fubStatus,
+      body: body,
       name: BRAND,
       replyTo: email || NOTIFY_EMAIL
     });
@@ -59,11 +73,76 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+function readParams_(e) {
+  var params = {};
+  var raw = '';
+  if (e && e.postData && e.postData.contents) raw = String(e.postData.contents);
+  var incoming = (e && e.parameter) || {};
+  Object.keys(incoming).forEach(function (key) {
+    params[key] = incoming[key];
+  });
+  if (!hasKeys_(params) && raw) {
+    var trimmed = raw.replace(/^\s+/, '');
+    if (trimmed.charAt(0) === '{') {
+      try {
+        var parsed = JSON.parse(trimmed);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          Object.keys(parsed).forEach(function (key) {
+            var value = parsed[key];
+            params[key] = value == null ? '' : String(value);
+          });
+        }
+      } catch (err) {}
+    } else {
+      params = parseForm_(raw);
+    }
+  }
+  return { params: params, raw: raw };
+}
+
+function parseForm_(raw) {
+  var out = {};
+  String(raw).split('&').forEach(function (pair) {
+    if (!pair) return;
+    var splitAt = pair.indexOf('=');
+    var key = decodeURIComponent((splitAt < 0 ? pair : pair.slice(0, splitAt)).replace(/\+/g, ' '));
+    var value = splitAt < 0 ? '' : decodeURIComponent(pair.slice(splitAt + 1).replace(/\+/g, ' '));
+    if (!key) return;
+    out[key] = value;
+  });
+  return out;
+}
+
+function hasKeys_(params) {
+  return Object.keys(params || {}).length > 0;
+}
+
+function isJunk_(params) {
+  var keys = Object.keys(params || {});
+  if (!keys.length) return true;
+  var onlyTest = keys.every(function (key) {
+    return TEST_KEYS[String(key).toLowerCase()];
+  });
+  if (onlyTest) return true;
+  var formName = firstValue_(params, ['FormType', 'formType', '_subject']);
+  if (formName) return false;
+  var contact = firstValue_(params, ['Name', 'name', 'FirstName', 'LastName', 'Email', 'email', 'Phone', 'phone', 'Message', 'message']);
+  return !contact;
+}
+
+function firstValue_(params, keys) {
+  for (var i = 0; i < keys.length; i++) {
+    var value = params[keys[i]];
+    if (value != null && String(value).trim()) return String(value).trim();
+  }
+  return '';
+}
+
 function fieldLines_(params) {
   var lines = [];
   Object.keys(params || {}).forEach(function (key) {
-    if (key.charAt(0) === '_') return;
-    lines.push(key + ': ' + (params[key] || '-'));
+    var value = params[key];
+    lines.push(key + ': ' + (value == null || value === '' ? '-' : value));
   });
   return lines.join('\n');
 }
