@@ -174,7 +174,7 @@
       if (html) { el.innerHTML = html; el.hidden = false; } else { el.hidden = true; }
       return el;
     }
-    set('[data-lp-eyebrow]', 'Free Home Value Report &middot; ' + label);
+    set('[data-lp-eyebrow]', 'Home value follow-up &middot; ' + label);
     set('[data-lp-title]', cfg.title);
     set('[data-lp-subtitle]', cfg.subtitle);
     set('[data-lp-lead]', cfg.lead);
@@ -259,6 +259,21 @@
     var f = form.elements;
 
     f.Phone.addEventListener('blur', function () { f.Phone.value = formatPhone(f.Phone.value); });
+
+    var nextBtn = form.querySelector('[data-lp-next]');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (f.Address.value.trim().length < 5) {
+          f.Address.setCustomValidity('Enter the property address.');
+          f.Address.reportValidity();
+          return;
+        }
+        f.Address.setCustomValidity('');
+        form.querySelector('[data-lp-step="1"]').hidden = true;
+        form.querySelector('[data-lp-step="2"]').hidden = false;
+        if (f.FirstName) f.FirstName.focus();
+      });
+    }
 
     function fail(msg, field) {
       errorBox.textContent = msg;
