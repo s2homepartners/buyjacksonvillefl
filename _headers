@@ -15,6 +15,9 @@
 /images/partners/*
   Cache-Control: public, max-age=31536000, immutable
 
+/images/lifestyle/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /social/*
   Cache-Control: public, max-age=31536000, immutable
 

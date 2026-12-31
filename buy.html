@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/fonts.css?v=2" />
   <link rel="stylesheet" href="/tailwind.css?v=1" />
-<link rel="stylesheet" href="coastal.css?v=8" />
+<link rel="stylesheet" href="coastal.css?v=9" />
   <script src="site.js" defer></script>
 </head>
 <body class="bg-momentum-bgLight font-sans text-slate-800 antialiased">
@@ -180,11 +180,14 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="relative bg-momentum-blueDark py-20 text-white">
-      <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <h1 class="font-serif text-4xl font-bold">Northeast Florida Buyer &amp; County Guide</h1>
-        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-200">Explore Duval, Nassau, Clay, and St. Johns Counties through neighborhood profiles, school district information, military base commutes, and custom property matching.</p>
-        <div class="mt-6 flex flex-wrap justify-center gap-4">
+    <section class="page-hero relative bg-momentum-blueDark text-white">
+      <img class="page-hero__photo" src="images/photos/jax-beach-2024-pier-1280.webp" srcset="images/photos/jax-beach-2024-pier-800.webp 800w, images/photos/jax-beach-2024-pier-1280.webp 1280w" sizes="100vw" width="1280" height="459" alt="Jacksonville Beach Pier" fetchpriority="high" decoding="async" />
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="page-hero__inner text-center">
+        <p class="mag-kicker">Buying in Northeast Florida</p>
+        <h1 class="mt-4 font-serif text-4xl font-bold md:text-6xl">Find the porch you'll drink your coffee on.</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-slate-200">Explore Duval, Nassau, Clay, and St. Johns Counties through neighborhood profiles, school district information, military base commutes, and custom property matching.</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-4">
           <a href="Buyers-Guide.pdf" download target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white px-6 py-3 font-bold text-momentum-blue shadow-lg transition-all hover:bg-slate-100">
             Download Buyer's Guide (PDF)
           </a>
@@ -200,7 +203,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12 text-center">
           <span class="text-xs font-bold uppercase tracking-wider text-momentum-gray">On the Market Now</span>
-          <h2 class="mt-1 font-serif text-3xl font-bold text-momentum-blue">Featured Homes for Sale</h2>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-momentum-blue">Houses worth a second look this week</h2>
           <p class="mt-2 text-sm text-slate-600">Click any home below to see full details and schedule a private showing.</p>
         </div>
 
@@ -211,8 +214,54 @@
       </div>
     </section>
 
+    <!-- Buyer path cards -->
+    <section class="bg-momentum-bgLight py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="mag-kicker">How a purchase actually feels</p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-momentum-blue sm:text-4xl">Search, inspect, then pick up the keys</h2>
+        <div class="life-grid life-grid--4 mt-8">
+          <a href="#home-search" class="life-card">
+            <img src="images/lifestyle/laptop-coffee.webp" width="311" height="312" alt="Laptop and coffee on a table during a home search" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">Search</span>
+              <h3>Start with the map, not the mood board.</h3>
+              <p>City, neighborhood, or ZIP. Then we sort the list against commute, budget, and the house itself.</p>
+            </span>
+          </a>
+          <a href="#buyer-roadmap" class="life-card">
+            <img src="images/lifestyle/journal-coffee.webp" width="312" height="312" alt="Journal and coffee for planning a home purchase" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">Plan</span>
+              <h3>Write the must-haves down before the first showing.</h3>
+              <p>Pre-approval, budget, and the questions that keep a Saturday tour from turning into a scramble.</p>
+            </span>
+          </a>
+          <a href="#buyer-roadmap" class="life-card">
+            <img src="images/lifestyle/key-magnifier.webp" width="312" height="311" alt="Magnifying glass and gold house key on a contract" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">Inspect</span>
+              <h3>Look closer than the listing photos.</h3>
+              <p>Inspections, due diligence, and the contract details worth a second read.</p>
+            </span>
+          </a>
+          <a href="new-construction.html" class="life-card">
+            <img src="images/lifestyle/tote-plans.webp" width="312" height="311" alt="Tote bag with rolled plans, tape measure, and keys" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">New construction</span>
+              <h3>Register us before the model-home handshake.</h3>
+              <p>Builder visits go better when your agent is already on the card.</p>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- County Breakdowns -->
     <section class="bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="mag-kicker">County notes</p>
+        <h2 class="mt-2 mb-10 font-serif text-3xl font-semibold text-momentum-blue sm:text-4xl">Four counties, four different Saturday drives</h2>
+      </div>
       <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
 
         <div class="rounded-2xl border border-momentum-grayLight bg-momentum-bgLight p-8 shadow-sm">
@@ -415,7 +464,7 @@
             <span class="mb-3 inline-block rounded-full bg-teal-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-momentum-blueDark">
               Buyer Roadmap
             </span>
-            <h2 class="font-serif text-2xl font-bold tracking-tight sm:text-3xl">Your Home Buying Journey, Step by Step</h2>
+            <h2 class="font-serif text-2xl font-bold tracking-tight sm:text-3xl">From first coffee to closing keys</h2>
             <p class="mt-2 max-w-2xl text-sm text-slate-200 sm:text-base">
               Click each milestone below to see key action items, common mistakes to avoid, and S² Home Partners Real Estate Team pro-tips.
             </p>

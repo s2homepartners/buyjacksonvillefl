@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/fonts.css?v=2" />
   <link rel="stylesheet" href="/tailwind.css?v=1" />
-<link rel="stylesheet" href="coastal.css?v=8" />
+<link rel="stylesheet" href="coastal.css?v=9" />
   <script src="site.js" defer></script>
 </head>
 <body class="bg-momentum-bgLight font-sans text-slate-800 antialiased">
@@ -180,31 +180,35 @@
 
   <main>
     <!-- Hero -->
-    <section class="bg-momentum-blueDark py-20 text-center text-white">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="font-serif text-4xl font-bold">Programs &amp; Services</h1>
-        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-200">Customized real estate solutions designed for buyers, sellers, and military families.</p>
+    <section class="page-hero relative bg-momentum-blueDark text-white">
+      <img class="page-hero__photo" src="images/photos/jacksonville-san-marco-square-1280.webp" width="1280" height="960" alt="San Marco Square in Jacksonville" fetchpriority="high" decoding="async" />
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="page-hero__inner text-center">
+        <p class="mag-kicker">S² Home Partners Real Estate Team, brokered by Momentum Realty</p>
+        <h1 class="mt-4 font-serif text-4xl font-bold md:text-6xl">The work behind the keys</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-slate-200">Customized real estate solutions designed for buyers, sellers, and military families.</p>
       </div>
     </section>
 
     <!-- Services Content -->
     <section class="bg-white py-16">
-      <div class="mx-auto max-w-5xl space-y-8 px-4 sm:px-6 lg:px-8">
-
-        <div class="rounded-2xl border border-momentum-grayLight bg-momentum-bgLight p-8 shadow-sm">
-          <h3 class="font-serif text-2xl font-bold text-momentum-blue">Fix It &amp; List It Program</h3>
-          <p class="mt-2 text-xs leading-relaxed text-slate-600">
-            Pre-listing home renovation concierges designed to maximize your sale price on the open market, no upfront out-of-pocket costs required until closing.
-          </p>
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="life-grid">
+          <a href="sell.html#fix-it-list-it" class="life-card">
+            <img src="images/lifestyle/navy-kitchen.webp" width="311" height="312" alt="Sunlit kitchen with a navy island, ready for listing prep" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <h3>Fix It &amp; List It Program</h3>
+              <p>Pre-listing home renovation concierges designed to maximize your sale price on the open market, no upfront out-of-pocket costs required until closing.</p>
+            </span>
+          </a>
+          <a href="military.html" class="life-card">
+            <img src="images/lifestyle/screened-lanai.webp" width="311" height="311" alt="Screened lanai overlooking a lake, a Florida landing place after a PCS" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <h3>Your Military PCS Pro Program</h3>
+              <p>Specialized relocation representation across NAS Jacksonville, NS Mayport, and NSB Kings Bay, with direct realtor connections at military installations nationwide.</p>
+            </span>
+          </a>
         </div>
-
-        <div class="rounded-2xl border border-momentum-grayLight bg-momentum-bgLight p-8 shadow-sm">
-          <h3 class="font-serif text-2xl font-bold text-momentum-blue">Your Military PCS Pro Program</h3>
-          <p class="mt-2 text-xs leading-relaxed text-slate-600">
-            Specialized relocation representation across NAS Jacksonville, NS Mayport, and NSB Kings Bay, with direct realtor connections at military installations nationwide.
-          </p>
-        </div>
-
       </div>
     </section>
       <div class="social-strip" data-bg="sand" data-eyebrow="Watch" data-title="Recent videos from our channels" data-text="Home tours, closings and local finds."></div>
