@@ -1,25 +1,27 @@
-/* Magazine luxury layer for S² Home Partners Real Estate Team, brokered by Momentum Realty.
-   Loaded after the compiled Tailwind stylesheet. Palette is navy, gold, and white only.
+/* Coastal magazine layer for S² Home Partners Real Estate Team, brokered by Momentum Realty.
+   Loaded after the compiled Tailwind stylesheet. Palette is navy, gold, cream, and white.
    Class overrides restyle the shared header, footer, type, and components.
    IDX Broker injects its own markup between #idxStart and #idxStop. Those nodes do not
    use these utility classes. Do not add broad element selectors that would restyle them. */
 
 :root {
-  --navy: #0C2340;
-  --navy-deep: #071628;
-  --navy-mid: #16325A;
-  --gold: #C6A35A;
+  --navy: #0F2744;
+  --navy-deep: #0A1B30;
+  --navy-mid: #1A3A5C;
+  --gold: #C5A059;
   --gold-bright: #E4C77A;
-  --gold-ink: #8A6A24;
+  --gold-ink: #6B4F1D;
+  --cream: #F6F0E6;
+  --ivory: #FBF7F1;
   --white: #ffffff;
-  --line: rgba(12, 35, 64, 0.16);
-  --ink: #0C2340;
+  --line: rgba(15, 39, 68, 0.14);
+  --ink: #0F2744;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background-color: var(--white);
+  background-color: var(--cream);
   color: var(--ink);
   font-family: "Montserrat", system-ui, sans-serif;
   font-feature-settings: "kern", "liga";
@@ -36,13 +38,13 @@ body .font-serif.font-extrabold,
 body .font-serif.font-black,
 body .font-serif.font-bold { font-weight: 500; }
 
-/* ---- Palette: retire teal, sand, cream, rose, and amber tints ---- */
-.bg-white,
+/* ---- Palette: cream and ivory sections, navy and gold accents ---- */
+.bg-white { background-color: var(--ivory); }
 .bg-momentum-bgLight,
 .bg-slate-50,
 .bg-slate-100,
 .hover\:bg-momentum-bgLight:hover,
-.hover\:bg-slate-100:hover { background-color: var(--white); }
+.hover\:bg-slate-100:hover { background-color: var(--cream); }
 
 .bg-momentum-blue,
 .hover\:bg-momentum-blue:hover { background-color: var(--navy); }
@@ -51,20 +53,20 @@ body .font-serif.font-bold { font-weight: 500; }
 .bg-slate-800 { background-color: var(--navy-deep); }
 .hover\:bg-momentum-blueHover:hover { background-color: var(--navy-mid); }
 
-.bg-momentum-blue\/5 { background-color: rgba(12, 35, 64, 0.05); }
-.bg-momentum-blueDark\/20 { background-color: rgba(7, 22, 40, 0.2); }
-.bg-momentum-blueDark\/45 { background-color: rgba(7, 22, 40, 0.55); }
+.bg-momentum-blue\/5 { background-color: rgba(15, 39, 68, 0.05); }
+.bg-momentum-blueDark\/20 { background-color: rgba(10, 27, 48, 0.2); }
+.bg-momentum-blueDark\/45 { background-color: rgba(10, 27, 48, 0.55); }
 .bg-momentum-gray,
-.bg-momentum-grayLight { background-color: var(--white); }
-.bg-momentum-gray\/30 { background-color: rgba(12, 35, 64, 0.08); }
-.bg-momentum-gray\/40 { background-color: rgba(12, 35, 64, 0.12); }
+.bg-momentum-grayLight { background-color: var(--cream); }
+.bg-momentum-gray\/30 { background-color: rgba(15, 39, 68, 0.08); }
+.bg-momentum-gray\/40 { background-color: rgba(15, 39, 68, 0.12); }
 
-.bg-teal-50, .bg-teal-100, .bg-amber-50, .bg-rose-50, .bg-rose-100 { background-color: var(--white); }
+.bg-teal-50, .bg-teal-100, .bg-amber-50, .bg-rose-50, .bg-rose-100 { background-color: var(--ivory); }
 .bg-teal-300, .bg-teal-400, .bg-teal-500, .bg-teal-600, .bg-teal-700, .bg-teal-900,
 .bg-amber-400, .bg-amber-500,
 .hover\:bg-teal-300:hover, .hover\:bg-teal-400:hover, .hover\:bg-teal-700:hover,
 .group-hover\:bg-teal-600 { background-color: var(--gold); color: var(--navy); }
-.bg-teal-500\/20, .bg-amber-400\/10 { background-color: rgba(198, 163, 90, 0.16); }
+.bg-teal-500\/20, .bg-amber-400\/10 { background-color: rgba(197, 160, 89, 0.16); }
 
 .text-momentum-blue,
 .text-momentum-blueDark,
@@ -101,20 +103,20 @@ body .font-serif.font-bold { font-weight: 500; }
 .border-teal-300,
 .border-amber-500 { border-color: var(--gold); }
 .border-teal-500\/50,
-.hover\:border-momentum-blue\/50:hover { border-color: rgba(198, 163, 90, 0.55); }
+.hover\:border-momentum-blue\/50:hover { border-color: rgba(197, 160, 89, 0.55); }
 
-.from-momentum-blue { --tw-gradient-from: var(--navy) var(--tw-gradient-from-position); --tw-gradient-to: rgba(12, 35, 64, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.from-momentum-blueDark { --tw-gradient-from: var(--navy-deep) var(--tw-gradient-from-position); --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.from-momentum-blueDark\/55 { --tw-gradient-from: rgba(7, 22, 40, 0.62) var(--tw-gradient-from-position); --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.from-momentum-blueDark\/80 { --tw-gradient-from: rgba(7, 22, 40, 0.82) var(--tw-gradient-from-position); --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.from-momentum-blueDark\/85 { --tw-gradient-from: rgba(7, 22, 40, 0.88) var(--tw-gradient-from-position); --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.from-teal-700, .from-amber-950\/90 { --tw-gradient-from: rgba(7, 22, 40, 0.9) var(--tw-gradient-from-position); --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-momentum-blue { --tw-gradient-from: var(--navy) var(--tw-gradient-from-position); --tw-gradient-to: rgba(15, 39, 68, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-momentum-blueDark { --tw-gradient-from: var(--navy-deep) var(--tw-gradient-from-position); --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-momentum-blueDark\/55 { --tw-gradient-from: rgba(10, 27, 48, 0.62) var(--tw-gradient-from-position); --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-momentum-blueDark\/80 { --tw-gradient-from: rgba(10, 27, 48, 0.82) var(--tw-gradient-from-position); --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-momentum-blueDark\/85 { --tw-gradient-from: rgba(10, 27, 48, 0.88) var(--tw-gradient-from-position); --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-teal-700, .from-amber-950\/90 { --tw-gradient-from: rgba(10, 27, 48, 0.9) var(--tw-gradient-from-position); --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
 .via-momentum-blue { --tw-gradient-stops: var(--tw-gradient-from), var(--navy) var(--tw-gradient-via-position), var(--tw-gradient-to); }
-.via-momentum-blue\/90 { --tw-gradient-stops: var(--tw-gradient-from), rgba(12, 35, 64, 0.9) var(--tw-gradient-via-position), var(--tw-gradient-to); }
-.via-momentum-blueDark\/10 { --tw-gradient-stops: var(--tw-gradient-from), rgba(7, 22, 40, 0.12) var(--tw-gradient-via-position), var(--tw-gradient-to); }
-.via-amber-950\/60 { --tw-gradient-stops: var(--tw-gradient-from), rgba(7, 22, 40, 0.55) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.via-momentum-blue\/90 { --tw-gradient-stops: var(--tw-gradient-from), rgba(15, 39, 68, 0.9) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.via-momentum-blueDark\/10 { --tw-gradient-stops: var(--tw-gradient-from), rgba(10, 27, 48, 0.12) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.via-amber-950\/60 { --tw-gradient-stops: var(--tw-gradient-from), rgba(10, 27, 48, 0.55) var(--tw-gradient-via-position), var(--tw-gradient-to); }
 .to-momentum-blueDark { --tw-gradient-to: var(--navy-deep) var(--tw-gradient-to-position); }
-.to-momentum-blueDark\/60 { --tw-gradient-to: rgba(7, 22, 40, 0.72) var(--tw-gradient-to-position); }
+.to-momentum-blueDark\/60 { --tw-gradient-to: rgba(10, 27, 48, 0.72) var(--tw-gradient-to-position); }
 .to-teal-800, .to-teal-950 { --tw-gradient-to: var(--navy-deep) var(--tw-gradient-to-position); }
 
 .placeholder\:text-momentum-gray::placeholder,
@@ -124,9 +126,9 @@ body .font-serif.font-bold { font-weight: 500; }
 .focus\:border-momentum-blue:focus { border-color: var(--gold); }
 .focus\:ring-momentum-blue:focus,
 .focus\:ring-teal-400:focus,
-.focus\:ring-teal-500:focus { --tw-ring-color: rgba(198, 163, 90, 0.55); }
+.focus\:ring-teal-500:focus { --tw-ring-color: rgba(197, 160, 89, 0.55); }
 .focus\:ring-momentum-blue\/20:focus,
-.focus\:ring-momentum-blue\/30:focus { --tw-ring-color: rgba(198, 163, 90, 0.35); }
+.focus\:ring-momentum-blue\/30:focus { --tw-ring-color: rgba(197, 160, 89, 0.35); }
 
 /* Light text that sits on navy heroes and footers */
 .bg-momentum-blueDark .text-slate-100,
@@ -152,9 +154,33 @@ body .hover\:-translate-y-0\.5:hover { transform: none; }
 
 body main p a:not([class]) { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 
-/* Eyebrows and small caps */
+/* Eyebrows and small caps. Gold-ink keeps small labels readable on cream. */
 body .tracking-widest,
 body .tracking-\[0\.2em\] { letter-spacing: 0.18em; }
+
+.mag-kicker,
+.mag-eyebrow {
+  display: inline-block;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.bg-momentum-blueDark .mag-kicker,
+.bg-momentum-blueDark .mag-eyebrow,
+.market-stats .mag-kicker,
+#follow-along .mag-kicker { color: var(--gold-bright); }
+
+.mag-rule {
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 1rem 0 0;
+  background: var(--gold);
+  border: 0;
+}
 
 /* ---- Masthead ---- */
 .lux-contact {
@@ -182,7 +208,7 @@ body .tracking-\[0\.2em\] { letter-spacing: 0.18em; }
 }
 
 body > header {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(251, 247, 241, 0.96);
   border-bottom: 1px solid var(--line);
   box-shadow: none;
 }
@@ -202,7 +228,8 @@ body > header nav[aria-label="Primary"] a.bg-teal-600 {
 body > header .group > div {
   border-radius: 0;
   border-color: var(--line);
-  box-shadow: 0 16px 40px -24px rgba(7, 22, 40, 0.45);
+  background: var(--ivory);
+  box-shadow: 0 16px 40px -24px rgba(10, 27, 48, 0.45);
 }
 
 /* Transparent header over a full-bleed hero. The contact line stays navy. */
@@ -225,6 +252,8 @@ html.has-overlay-header body > header:not(.is-solid):not(.menu-open) nav[aria-la
 html.has-overlay-header body > header:not(.is-solid):not(.menu-open) nav[aria-label="Primary"] > div > button { color: #fff; }
 html.has-overlay-header body > header:not(.is-solid):not(.menu-open) #menu-toggle { color: #fff; }
 html.has-overlay-header main > section:first-child { padding-top: calc(var(--hdr, 120px) + 1.5rem); }
+html.has-overlay-header main > section.page-hero { padding-top: 0; }
+html.has-overlay-header .page-hero__inner { padding-top: calc(var(--hdr, 120px) + 2rem); }
 
 #mobile-menu {
   max-height: calc(100vh - 120px);
@@ -233,7 +262,7 @@ html.has-overlay-header main > section:first-child { padding-top: calc(var(--hdr
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 6rem;
-  background: var(--white);
+  background: var(--ivory);
 }
 
 /* ---- Editorial heroes and headlines ---- */
@@ -254,6 +283,133 @@ main > section h2.font-serif {
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.02;
+}
+
+/* Inner-page photo heroes */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-deep);
+  color: #fff;
+}
+.page-hero > img.page-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 27, 48, 0.55), rgba(10, 27, 48, 0.78));
+}
+.page-hero__inner {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.25rem 4.5rem;
+}
+@media (min-width: 768px) {
+  .page-hero__inner { padding: 7rem 1.5rem 5.5rem; }
+}
+
+/* Lifestyle cards: small photo tiles, never full-bleed heroes */
+.life-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 720px) {
+  .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .life-grid.life-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .life-grid.life-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.life-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  border-top: 1px solid var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+  min-height: 100%;
+}
+.life-card:hover { border-top-color: var(--navy); }
+.life-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--cream);
+}
+.life-card__body { padding: 1.15rem 0.15rem 0.4rem; }
+.life-card h3 {
+  margin: 0.45rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--navy);
+}
+.life-card p {
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+/* Magazine split: large photo beside copy */
+.mag-split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .mag-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3.5rem; }
+  .mag-split--flip .mag-split__media { order: 2; }
+}
+.mag-split__media {
+  position: relative;
+}
+.mag-split__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.mag-caption {
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-mid);
+}
+.mag-overlap {
+  position: relative;
+}
+@media (min-width: 860px) {
+  .mag-overlap .mag-caption-card {
+    position: absolute;
+    right: -1.25rem;
+    bottom: -1.25rem;
+    max-width: 16rem;
+    background: var(--ivory);
+    border-top: 1px solid var(--gold);
+    padding: 1rem 1.1rem;
+  }
+}
+
+.mag-pull {
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 1.15rem;
+  border-left: 1px solid var(--gold);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--navy);
 }
 
 /* Featured community: one large plate, then a tight grid */
@@ -345,7 +501,7 @@ main > section h2.font-serif {
 main a.card-3d,
 main a.rounded-2xl {
   border-color: var(--line);
-  background: var(--white);
+  background: var(--ivory);
 }
 main a.card-3d:hover,
 main a.rounded-2xl:hover { border-color: var(--gold); }
@@ -433,7 +589,7 @@ main > section details > summary {
   border-bottom-color: var(--gold);
 }
 #hero-panel > div:last-child,
-#hero-panel .bg-white { background: var(--white); border-radius: 0; }
+#hero-panel .bg-white { background: var(--ivory); border-radius: 0; }
 
 /* Footer */
 body > footer {
@@ -475,6 +631,7 @@ body > footer .lux-legal {
 @media (max-width: 767px) {
   main { padding-bottom: 0.5rem; }
   main > section:first-child h1.font-serif { font-size: clamp(2.45rem, 11vw, 3.4rem); }
+  .life-card h3 { font-size: 1.5rem; }
 }
 
 /* Utilities that still painted teal, sky, emerald, indigo, amber, slate, or rose. */
@@ -497,7 +654,7 @@ body > footer .lux-legal {
 .bg-amber-600 { background-color: var(--gold); color: var(--navy); }
 .bg-slate-200,
 .bg-slate-300,
-.bg-slate-400 { background-color: var(--white); }
+.bg-slate-400 { background-color: var(--cream); }
 .border-slate-200,
 .border-slate-300,
 .border-slate-700,
@@ -512,8 +669,8 @@ body > footer .lux-legal {
 .from-sky-950\/90,
 .from-amber-950\/90,
 .from-teal-700 {
-  --tw-gradient-from: rgba(7, 22, 40, 0.92) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgba(7, 22, 40, 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: rgba(10, 27, 48, 0.92) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(10, 27, 48, 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 .via-slate-950\/75,
@@ -524,7 +681,7 @@ body > footer .lux-legal {
 .via-sky-950\/60,
 .via-amber-950\/60,
 .via-teal-800 {
-  --tw-gradient-stops: var(--tw-gradient-from), rgba(7, 22, 40, 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to);
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(10, 27, 48, 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to);
 }
 .to-slate-950\/25,
 .to-slate-950\/30,

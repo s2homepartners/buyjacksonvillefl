@@ -53,7 +53,7 @@
     ]
   }
   </script>
-<link rel="stylesheet" href="coastal.css?v=8" />
+<link rel="stylesheet" href="coastal.css?v=9" />
   <script src="site.js" defer></script>
 </head>
 <body class="bg-momentum-bgLight font-sans text-slate-800 antialiased">
@@ -208,9 +208,12 @@
 
   <main>
     <!-- Hero -->
-    <section class="bg-momentum-blueDark py-20 text-center text-white">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h1 class="font-serif text-4xl font-bold md:text-5xl">About S² Home Partners Real Estate Team</h1>
+    <section class="page-hero relative bg-momentum-blueDark text-white">
+      <img class="page-hero__photo" src="images/photos/jacksonville-san-marco-square-1280.webp" srcset="images/photos/jacksonville-san-marco-square-800.webp 800w, images/photos/jacksonville-san-marco-square-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="San Marco Square in Jacksonville" fetchpriority="high" decoding="async" />
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="page-hero__inner text-center">
+        <p class="mag-kicker">S² Home Partners Real Estate Team, brokered by Momentum Realty</p>
+        <h1 class="mt-4 font-serif text-4xl font-bold md:text-6xl">Two Sarahs. One team. Someone picks up.</h1>
         <p class="mt-3 text-sm font-semibold uppercase tracking-wider text-teal-300">Real Estate Advisors / Realtors&reg;</p>
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
           At S² Home Partners Real Estate Team, we believe real estate is about far more than just transactions &mdash; it&rsquo;s about creating seamless transitions, finding comfort, and building a place to call home.
@@ -269,24 +272,33 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12 text-center">
           <span class="text-xs font-semibold uppercase tracking-wider text-momentum-gray">Our Difference</span>
-          <h2 class="mt-1 font-serif text-3xl font-bold text-momentum-blue sm:text-4xl">Why Work With S² Home Partners Real Estate Team?</h2>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-momentum-blue sm:text-4xl">Why work with S² Home Partners Real Estate Team?</h2>
         </div>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <div class="rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-sm">
-            <span class="text-2xl text-teal-600">&check;</span>
-            <h3 class="mt-2 font-serif text-lg font-bold text-momentum-blue">Two Agents, Full Coverage</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">With two dedicated professionals on your side, you get double the availability, responsiveness, and problem-solving capability.</p>
-          </div>
-          <div class="rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-sm">
-            <span class="text-2xl text-teal-600">&check;</span>
-            <h3 class="mt-2 font-serif text-lg font-bold text-momentum-blue">Comprehensive Service</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">From hands-on property preparation and tailored marketing strategies to master negotiation and closing coordination, we handle every detail.</p>
-          </div>
-          <div class="rounded-2xl border border-momentum-grayLight bg-white p-6 shadow-sm">
-            <span class="text-2xl text-teal-600">&check;</span>
-            <h3 class="mt-2 font-serif text-lg font-bold text-momentum-blue">Relocation Experts</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">Built by military spouses who have navigated multiple moves firsthand, we specialize in helping military families and relocating buyers transition effortlessly into new communities.</p>
-          </div>
+        <div class="life-grid life-grid--3">
+          <article class="life-card">
+            <img src="images/lifestyle/rotary-phone.webp" width="312" height="312" alt="Navy rotary phone, a stand-in for a call that gets answered" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">Availability</span>
+              <h3>Two agents, full coverage</h3>
+              <p>With two dedicated professionals on your side, you get double the availability, responsiveness, and problem-solving capability.</p>
+            </span>
+          </article>
+          <article class="life-card">
+            <img src="images/lifestyle/navy-kitchen.webp" width="311" height="312" alt="Prepared kitchen with a navy island, ready for listing photos" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">The work</span>
+              <h3>From prep list to closing table</h3>
+              <p>From hands-on property preparation and tailored marketing strategies to master negotiation and closing coordination, we handle every detail.</p>
+            </span>
+          </article>
+          <article class="life-card">
+            <img src="images/lifestyle/screened-lanai.webp" width="311" height="311" alt="Screened Florida lanai overlooking water and palms" loading="lazy" decoding="async" />
+            <span class="life-card__body">
+              <span class="mag-kicker">Relocation</span>
+              <h3>Moves we have already lived</h3>
+              <p>Built by military spouses who have navigated multiple moves firsthand, we specialize in helping military families and relocating buyers transition effortlessly into new communities.</p>
+            </span>
+          </article>
         </div>
       </div>
     </section>
